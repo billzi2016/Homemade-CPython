@@ -10,7 +10,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from types import CodeType
 
 
@@ -23,6 +23,7 @@ class UserFunction:
     globals_dict: dict
     name: str
     defaults: tuple[object, ...] = ()
+    closure: dict[str, object] = field(default_factory=dict)
 
     def __call__(self, *args):
         # 真正执行逻辑委托回 VM。

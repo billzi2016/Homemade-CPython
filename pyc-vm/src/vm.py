@@ -22,7 +22,9 @@ import operator
 from pathlib import Path
 from types import CodeType
 
+from .frame import Cell
 from .frame import Frame
+from .frame import _EMPTY_CELL
 from .function import UserFunction
 from .function import UserGenerator
 from .function import GeneratorYield
@@ -53,6 +55,9 @@ class HandwrittenPycVM:
             "+=": operator.iadd,
             "-=": operator.isub,
         }
+
+        # 推导式里临时清空局部变量时，需要一个“之前没有这个名字”的占位值。
+        self.missing_local = _MISSING_LOCAL
 
     def build_globals(self, pyc_path: Path) -> dict:
         # 顶层模块运行环境。
@@ -146,6 +151,7 @@ class HandwrittenPycVM:
             globals_dict=function.globals_dict,
             locals_dict=locals_dict,
             builtins_dict=self.builtins_dict,
+            closure_cells=function.closure,
         )
 
         # 如果这是生成器函数，调用本身不立即跑完函数体，
@@ -182,7 +188,21 @@ class HandwrittenPycVM:
                     f"Unsupported opcode in phase2: {instruction.opname}"
                 )
 
-            jump_target = handler(frame, instruction)
+            try:
+                jump_target = handler(frame, instruction)
+            except BaseException as exc:
+                entry = frame.find_exception_entry(instruction.offset)
+                if entry is None:
+                    raise
+
+                # phase2 先实现最小异常分派：
+                # 1. 把栈裁到异常表要求的深度
+                # 2. 记录当前异常对象
+                # 3. 直接跳到 handler 入口
+                frame.stack._items = frame.stack._items[:entry.depth]
+                frame.current_exception = exc
+                frame.jump_to_offset(entry.target)
+                continue
 
             # 如果 handler 返回了 jump 目标 offset，就跳转；
             # 否则按顺序执行下一条。
@@ -223,6 +243,32 @@ class HandwrittenPycVM:
 
     def store_name(self, frame: Frame, name: str, value: object) -> None:
         # 顶层模块下，名字直接写 locals 即可。
+        frame.locals_dict[name] = value
+
+    def load_fast_value(self, frame: Frame, name: str) -> object:
+        # 如果这个名字已经是 cell 变量，就优先取 cell 中的值。
+        if name in frame.cells:
+            # 递归内层函数构造 closure 时，像 dfs 这种 cell 可能还没真正赋值。
+            # 这时先把 cell 对象本身交出去，后面的 SET_FUNCTION_ATTRIBUTE(closure)
+            # 会重新按名字把共享 cell 绑定回去。
+            if frame.cells[name].value is _EMPTY_CELL:
+                return frame.cells[name]
+            return frame.cells[name].get(name)
+        if name not in frame.locals_dict:
+            raise UnboundLocalError(name)
+        return frame.locals_dict[name]
+
+    def store_fast_value(self, frame: Frame, name: str, value: object) -> None:
+        # 推导式结束恢复现场时，可能会把“原本不存在”的占位值写回来。
+        # 这时不应该真的存一个对象，而是应该删除这个名字。
+        if value is self.missing_local:
+            frame.locals_dict.pop(name, None)
+            if name in frame.cells:
+                frame.cells[name].value = _EMPTY_CELL
+            return
+
+        if name in frame.cells:
+            frame.cells[name].set(value)
         frame.locals_dict[name] = value
 
     def compare(self, symbol: str, left: object, right: object) -> bool:
@@ -318,6 +364,11 @@ class HandwrittenPycVM:
         frame.stack.pop()
         return None
 
+    def op_PUSH_EXC_INFO(self, frame: Frame, instruction) -> None:
+        # 当前 phase2 先把“当前正在处理的异常对象”压栈。
+        frame.stack.push(frame.current_exception)
+        return None
+
     def op_POP_JUMP_IF_NOT_NONE(self, frame: Frame, instruction):
         value = frame.stack.pop()
         if value is not None:
@@ -368,11 +419,25 @@ class HandwrittenPycVM:
         return None
 
     def op_STORE_FAST(self, frame: Frame, instruction) -> None:
-        frame.locals_dict[instruction.argval] = frame.stack.pop()
+        self.store_fast_value(frame, instruction.argval, frame.stack.pop())
         return None
 
     def op_LOAD_FAST(self, frame: Frame, instruction) -> None:
-        frame.stack.push(frame.locals_dict[instruction.argval])
+        frame.stack.push(self.load_fast_value(frame, instruction.argval))
+        return None
+
+    def op_LOAD_FAST_AND_CLEAR(self, frame: Frame, instruction) -> None:
+        # 推导式会先保存旧值，再清掉当前局部变量，最后再恢复。
+        name = instruction.argval
+        if name in frame.cells:
+            old_value = frame.cells[name].value
+            frame.cells[name].value = _EMPTY_CELL
+            frame.locals_dict.pop(name, None)
+        elif name in frame.locals_dict:
+            old_value = frame.locals_dict.pop(name)
+        else:
+            old_value = self.missing_local
+        frame.stack.push(old_value)
         return None
 
     def op_STORE_FAST_LOAD_FAST(self, frame: Frame, instruction) -> None:
@@ -385,15 +450,15 @@ class HandwrittenPycVM:
         # 2. 再把第二个局部变量重新压回栈顶
         store_name, load_name = instruction.argval
         value = frame.stack.pop()
-        frame.locals_dict[store_name] = value
-        frame.stack.push(frame.locals_dict[load_name])
+        self.store_fast_value(frame, store_name, value)
+        frame.stack.push(self.load_fast_value(frame, load_name))
         return None
 
     def op_LOAD_FAST_LOAD_FAST(self, frame: Frame, instruction) -> None:
         # Python 3.13 的组合指令，一次把两个局部变量压栈。
         first_name, second_name = instruction.argval
-        frame.stack.push(frame.locals_dict[first_name])
-        frame.stack.push(frame.locals_dict[second_name])
+        frame.stack.push(self.load_fast_value(frame, first_name))
+        frame.stack.push(self.load_fast_value(frame, second_name))
         return None
 
     def op_STORE_FAST_STORE_FAST(self, frame: Frame, instruction) -> None:
@@ -402,8 +467,33 @@ class HandwrittenPycVM:
         first_name, second_name = instruction.argval
         first_value = frame.stack.pop()
         second_value = frame.stack.pop()
-        frame.locals_dict[first_name] = first_value
-        frame.locals_dict[second_name] = second_value
+        self.store_fast_value(frame, first_name, first_value)
+        self.store_fast_value(frame, second_name, second_value)
+        return None
+
+    def op_MAKE_CELL(self, frame: Frame, instruction) -> None:
+        # cell 变量是“普通局部变量 + 共享引用槽位”的组合。
+        name = instruction.argval
+        initial_value = frame.locals_dict.get(name, _EMPTY_CELL)
+        frame.cells[name] = Cell(initial_value)
+        if initial_value is _EMPTY_CELL:
+            frame.locals_dict.pop(name, None)
+        else:
+            frame.locals_dict[name] = initial_value
+        return None
+
+    def op_LOAD_DEREF(self, frame: Frame, instruction) -> None:
+        frame.stack.push(frame.cells[instruction.argval].get(instruction.argval))
+        return None
+
+    def op_STORE_DEREF(self, frame: Frame, instruction) -> None:
+        value = frame.stack.pop()
+        frame.cells[instruction.argval].set(value)
+        frame.locals_dict[instruction.argval] = value
+        return None
+
+    def op_COPY_FREE_VARS(self, frame: Frame, instruction) -> None:
+        # 进入 inner function 之前，closure_cells 已经准备好了。
         return None
 
     def op_LOAD_GLOBAL(self, frame: Frame, instruction) -> None:
@@ -452,11 +542,23 @@ class HandwrittenPycVM:
         return None
 
     def op_SET_FUNCTION_ATTRIBUTE(self, frame: Frame, instruction) -> None:
-        # 当前 phase2 先只支持默认参数这一类。
+        # 这里开始支持：
+        # 1. 默认参数
+        # 2. 闭包引用
         function = frame.stack.pop()
         value = frame.stack.pop()
         if instruction.arg == 1:
             function.defaults = tuple(value)
+            frame.stack.push(function)
+            return None
+        if instruction.arg == 8:
+            closure = {}
+            for index, name in enumerate(function.code.co_freevars):
+                if name in frame.cells:
+                    closure[name] = frame.cells[name]
+                else:
+                    closure[name] = Cell(value[index])
+            function.closure = closure
             frame.stack.push(function)
             return None
         raise Phase2UnsupportedOpcodeError(
@@ -531,6 +633,16 @@ class HandwrittenPycVM:
         frame.stack.push(self.compare(instruction.argval, left, right))
         return None
 
+    def op_CHECK_EXC_MATCH(self, frame: Frame, instruction) -> None:
+        expected = frame.stack.pop()
+        current_exception = frame.stack.peek()
+        frame.stack.push(isinstance(current_exception, expected))
+        return None
+
+    def op_UNARY_NOT(self, frame: Frame, instruction) -> None:
+        frame.stack.push(not frame.stack.pop())
+        return None
+
     def op_UNARY_NEGATIVE(self, frame: Frame, instruction) -> None:
         frame.stack.push(-frame.stack.pop())
         return None
@@ -571,6 +683,15 @@ class HandwrittenPycVM:
         raise Phase2UnsupportedOpcodeError(
             f"Unsupported RAISE_VARARGS count in phase2: {arg_count}"
         )
+
+    def op_POP_EXCEPT(self, frame: Frame, instruction) -> None:
+        frame.current_exception = None
+        return None
+
+    def op_RERAISE(self, frame: Frame, instruction) -> None:
+        if frame.current_exception is None:
+            raise RuntimeError("No active exception to reraise")
+        raise frame.current_exception
 
     def op_BINARY_OP(self, frame: Frame, instruction) -> None:
         right = frame.stack.pop()
@@ -632,10 +753,29 @@ class HandwrittenPycVM:
         target.extend(iterable)
         return None
 
+    def op_LIST_APPEND(self, frame: Frame, instruction) -> None:
+        value = frame.stack.pop()
+        target = frame.stack.snapshot()[-instruction.arg]
+        target.append(value)
+        return None
+
     def op_SET_UPDATE(self, frame: Frame, instruction) -> None:
         iterable = frame.stack.pop()
         target = frame.stack.peek()
         target.update(iterable)
+        return None
+
+    def op_SET_ADD(self, frame: Frame, instruction) -> None:
+        value = frame.stack.pop()
+        target = frame.stack.snapshot()[-instruction.arg]
+        target.add(value)
+        return None
+
+    def op_MAP_ADD(self, frame: Frame, instruction) -> None:
+        value = frame.stack.pop()
+        key = frame.stack.pop()
+        target = frame.stack.snapshot()[-instruction.arg]
+        target[key] = value
         return None
 
     def op_UNPACK_SEQUENCE(self, frame: Frame, instruction) -> None:
@@ -736,6 +876,9 @@ class HandwrittenPycVM:
     def op_JUMP_BACKWARD(self, frame: Frame, instruction):
         return instruction.argval
 
+    def op_JUMP_BACKWARD_NO_INTERRUPT(self, frame: Frame, instruction):
+        return instruction.argval
+
     def op_JUMP_FORWARD(self, frame: Frame, instruction):
         return instruction.argval
 
@@ -755,6 +898,9 @@ class HandwrittenPycVM:
 
 # 用一个专门对象作为 PUSH_NULL 的占位哨兵。
 _NULL_SENTINEL = object()
+
+# 用一个专门对象表示“这个 fast local 之前并不存在”。
+_MISSING_LOCAL = object()
 
 # 用一个专门对象表示“由我们自己实现的最小 class builder”。
 _BUILD_CLASS_SENTINEL = object()
