@@ -1,0 +1,98 @@
+========== HUMAN READABLE SUMMARY ==========
+source: /Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_string.py
+output: /Users/bizi/Desktop/GitHub/Homemade-CPython/py2pyc-parser/generated/pyc/test_reverse_string.pyc
+ast: nodes=96, top_level=[FunctionDef, Assert, Assert]
+code: name=<module>, argcount=0, posonly=0, kwonly=0, nlocals=0, stacksize=3, flags=16777216, consts=5, names=1
+structure:
+  - FunctionDef: reverse_string(text)
+    - Assign: chars = list(text)
+    - Assign: left = 0
+    - Assign: right = len(chars) - 1
+    - While: left < right
+      - Assign: (chars[left], chars[right]) = (chars[right], chars[left])
+      - AugAssign: left += 1
+      - AugAssign: right -= 1
+    - Return: ''.join(chars)
+  - Assert: reverse_string('abcd') == 'dcba'
+  - Assert: reverse_string('a') == 'a'
+
+========== DISASSEMBLY ==========
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object reverse_string at 0x103192b50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_string.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (reverse_string)
+
+ 12           LOAD_NAME                0 (reverse_string)
+              PUSH_NULL
+              LOAD_CONST               1 ('abcd')
+              CALL                     1
+              LOAD_CONST               2 ('dcba')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 13   L1:     LOAD_NAME                0 (reverse_string)
+              PUSH_NULL
+              LOAD_CONST               3 ('a')
+              CALL                     1
+              LOAD_CONST               3 ('a')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L2:     RETURN_CONST             4 (None)
+
+Disassembly of <code object reverse_string at 0x103192b50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_string.py", line 1>:
+  1           RESUME                   0
+
+  2           LOAD_GLOBAL              1 (list + NULL)
+              LOAD_FAST                0 (text)
+              CALL                     1
+              STORE_FAST               1 (chars)
+
+  3           LOAD_CONST               1 (0)
+              STORE_FAST               2 (left)
+
+  4           LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                1 (chars)
+              CALL                     1
+              LOAD_CONST               2 (1)
+              BINARY_OP               10 (-)
+              STORE_FAST               3 (right)
+
+  5           LOAD_FAST_LOAD_FAST     35 (left, right)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       30 (to L2)
+
+  6   L1:     LOAD_FAST_LOAD_FAST     19 (chars, right)
+              BINARY_SUBSCR
+              LOAD_FAST_LOAD_FAST     18 (chars, left)
+              BINARY_SUBSCR
+              SWAP                     2
+              LOAD_FAST_LOAD_FAST     18 (chars, left)
+              STORE_SUBSCR
+              LOAD_FAST_LOAD_FAST     19 (chars, right)
+              STORE_SUBSCR
+
+  7           LOAD_FAST                2 (left)
+              LOAD_CONST               2 (1)
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (left)
+
+  8           LOAD_FAST                3 (right)
+              LOAD_CONST               2 (1)
+              BINARY_OP               23 (-=)
+              STORE_FAST               3 (right)
+
+  5           LOAD_FAST_LOAD_FAST     35 (left, right)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        2 (to L2)
+              JUMP_BACKWARD           30 (to L1)
+
+  9   L2:     LOAD_CONST               3 ('')
+              LOAD_ATTR                5 (join + NULL|self)
+              LOAD_FAST                1 (chars)
+              CALL                     1
+              RETURN_VALUE

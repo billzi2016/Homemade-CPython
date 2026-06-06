@@ -1,0 +1,81 @@
+========== HUMAN READABLE SUMMARY ==========
+source: /Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_factorial.py
+output: /Users/bizi/Desktop/GitHub/Homemade-CPython/py2pyc-parser/generated/pyc/test_factorial.pyc
+ast: nodes=57, top_level=[FunctionDef, Assert, Assert, Assert, Assert]
+code: name=<module>, argcount=0, posonly=0, kwonly=0, nlocals=0, stacksize=3, flags=16777216, consts=8, names=1
+structure:
+  - FunctionDef: factorial(n)
+    - If: n == 0
+      - Return: 1
+    - Return: n * factorial(n - 1)
+  - Assert: factorial(0) == 1
+  - Assert: factorial(1) == 1
+  - Assert: factorial(5) == 120
+  - Assert: factorial(7) == 5040
+
+========== DISASSEMBLY ==========
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object factorial at 0x1031e9630, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_factorial.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (factorial)
+
+  7           LOAD_NAME                0 (factorial)
+              PUSH_NULL
+              LOAD_CONST               1 (0)
+              CALL                     1
+              LOAD_CONST               2 (1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+  8   L1:     LOAD_NAME                0 (factorial)
+              PUSH_NULL
+              LOAD_CONST               2 (1)
+              CALL                     1
+              LOAD_CONST               2 (1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+  9   L2:     LOAD_NAME                0 (factorial)
+              PUSH_NULL
+              LOAD_CONST               3 (5)
+              CALL                     1
+              LOAD_CONST               4 (120)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L3)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 10   L3:     LOAD_NAME                0 (factorial)
+              PUSH_NULL
+              LOAD_CONST               5 (7)
+              CALL                     1
+              LOAD_CONST               6 (5040)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L4)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L4:     RETURN_CONST             7 (None)
+
+Disassembly of <code object factorial at 0x1031e9630, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_factorial.py", line 1>:
+  1           RESUME                   0
+
+  2           LOAD_FAST                0 (n)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        1 (to L1)
+
+  3           RETURN_CONST             2 (1)
+
+  4   L1:     LOAD_FAST                0 (n)
+              LOAD_GLOBAL              1 (factorial + NULL)
+              LOAD_FAST                0 (n)
+              LOAD_CONST               2 (1)
+              BINARY_OP               10 (-)
+              CALL                     1
+              BINARY_OP                5 (*)
+              RETURN_VALUE

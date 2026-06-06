@@ -1,0 +1,109 @@
+========== HUMAN READABLE SUMMARY ==========
+source: /Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_longest_common_prefix.py
+output: /Users/bizi/Desktop/GitHub/Homemade-CPython/py2pyc-parser/generated/pyc/test_longest_common_prefix.pyc
+ast: nodes=84, top_level=[FunctionDef, Assert, Assert]
+code: name=<module>, argcount=0, posonly=0, kwonly=0, nlocals=0, stacksize=4, flags=16777216, consts=6, names=1
+structure:
+  - FunctionDef: longest_common_prefix(words)
+    - If: not words
+      - Return: ''
+    - Assign: prefix = words[0]
+    - For: word in words[1:]
+      - While: not word.startswith(prefix)
+        - Assign: prefix = prefix[:-1]
+        - If: prefix == ''
+          - Return: ''
+    - Return: prefix
+  - Assert: longest_common_prefix(['flower', 'flow', 'flight']) == 'fl'
+  - Assert: longest_common_prefix(['dog', 'racecar', 'car']) == ''
+
+========== DISASSEMBLY ==========
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object longest_common_prefix at 0x103196430, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_longest_common_prefix.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (longest_common_prefix)
+
+ 13           LOAD_NAME                0 (longest_common_prefix)
+              PUSH_NULL
+              BUILD_LIST               0
+              LOAD_CONST               1 (('flower', 'flow', 'flight'))
+              LIST_EXTEND              1
+              CALL                     1
+              LOAD_CONST               2 ('fl')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 14   L1:     LOAD_NAME                0 (longest_common_prefix)
+              PUSH_NULL
+              BUILD_LIST               0
+              LOAD_CONST               3 (('dog', 'racecar', 'car'))
+              LIST_EXTEND              1
+              CALL                     1
+              LOAD_CONST               4 ('')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L2:     RETURN_CONST             5 (None)
+
+Disassembly of <code object longest_common_prefix at 0x103196430, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_longest_common_prefix.py", line 1>:
+  1           RESUME                   0
+
+  2           LOAD_FAST                0 (words)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         1 (to L1)
+
+  3           RETURN_CONST             1 ('')
+
+  4   L1:     LOAD_FAST                0 (words)
+              LOAD_CONST               2 (0)
+              BINARY_SUBSCR
+              STORE_FAST               1 (prefix)
+
+  5           LOAD_FAST                0 (words)
+              LOAD_CONST               3 (1)
+              LOAD_CONST               0 (None)
+              BINARY_SLICE
+              GET_ITER
+      L2:     FOR_ITER                64 (to L6)
+              STORE_FAST               2 (word)
+
+  6           LOAD_FAST                2 (word)
+              LOAD_ATTR                1 (startswith + NULL|self)
+              LOAD_FAST                1 (prefix)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        2 (to L3)
+              JUMP_BACKWARD           27 (to L2)
+
+  7   L3:     LOAD_FAST                1 (prefix)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               4 (-1)
+              BINARY_SLICE
+              STORE_FAST               1 (prefix)
+
+  8           LOAD_FAST                1 (prefix)
+              LOAD_CONST               1 ('')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        2 (to L4)
+
+  9           POP_TOP
+              RETURN_CONST             1 ('')
+
+  6   L4:     LOAD_FAST                2 (word)
+              LOAD_ATTR                1 (startswith + NULL|self)
+              LOAD_FAST                1 (prefix)
+              CALL                     1
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L5)
+              JUMP_BACKWARD           37 (to L3)
+      L5:     JUMP_BACKWARD           66 (to L2)
+
+  5   L6:     END_FOR
+              POP_TOP
+
+ 10           LOAD_FAST                1 (prefix)
+              RETURN_VALUE

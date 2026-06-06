@@ -1,0 +1,72 @@
+========== HUMAN READABLE SUMMARY ==========
+source: /Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_list_slicing.py
+output: /Users/bizi/Desktop/GitHub/Homemade-CPython/py2pyc-parser/generated/pyc/test_list_slicing.pyc
+ast: nodes=74, top_level=[Assign, Assert, Assert, Assert, Assert]
+code: name=<module>, argcount=0, posonly=0, kwonly=0, nlocals=0, stacksize=4, flags=16777216, consts=9, names=1
+structure:
+  - Assign: nums = [0, 1, 2, 3, 4, 5]
+  - Assert: nums[:3] == [0, 1, 2]
+  - Assert: nums[2:] == [2, 3, 4, 5]
+  - Assert: nums[::2] == [0, 2, 4]
+  - Assert: nums[::-1] == [5, 4, 3, 2, 1, 0]
+
+========== DISASSEMBLY ==========
+  0           RESUME                   0
+
+  1           BUILD_LIST               0
+              LOAD_CONST               0 ((0, 1, 2, 3, 4, 5))
+              LIST_EXTEND              1
+              STORE_NAME               0 (nums)
+
+  3           LOAD_NAME                0 (nums)
+              LOAD_CONST               1 (None)
+              LOAD_CONST               2 (3)
+              BINARY_SLICE
+              BUILD_LIST               0
+              LOAD_CONST               3 ((0, 1, 2))
+              LIST_EXTEND              1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+  4   L1:     LOAD_NAME                0 (nums)
+              LOAD_CONST               4 (2)
+              LOAD_CONST               1 (None)
+              BINARY_SLICE
+              BUILD_LIST               0
+              LOAD_CONST               5 ((2, 3, 4, 5))
+              LIST_EXTEND              1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+  5   L2:     LOAD_NAME                0 (nums)
+              LOAD_CONST               1 (None)
+              LOAD_CONST               1 (None)
+              LOAD_CONST               4 (2)
+              BUILD_SLICE              3
+              BINARY_SUBSCR
+              BUILD_LIST               0
+              LOAD_CONST               6 ((0, 2, 4))
+              LIST_EXTEND              1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L3)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+  6   L3:     LOAD_NAME                0 (nums)
+              LOAD_CONST               1 (None)
+              LOAD_CONST               1 (None)
+              LOAD_CONST               7 (-1)
+              BUILD_SLICE              3
+              BINARY_SUBSCR
+              BUILD_LIST               0
+              LOAD_CONST               8 ((5, 4, 3, 2, 1, 0))
+              LIST_EXTEND              1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L4)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L4:     RETURN_CONST             1 (None)

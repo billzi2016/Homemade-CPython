@@ -1,0 +1,71 @@
+========== HUMAN READABLE SUMMARY ==========
+source: /Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_exception_basic.py
+output: /Users/bizi/Desktop/GitHub/Homemade-CPython/py2pyc-parser/generated/pyc/test_exception_basic.pyc
+ast: nodes=36, top_level=[FunctionDef, Assert, Assert]
+code: name=<module>, argcount=0, posonly=0, kwonly=0, nlocals=0, stacksize=4, flags=16777216, consts=6, names=1
+structure:
+  - FunctionDef: safe_div(a, b)
+    - Try: try
+      - TryBody: try
+        - Return: a / b
+      - ExceptHandler: except ZeroDivisionError
+        - Return: None
+  - Assert: safe_div(6, 2) == 3
+  - Assert: safe_div(6, 0) is None
+
+========== DISASSEMBLY ==========
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object safe_div at 0x1031e9530, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_exception_basic.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (safe_div)
+
+  8           LOAD_NAME                0 (safe_div)
+              PUSH_NULL
+              LOAD_CONST               1 (6)
+              LOAD_CONST               2 (2)
+              CALL                     2
+              LOAD_CONST               3 (3)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+  9   L1:     LOAD_NAME                0 (safe_div)
+              PUSH_NULL
+              LOAD_CONST               1 (6)
+              LOAD_CONST               4 (0)
+              CALL                     2
+              POP_JUMP_IF_NONE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L2:     RETURN_CONST             5 (None)
+
+Disassembly of <code object safe_div at 0x1031e9530, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_exception_basic.py", line 1>:
+   1           RESUME                   0
+
+   2           NOP
+
+   3   L1:     LOAD_FAST_LOAD_FAST      1 (a, b)
+               BINARY_OP               11 (/)
+       L2:     RETURN_VALUE
+
+  --   L3:     PUSH_EXC_INFO
+
+   4           LOAD_GLOBAL              0 (ZeroDivisionError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        3 (to L5)
+               POP_TOP
+
+   5   L4:     POP_EXCEPT
+               RETURN_CONST             0 (None)
+
+   4   L5:     RERAISE                  0
+
+  --   L6:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L3 [0]
+  L3 to L4 -> L6 [1] lasti
+  L5 to L6 -> L6 [1] lasti

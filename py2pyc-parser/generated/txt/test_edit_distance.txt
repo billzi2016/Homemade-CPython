@@ -1,0 +1,224 @@
+========== HUMAN READABLE SUMMARY ==========
+source: /Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_edit_distance.py
+output: /Users/bizi/Desktop/GitHub/Homemade-CPython/py2pyc-parser/generated/pyc/test_edit_distance.pyc
+ast: nodes=242, top_level=[FunctionDef, Assert, Assert]
+code: name=<module>, argcount=0, posonly=0, kwonly=0, nlocals=0, stacksize=4, flags=16777216, consts=8, names=1
+structure:
+  - FunctionDef: min_distance(a, b)
+    - Assign: rows = len(a) + 1
+    - Assign: cols = len(b) + 1
+    - Assign: dp = [[0] * cols for _ in range(rows)]
+    - For: i in range(rows)
+      - Assign: dp[i][0] = i
+    - For: j in range(cols)
+      - Assign: dp[0][j] = j
+    - For: i in range(1, rows)
+      - For: j in range(1, cols)
+        - If: a[i - 1] == b[j - 1]
+          - Assign: dp[i][j] = dp[i - 1][j - 1]
+          - Else: else
+            - Assign: dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])
+    - Return: dp[-1][-1]
+  - Assert: min_distance('horse', 'ros') == 3
+  - Assert: min_distance('intention', 'execution') == 5
+
+========== DISASSEMBLY ==========
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object min_distance at 0x154091980, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_edit_distance.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (min_distance)
+
+ 22           LOAD_NAME                0 (min_distance)
+              PUSH_NULL
+              LOAD_CONST               1 ('horse')
+              LOAD_CONST               2 ('ros')
+              CALL                     2
+              LOAD_CONST               3 (3)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 23   L1:     LOAD_NAME                0 (min_distance)
+              PUSH_NULL
+              LOAD_CONST               4 ('intention')
+              LOAD_CONST               5 ('execution')
+              CALL                     2
+              LOAD_CONST               6 (5)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L2:     RETURN_CONST             7 (None)
+
+Disassembly of <code object min_distance at 0x154091980, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_edit_distance.py", line 1>:
+   1            RESUME                   0
+
+   2            LOAD_GLOBAL              1 (len + NULL)
+                LOAD_FAST                0 (a)
+                CALL                     1
+                LOAD_CONST               1 (1)
+                BINARY_OP                0 (+)
+                STORE_FAST               2 (rows)
+
+   3            LOAD_GLOBAL              1 (len + NULL)
+                LOAD_FAST                1 (b)
+                CALL                     1
+                LOAD_CONST               1 (1)
+                BINARY_OP                0 (+)
+                STORE_FAST               3 (cols)
+
+   4            LOAD_GLOBAL              3 (range + NULL)
+                LOAD_FAST                2 (rows)
+                CALL                     1
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      4 (_)
+                SWAP                     2
+        L1:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L2:     FOR_ITER                 9 (to L3)
+                STORE_FAST               4 (_)
+                LOAD_CONST               2 (0)
+                BUILD_LIST               1
+                LOAD_FAST                3 (cols)
+                BINARY_OP                5 (*)
+                LIST_APPEND              2
+                JUMP_BACKWARD           11 (to L2)
+        L3:     END_FOR
+                POP_TOP
+        L4:     STORE_FAST               5 (dp)
+                STORE_FAST               4 (_)
+
+   5            LOAD_GLOBAL              3 (range + NULL)
+                LOAD_FAST                2 (rows)
+                CALL                     1
+                GET_ITER
+        L5:     FOR_ITER                10 (to L6)
+                STORE_FAST               6 (i)
+
+   6            LOAD_FAST_LOAD_FAST    101 (i, dp)
+                LOAD_FAST                6 (i)
+                BINARY_SUBSCR
+                LOAD_CONST               2 (0)
+                STORE_SUBSCR
+                JUMP_BACKWARD           12 (to L5)
+
+   5    L6:     END_FOR
+                POP_TOP
+
+   7            LOAD_GLOBAL              3 (range + NULL)
+                LOAD_FAST                3 (cols)
+                CALL                     1
+                GET_ITER
+        L7:     FOR_ITER                10 (to L8)
+                STORE_FAST               7 (j)
+
+   8            LOAD_FAST_LOAD_FAST    117 (j, dp)
+                LOAD_CONST               2 (0)
+                BINARY_SUBSCR
+                LOAD_FAST                7 (j)
+                STORE_SUBSCR
+                JUMP_BACKWARD           12 (to L7)
+
+   7    L8:     END_FOR
+                POP_TOP
+
+   9            LOAD_GLOBAL              3 (range + NULL)
+                LOAD_CONST               1 (1)
+                LOAD_FAST                2 (rows)
+                CALL                     2
+                GET_ITER
+        L9:     FOR_ITER               106 (to L13)
+                STORE_FAST               6 (i)
+
+  10            LOAD_GLOBAL              3 (range + NULL)
+                LOAD_CONST               1 (1)
+                LOAD_FAST                3 (cols)
+                CALL                     2
+                GET_ITER
+       L10:     FOR_ITER                87 (to L12)
+                STORE_FAST               7 (j)
+
+  11            LOAD_FAST_LOAD_FAST      6 (a, i)
+                LOAD_CONST               1 (1)
+                BINARY_OP               10 (-)
+                BINARY_SUBSCR
+                LOAD_FAST_LOAD_FAST     23 (b, j)
+                LOAD_CONST               1 (1)
+                BINARY_OP               10 (-)
+                BINARY_SUBSCR
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       20 (to L11)
+
+  12            LOAD_FAST_LOAD_FAST     86 (dp, i)
+                LOAD_CONST               1 (1)
+                BINARY_OP               10 (-)
+                BINARY_SUBSCR
+                LOAD_FAST                7 (j)
+                LOAD_CONST               1 (1)
+                BINARY_OP               10 (-)
+                BINARY_SUBSCR
+                LOAD_FAST_LOAD_FAST     86 (dp, i)
+                BINARY_SUBSCR
+                LOAD_FAST                7 (j)
+                STORE_SUBSCR
+                JUMP_BACKWARD           39 (to L10)
+
+  14   L11:     LOAD_CONST               1 (1)
+                LOAD_GLOBAL              5 (min + NULL)
+
+  15            LOAD_FAST_LOAD_FAST     86 (dp, i)
+                LOAD_CONST               1 (1)
+                BINARY_OP               10 (-)
+                BINARY_SUBSCR
+                LOAD_FAST                7 (j)
+                BINARY_SUBSCR
+
+  16            LOAD_FAST_LOAD_FAST     86 (dp, i)
+                BINARY_SUBSCR
+                LOAD_FAST                7 (j)
+                LOAD_CONST               1 (1)
+                BINARY_OP               10 (-)
+                BINARY_SUBSCR
+
+  17            LOAD_FAST_LOAD_FAST     86 (dp, i)
+                LOAD_CONST               1 (1)
+                BINARY_OP               10 (-)
+                BINARY_SUBSCR
+                LOAD_FAST                7 (j)
+                LOAD_CONST               1 (1)
+                BINARY_OP               10 (-)
+                BINARY_SUBSCR
+
+  14            CALL                     3
+                BINARY_OP                0 (+)
+                LOAD_FAST_LOAD_FAST     86 (dp, i)
+                BINARY_SUBSCR
+                LOAD_FAST                7 (j)
+                STORE_SUBSCR
+                JUMP_BACKWARD           89 (to L10)
+
+  10   L12:     END_FOR
+                POP_TOP
+                JUMP_BACKWARD          108 (to L9)
+
+   9   L13:     END_FOR
+                POP_TOP
+
+  19            LOAD_FAST                5 (dp)
+                LOAD_CONST               3 (-1)
+                BINARY_SUBSCR
+                LOAD_CONST               3 (-1)
+                BINARY_SUBSCR
+                RETURN_VALUE
+
+  --   L14:     SWAP                     2
+                POP_TOP
+
+   4            SWAP                     2
+                STORE_FAST               4 (_)
+                RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L14 [2]

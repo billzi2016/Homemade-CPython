@@ -1,0 +1,56 @@
+========== HUMAN READABLE SUMMARY ==========
+source: /Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_string_methods.py
+output: /Users/bizi/Desktop/GitHub/Homemade-CPython/py2pyc-parser/generated/pyc/test_string_methods.pyc
+ast: nodes=43, top_level=[Assign, Assert, Assert, Assert, Assert]
+code: name=<module>, argcount=0, posonly=0, kwonly=0, nlocals=0, stacksize=4, flags=16777216, consts=7, names=4
+structure:
+  - Assign: text = '  hello world  '
+  - Assert: text.strip() == 'hello world'
+  - Assert: text.upper() == '  HELLO WORLD  '
+  - Assert: 'world' in text
+  - Assert: text.replace('world', 'python').strip() == 'hello python'
+
+========== DISASSEMBLY ==========
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('  hello world  ')
+              STORE_NAME               0 (text)
+
+  3           LOAD_NAME                0 (text)
+              LOAD_ATTR                3 (strip + NULL|self)
+              CALL                     0
+              LOAD_CONST               1 ('hello world')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+  4   L1:     LOAD_NAME                0 (text)
+              LOAD_ATTR                5 (upper + NULL|self)
+              CALL                     0
+              LOAD_CONST               2 ('  HELLO WORLD  ')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+  5   L2:     LOAD_CONST               3 ('world')
+              LOAD_NAME                0 (text)
+              CONTAINS_OP              0
+              POP_JUMP_IF_TRUE         2 (to L3)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+  6   L3:     LOAD_NAME                0 (text)
+              LOAD_ATTR                7 (replace + NULL|self)
+              LOAD_CONST               3 ('world')
+              LOAD_CONST               4 ('python')
+              CALL                     2
+              LOAD_ATTR                3 (strip + NULL|self)
+              CALL                     0
+              LOAD_CONST               5 ('hello python')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L4)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L4:     RETURN_CONST             6 (None)

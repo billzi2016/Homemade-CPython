@@ -1,0 +1,80 @@
+========== HUMAN READABLE SUMMARY ==========
+source: /Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_bool_short_circuit.py
+output: /Users/bizi/Desktop/GitHub/Homemade-CPython/py2pyc-parser/generated/pyc/test_bool_short_circuit.pyc
+ast: nodes=53, top_level=[Assign, FunctionDef, FunctionDef, Assign, Assert, Assert]
+code: name=<module>, argcount=0, posonly=0, kwonly=0, nlocals=0, stacksize=2, flags=16777216, consts=5, names=4
+structure:
+  - Assign: state = []
+  - FunctionDef: left()
+    - Expr: state.append('left')
+    - Return: False
+  - FunctionDef: right()
+    - Expr: state.append('right')
+    - Return: True
+  - Assign: value = left() and right()
+  - Assert: value is False
+  - Assert: state == ['left']
+
+========== DISASSEMBLY ==========
+  0           RESUME                   0
+
+  1           BUILD_LIST               0
+              STORE_NAME               0 (state)
+
+  4           LOAD_CONST               0 (<code object left at 0x1031e9630, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_bool_short_circuit.py", line 4>)
+              MAKE_FUNCTION
+              STORE_NAME               1 (left)
+
+  9           LOAD_CONST               1 (<code object right at 0x1031e8c30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_bool_short_circuit.py", line 9>)
+              MAKE_FUNCTION
+              STORE_NAME               2 (right)
+
+ 14           LOAD_NAME                1 (left)
+              PUSH_NULL
+              CALL                     0
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE        7 (to L1)
+              POP_TOP
+              LOAD_NAME                2 (right)
+              PUSH_NULL
+              CALL                     0
+      L1:     STORE_NAME               3 (value)
+
+ 15           LOAD_NAME                3 (value)
+              LOAD_CONST               2 (False)
+              IS_OP                    0
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 16   L2:     LOAD_NAME                0 (state)
+              LOAD_CONST               3 ('left')
+              BUILD_LIST               1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L3)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L3:     RETURN_CONST             4 (None)
+
+Disassembly of <code object left at 0x1031e9630, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_bool_short_circuit.py", line 4>:
+  4           RESUME                   0
+
+  5           LOAD_GLOBAL              0 (state)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_CONST               1 ('left')
+              CALL                     1
+              POP_TOP
+
+  6           RETURN_CONST             2 (False)
+
+Disassembly of <code object right at 0x1031e8c30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_bool_short_circuit.py", line 9>:
+  9           RESUME                   0
+
+ 10           LOAD_GLOBAL              0 (state)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_CONST               1 ('right')
+              CALL                     1
+              POP_TOP
+
+ 11           RETURN_CONST             2 (True)

@@ -1,0 +1,106 @@
+========== HUMAN READABLE SUMMARY ==========
+source: /Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_daily_temperatures.py
+output: /Users/bizi/Desktop/GitHub/Homemade-CPython/py2pyc-parser/generated/pyc/test_daily_temperatures.pyc
+ast: nodes=112, top_level=[FunctionDef, Assert]
+code: name=<module>, argcount=0, posonly=0, kwonly=0, nlocals=0, stacksize=4, flags=16777216, consts=4, names=1
+structure:
+  - FunctionDef: daily_temperatures(temps)
+    - Assign: answer = [0] * len(temps)
+    - Assign: stack = []
+    - For: (index, value) in enumerate(temps)
+      - While: stack and temps[stack[-1]] < value
+        - Assign: prev = stack.pop()
+        - Assign: answer[prev] = index - prev
+      - Expr: stack.append(index)
+    - Return: answer
+  - Assert: daily_temperatures([73, 74, 75, 71, 69, 72, 76, 73]) == [1, 1, 4, 2, 1, 1, 0, 0]
+
+========== DISASSEMBLY ==========
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object daily_temperatures at 0x103125fb0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_daily_temperatures.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (daily_temperatures)
+
+ 12           LOAD_NAME                0 (daily_temperatures)
+              PUSH_NULL
+              BUILD_LIST               0
+              LOAD_CONST               1 ((73, 74, 75, 71, 69, 72, 76, 73))
+              LIST_EXTEND              1
+              CALL                     1
+              BUILD_LIST               0
+              LOAD_CONST               2 ((1, 1, 4, 2, 1, 1, 0, 0))
+              LIST_EXTEND              1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L1:     RETURN_CONST             3 (None)
+
+Disassembly of <code object daily_temperatures at 0x103125fb0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_daily_temperatures.py", line 1>:
+  1           RESUME                   0
+
+  2           LOAD_CONST               1 (0)
+              BUILD_LIST               1
+              LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (temps)
+              CALL                     1
+              BINARY_OP                5 (*)
+              STORE_FAST               1 (answer)
+
+  3           BUILD_LIST               0
+              STORE_FAST               2 (stack)
+
+  4           LOAD_GLOBAL              3 (enumerate + NULL)
+              LOAD_FAST                0 (temps)
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER                82 (to L4)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   52 (index, value)
+
+  5           LOAD_FAST                2 (stack)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       53 (to L3)
+              LOAD_FAST_LOAD_FAST      2 (temps, stack)
+              LOAD_CONST               2 (-1)
+              BINARY_SUBSCR
+              BINARY_SUBSCR
+              LOAD_FAST                4 (value)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       42 (to L3)
+
+  6   L2:     LOAD_FAST                2 (stack)
+              LOAD_ATTR                5 (pop + NULL|self)
+              CALL                     0
+              STORE_FAST               5 (prev)
+
+  7           LOAD_FAST_LOAD_FAST     53 (index, prev)
+              BINARY_OP               10 (-)
+              LOAD_FAST_LOAD_FAST     21 (answer, prev)
+              STORE_SUBSCR
+
+  5           LOAD_FAST                2 (stack)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       13 (to L3)
+              LOAD_FAST_LOAD_FAST      2 (temps, stack)
+              LOAD_CONST               2 (-1)
+              BINARY_SUBSCR
+              BINARY_SUBSCR
+              LOAD_FAST                4 (value)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        2 (to L3)
+              JUMP_BACKWARD           42 (to L2)
+
+  8   L3:     LOAD_FAST                2 (stack)
+              LOAD_ATTR                7 (append + NULL|self)
+              LOAD_FAST                3 (index)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           84 (to L1)
+
+  4   L4:     END_FOR
+              POP_TOP
+
+  9           LOAD_FAST                1 (answer)
+              RETURN_VALUE

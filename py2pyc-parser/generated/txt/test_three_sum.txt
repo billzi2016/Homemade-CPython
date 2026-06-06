@@ -1,0 +1,236 @@
+========== HUMAN READABLE SUMMARY ==========
+source: /Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_three_sum.py
+output: /Users/bizi/Desktop/GitHub/Homemade-CPython/py2pyc-parser/generated/pyc/test_three_sum.pyc
+ast: nodes=266, top_level=[FunctionDef, Assert]
+code: name=<module>, argcount=0, posonly=0, kwonly=0, nlocals=0, stacksize=4, flags=16777216, consts=5, names=1
+structure:
+  - FunctionDef: three_sum(nums)
+    - Assign: nums = sorted(nums)
+    - Assign: answer = []
+    - For: i in range(len(nums))
+      - If: i > 0 and nums[i] == nums[i - 1]
+        - Continue: continue
+      - Assign: left = i + 1
+      - Assign: right = len(nums) - 1
+      - While: left < right
+        - Assign: total = nums[i] + nums[left] + nums[right]
+        - If: total == 0
+          - Expr: answer.append([nums[i], nums[left], nums[right]])
+          - AugAssign: left += 1
+          - AugAssign: right -= 1
+          - While: left < right and nums[left] == nums[left - 1]
+            - AugAssign: left += 1
+          - While: left < right and nums[right] == nums[right + 1]
+            - AugAssign: right -= 1
+          - Else: else
+            - If: total < 0
+              - AugAssign: left += 1
+              - Else: else
+                - AugAssign: right -= 1
+    - Return: answer
+  - Assert: three_sum([-1, 0, 1, 2, -1, -4]) == [[-1, -1, 2], [-1, 0, 1]]
+
+========== DISASSEMBLY ==========
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object three_sum at 0x152709f70, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_three_sum.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (three_sum)
+
+ 26           LOAD_NAME                0 (three_sum)
+              PUSH_NULL
+              BUILD_LIST               0
+              LOAD_CONST               1 ((-1, 0, 1, 2, -1, -4))
+              LIST_EXTEND              1
+              CALL                     1
+              BUILD_LIST               0
+              LOAD_CONST               2 ((-1, -1, 2))
+              LIST_EXTEND              1
+              BUILD_LIST               0
+              LOAD_CONST               3 ((-1, 0, 1))
+              LIST_EXTEND              1
+              BUILD_LIST               2
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L1:     RETURN_CONST             4 (None)
+
+Disassembly of <code object three_sum at 0x152709f70, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_three_sum.py", line 1>:
+   1            RESUME                   0
+
+   2            LOAD_GLOBAL              1 (sorted + NULL)
+                LOAD_FAST                0 (nums)
+                CALL                     1
+                STORE_FAST               0 (nums)
+
+   3            BUILD_LIST               0
+                STORE_FAST               1 (answer)
+
+   4            LOAD_GLOBAL              3 (range + NULL)
+                LOAD_GLOBAL              5 (len + NULL)
+                LOAD_FAST                0 (nums)
+                CALL                     1
+                CALL                     1
+                GET_ITER
+        L1:     FOR_ITER               217 (to L12)
+                STORE_FAST               2 (i)
+
+   5            LOAD_FAST                2 (i)
+                LOAD_CONST               1 (0)
+                COMPARE_OP             148 (bool(>))
+                POP_JUMP_IF_FALSE       15 (to L2)
+                LOAD_FAST_LOAD_FAST      2 (nums, i)
+                BINARY_SUBSCR
+                LOAD_FAST_LOAD_FAST      2 (nums, i)
+                LOAD_CONST               2 (1)
+                BINARY_OP               10 (-)
+                BINARY_SUBSCR
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        2 (to L2)
+
+   6            JUMP_BACKWARD           24 (to L1)
+
+   7    L2:     LOAD_FAST                2 (i)
+                LOAD_CONST               2 (1)
+                BINARY_OP                0 (+)
+                STORE_FAST               3 (left)
+
+   8            LOAD_GLOBAL              5 (len + NULL)
+                LOAD_FAST                0 (nums)
+                CALL                     1
+                LOAD_CONST               2 (1)
+                BINARY_OP               10 (-)
+                STORE_FAST               4 (right)
+
+   9            LOAD_FAST_LOAD_FAST     52 (left, right)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_TRUE         2 (to L3)
+                JUMP_BACKWARD           50 (to L1)
+
+  10    L3:     LOAD_FAST_LOAD_FAST      2 (nums, i)
+                BINARY_SUBSCR
+                LOAD_FAST_LOAD_FAST      3 (nums, left)
+                BINARY_SUBSCR
+                BINARY_OP                0 (+)
+                LOAD_FAST_LOAD_FAST      4 (nums, right)
+                BINARY_SUBSCR
+                BINARY_OP                0 (+)
+                STORE_FAST               5 (total)
+
+  11            LOAD_FAST                5 (total)
+                LOAD_CONST               1 (0)
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE      123 (to L8)
+
+  12            LOAD_FAST                1 (answer)
+                LOAD_ATTR                7 (append + NULL|self)
+                LOAD_FAST_LOAD_FAST      2 (nums, i)
+                BINARY_SUBSCR
+                LOAD_FAST_LOAD_FAST      3 (nums, left)
+                BINARY_SUBSCR
+                LOAD_FAST_LOAD_FAST      4 (nums, right)
+                BINARY_SUBSCR
+                BUILD_LIST               3
+                CALL                     1
+                POP_TOP
+
+  13            LOAD_FAST                3 (left)
+                LOAD_CONST               2 (1)
+                BINARY_OP               13 (+=)
+                STORE_FAST               3 (left)
+
+  14            LOAD_FAST                4 (right)
+                LOAD_CONST               2 (1)
+                BINARY_OP               23 (-=)
+                STORE_FAST               4 (right)
+
+  15            LOAD_FAST_LOAD_FAST     52 (left, right)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       38 (to L5)
+                LOAD_FAST_LOAD_FAST      3 (nums, left)
+                BINARY_SUBSCR
+                LOAD_FAST_LOAD_FAST      3 (nums, left)
+                LOAD_CONST               2 (1)
+                BINARY_OP               10 (-)
+                BINARY_SUBSCR
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       25 (to L5)
+
+  16    L4:     LOAD_FAST                3 (left)
+                LOAD_CONST               2 (1)
+                BINARY_OP               13 (+=)
+                STORE_FAST               3 (left)
+
+  15            LOAD_FAST_LOAD_FAST     52 (left, right)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       15 (to L5)
+                LOAD_FAST_LOAD_FAST      3 (nums, left)
+                BINARY_SUBSCR
+                LOAD_FAST_LOAD_FAST      3 (nums, left)
+                LOAD_CONST               2 (1)
+                BINARY_OP               10 (-)
+                BINARY_SUBSCR
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        2 (to L5)
+                JUMP_BACKWARD           25 (to L4)
+
+  17    L5:     LOAD_FAST_LOAD_FAST     52 (left, right)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       38 (to L7)
+                LOAD_FAST_LOAD_FAST      4 (nums, right)
+                BINARY_SUBSCR
+                LOAD_FAST_LOAD_FAST      4 (nums, right)
+                LOAD_CONST               2 (1)
+                BINARY_OP                0 (+)
+                BINARY_SUBSCR
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE       25 (to L7)
+
+  18    L6:     LOAD_FAST                4 (right)
+                LOAD_CONST               2 (1)
+                BINARY_OP               23 (-=)
+                STORE_FAST               4 (right)
+
+  17            LOAD_FAST_LOAD_FAST     52 (left, right)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE       15 (to L7)
+                LOAD_FAST_LOAD_FAST      4 (nums, right)
+                BINARY_SUBSCR
+                LOAD_FAST_LOAD_FAST      4 (nums, right)
+                LOAD_CONST               2 (1)
+                BINARY_OP                0 (+)
+                BINARY_SUBSCR
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_FALSE        2 (to L7)
+                JUMP_BACKWARD           25 (to L6)
+
+  --    L7:     JUMP_FORWARD            17 (to L10)
+
+  19    L8:     LOAD_FAST                5 (total)
+                LOAD_CONST               1 (0)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE        6 (to L9)
+
+  20            LOAD_FAST                3 (left)
+                LOAD_CONST               2 (1)
+                BINARY_OP               13 (+=)
+                STORE_FAST               3 (left)
+                JUMP_FORWARD             5 (to L10)
+
+  22    L9:     LOAD_FAST                4 (right)
+                LOAD_CONST               2 (1)
+                BINARY_OP               23 (-=)
+                STORE_FAST               4 (right)
+
+   9   L10:     LOAD_FAST_LOAD_FAST     52 (left, right)
+                COMPARE_OP              18 (bool(<))
+                POP_JUMP_IF_FALSE        2 (to L11)
+                JUMP_BACKWARD          167 (to L3)
+       L11:     JUMP_BACKWARD          219 (to L1)
+
+   4   L12:     END_FOR
+                POP_TOP
+
+  23            LOAD_FAST                1 (answer)
+                RETURN_VALUE

@@ -1,0 +1,116 @@
+========== HUMAN READABLE SUMMARY ==========
+source: /Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_product_except_self.py
+output: /Users/bizi/Desktop/GitHub/Homemade-CPython/py2pyc-parser/generated/pyc/test_product_except_self.pyc
+ast: nodes=115, top_level=[FunctionDef, Assert]
+code: name=<module>, argcount=0, posonly=0, kwonly=0, nlocals=0, stacksize=4, flags=16777216, consts=4, names=1
+structure:
+  - FunctionDef: product_except_self(nums)
+    - Assign: length = len(nums)
+    - Assign: answer = [1] * length
+    - Assign: prefix = 1
+    - For: i in range(length)
+      - Assign: answer[i] = prefix
+      - AugAssign: prefix *= nums[i]
+    - Assign: suffix = 1
+    - For: i in range(length - 1, -1, -1)
+      - AugAssign: answer[i] *= suffix
+      - AugAssign: suffix *= nums[i]
+    - Return: answer
+  - Assert: product_except_self([1, 2, 3, 4]) == [24, 12, 8, 6]
+
+========== DISASSEMBLY ==========
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object product_except_self at 0x1031f70a0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_product_except_self.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (product_except_self)
+
+ 15           LOAD_NAME                0 (product_except_self)
+              PUSH_NULL
+              BUILD_LIST               0
+              LOAD_CONST               1 ((1, 2, 3, 4))
+              LIST_EXTEND              1
+              CALL                     1
+              BUILD_LIST               0
+              LOAD_CONST               2 ((24, 12, 8, 6))
+              LIST_EXTEND              1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L1:     RETURN_CONST             3 (None)
+
+Disassembly of <code object product_except_self at 0x1031f70a0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_product_except_self.py", line 1>:
+  1           RESUME                   0
+
+  2           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (nums)
+              CALL                     1
+              STORE_FAST               1 (length)
+
+  3           LOAD_CONST               1 (1)
+              BUILD_LIST               1
+              LOAD_FAST                1 (length)
+              BINARY_OP                5 (*)
+              STORE_FAST               2 (answer)
+
+  4           LOAD_CONST               1 (1)
+              STORE_FAST               3 (prefix)
+
+  5           LOAD_GLOBAL              3 (range + NULL)
+              LOAD_FAST                1 (length)
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER                14 (to L2)
+              STORE_FAST               4 (i)
+
+  6           LOAD_FAST_LOAD_FAST     50 (prefix, answer)
+              LOAD_FAST                4 (i)
+              STORE_SUBSCR
+
+  7           LOAD_FAST_LOAD_FAST     48 (prefix, nums)
+              LOAD_FAST                4 (i)
+              BINARY_SUBSCR
+              BINARY_OP               18 (*=)
+              STORE_FAST               3 (prefix)
+              JUMP_BACKWARD           16 (to L1)
+
+  5   L2:     END_FOR
+              POP_TOP
+
+  8           LOAD_CONST               1 (1)
+              STORE_FAST               5 (suffix)
+
+  9           LOAD_GLOBAL              3 (range + NULL)
+              LOAD_FAST                1 (length)
+              LOAD_CONST               1 (1)
+              BINARY_OP               10 (-)
+              LOAD_CONST               2 (-1)
+              LOAD_CONST               2 (-1)
+              CALL                     3
+              GET_ITER
+      L3:     FOR_ITER                22 (to L4)
+              STORE_FAST               4 (i)
+
+ 10           LOAD_FAST_LOAD_FAST     36 (answer, i)
+              COPY                     2
+              COPY                     2
+              BINARY_SUBSCR
+              LOAD_FAST                5 (suffix)
+              BINARY_OP               18 (*=)
+              SWAP                     3
+              SWAP                     2
+              STORE_SUBSCR
+
+ 11           LOAD_FAST_LOAD_FAST     80 (suffix, nums)
+              LOAD_FAST                4 (i)
+              BINARY_SUBSCR
+              BINARY_OP               18 (*=)
+              STORE_FAST               5 (suffix)
+              JUMP_BACKWARD           24 (to L3)
+
+  9   L4:     END_FOR
+              POP_TOP
+
+ 12           LOAD_FAST                2 (answer)
+              RETURN_VALUE

@@ -1,0 +1,124 @@
+========== HUMAN READABLE SUMMARY ==========
+source: /Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_coin_change.py
+output: /Users/bizi/Desktop/GitHub/Homemade-CPython/py2pyc-parser/generated/pyc/test_coin_change.pyc
+ast: nodes=133, top_level=[FunctionDef, Assert, Assert]
+code: name=<module>, argcount=0, posonly=0, kwonly=0, nlocals=0, stacksize=4, flags=16777216, consts=7, names=1
+structure:
+  - FunctionDef: coin_change(coins, amount)
+    - Assign: dp = [amount + 1] * (amount + 1)
+    - Assign: dp[0] = 0
+    - For: value in range(1, amount + 1)
+      - For: coin in coins
+        - If: coin <= value
+          - Assign: dp[value] = min(dp[value], dp[value - coin] + 1)
+    - If: dp[amount] == amount + 1
+      - Return: -1
+    - Return: dp[amount]
+  - Assert: coin_change([1, 2, 5], 11) == 3
+  - Assert: coin_change([2], 3) == -1
+
+========== DISASSEMBLY ==========
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object coin_change at 0x1031f70a0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_coin_change.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (coin_change)
+
+ 13           LOAD_NAME                0 (coin_change)
+              PUSH_NULL
+              BUILD_LIST               0
+              LOAD_CONST               1 ((1, 2, 5))
+              LIST_EXTEND              1
+              LOAD_CONST               2 (11)
+              CALL                     2
+              LOAD_CONST               3 (3)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 14   L1:     LOAD_NAME                0 (coin_change)
+              PUSH_NULL
+              LOAD_CONST               4 (2)
+              BUILD_LIST               1
+              LOAD_CONST               3 (3)
+              CALL                     2
+              LOAD_CONST               5 (-1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L2:     RETURN_CONST             6 (None)
+
+Disassembly of <code object coin_change at 0x1031f70a0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_coin_change.py", line 1>:
+  1           RESUME                   0
+
+  2           LOAD_FAST                1 (amount)
+              LOAD_CONST               1 (1)
+              BINARY_OP                0 (+)
+              BUILD_LIST               1
+              LOAD_FAST                1 (amount)
+              LOAD_CONST               1 (1)
+              BINARY_OP                0 (+)
+              BINARY_OP                5 (*)
+              STORE_FAST               2 (dp)
+
+  3           LOAD_CONST               2 (0)
+              LOAD_FAST                2 (dp)
+              LOAD_CONST               2 (0)
+              STORE_SUBSCR
+
+  4           LOAD_GLOBAL              1 (range + NULL)
+              LOAD_CONST               1 (1)
+              LOAD_FAST                1 (amount)
+              LOAD_CONST               1 (1)
+              BINARY_OP                0 (+)
+              CALL                     2
+              GET_ITER
+      L1:     FOR_ITER                43 (to L5)
+              STORE_FAST               3 (value)
+
+  5           LOAD_FAST                0 (coins)
+              GET_ITER
+      L2:     FOR_ITER                34 (to L4)
+              STORE_FAST               4 (coin)
+
+  6           LOAD_FAST_LOAD_FAST     67 (coin, value)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_TRUE         2 (to L3)
+              JUMP_BACKWARD           10 (to L2)
+
+  7   L3:     LOAD_GLOBAL              3 (min + NULL)
+              LOAD_FAST_LOAD_FAST     35 (dp, value)
+              BINARY_SUBSCR
+              LOAD_FAST_LOAD_FAST     35 (dp, value)
+              LOAD_FAST                4 (coin)
+              BINARY_OP               10 (-)
+              BINARY_SUBSCR
+              LOAD_CONST               1 (1)
+              BINARY_OP                0 (+)
+              CALL                     2
+              LOAD_FAST_LOAD_FAST     35 (dp, value)
+              STORE_SUBSCR
+              JUMP_BACKWARD           36 (to L2)
+
+  5   L4:     END_FOR
+              POP_TOP
+              JUMP_BACKWARD           45 (to L1)
+
+  4   L5:     END_FOR
+              POP_TOP
+
+  8           LOAD_FAST_LOAD_FAST     33 (dp, amount)
+              BINARY_SUBSCR
+              LOAD_FAST                1 (amount)
+              LOAD_CONST               1 (1)
+              BINARY_OP                0 (+)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        1 (to L6)
+
+  9           RETURN_CONST             3 (-1)
+
+ 10   L6:     LOAD_FAST_LOAD_FAST     33 (dp, amount)
+              BINARY_SUBSCR
+              RETURN_VALUE

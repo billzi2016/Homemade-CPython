@@ -1,0 +1,95 @@
+========== HUMAN READABLE SUMMARY ==========
+source: /Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_two_sum.py
+output: /Users/bizi/Desktop/GitHub/Homemade-CPython/py2pyc-parser/generated/pyc/test_two_sum.pyc
+ast: nodes=93, top_level=[FunctionDef, Assert, Assert]
+code: name=<module>, argcount=0, posonly=0, kwonly=0, nlocals=0, stacksize=4, flags=16777216, consts=9, names=1
+structure:
+  - FunctionDef: two_sum(nums, target)
+    - Assign: seen = {}
+    - For: (index, value) in enumerate(nums)
+      - Assign: remain = target - value
+      - If: remain in seen
+        - Return: [seen[remain], index]
+      - Assign: seen[value] = index
+    - Return: []
+  - Assert: two_sum([2, 7, 11, 15], 9) == [0, 1]
+  - Assert: two_sum([3, 2, 4], 6) == [1, 2]
+
+========== DISASSEMBLY ==========
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object two_sum at 0x1031d1de0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_two_sum.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (two_sum)
+
+ 11           LOAD_NAME                0 (two_sum)
+              PUSH_NULL
+              BUILD_LIST               0
+              LOAD_CONST               1 ((2, 7, 11, 15))
+              LIST_EXTEND              1
+              LOAD_CONST               2 (9)
+              CALL                     2
+              LOAD_CONST               3 (0)
+              LOAD_CONST               4 (1)
+              BUILD_LIST               2
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 12   L1:     LOAD_NAME                0 (two_sum)
+              PUSH_NULL
+              BUILD_LIST               0
+              LOAD_CONST               5 ((3, 2, 4))
+              LIST_EXTEND              1
+              LOAD_CONST               6 (6)
+              CALL                     2
+              LOAD_CONST               4 (1)
+              LOAD_CONST               7 (2)
+              BUILD_LIST               2
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L2:     RETURN_CONST             8 (None)
+
+Disassembly of <code object two_sum at 0x1031d1de0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_two_sum.py", line 1>:
+  1           RESUME                   0
+
+  2           BUILD_MAP                0
+              STORE_FAST               2 (seen)
+
+  3           LOAD_GLOBAL              1 (enumerate + NULL)
+              LOAD_FAST                0 (nums)
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER                26 (to L3)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   52 (index, value)
+
+  4           LOAD_FAST_LOAD_FAST     20 (target, value)
+              BINARY_OP               10 (-)
+              STORE_FAST               5 (remain)
+
+  5           LOAD_FAST_LOAD_FAST     82 (remain, seen)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE        8 (to L2)
+
+  6           LOAD_FAST_LOAD_FAST     37 (seen, remain)
+              BINARY_SUBSCR
+              LOAD_FAST                3 (index)
+              BUILD_LIST               2
+              SWAP                     2
+              POP_TOP
+              RETURN_VALUE
+
+  7   L2:     LOAD_FAST_LOAD_FAST     50 (index, seen)
+              LOAD_FAST                4 (value)
+              STORE_SUBSCR
+              JUMP_BACKWARD           28 (to L1)
+
+  3   L3:     END_FOR
+              POP_TOP
+
+  8           BUILD_LIST               0
+              RETURN_VALUE

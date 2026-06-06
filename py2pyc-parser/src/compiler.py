@@ -17,10 +17,22 @@ from dataclasses import dataclass
 from pathlib import Path
 from types import CodeType
 
-from .inspector import CodeSummary, PycBuildReport, summarize_code_object
+from .inspector import (
+    CodeSummary,
+    PycBuildReport,
+    build_disassembly_text,
+    format_text_report,
+    summarize_code_object,
+)
 from .parser import summarize_ast, parse_source_to_ast
 from .reader import collect_python_files, read_source_text
-from .writer import build_output_path, write_pyc_file
+from .writer import (
+    DEFAULT_TEXT_OUTPUT_DIR,
+    build_output_path,
+    build_text_output_path,
+    write_pyc_file,
+    write_text_report,
+)
 
 
 @dataclass(slots=True)
@@ -62,6 +74,7 @@ def build_report(
     unit: CompilationUnit,
     input_path: Path,
     output_dir: Path,
+    text_output_dir: Path,
 ) -> PycBuildReport:
     """把单个编译单元整理成最终输出报告。"""
     output_path = build_output_path(
@@ -80,11 +93,17 @@ def build_report(
         output_path=output_path,
         ast_summary=unit.ast_summary,
         code_summary=code_summary,
+        disassembly_text=build_disassembly_text(unit.code_object),
     )
 
 
-def compile_batch(input_path: Path, output_dir: Path, optimize: int) -> list[PycBuildReport]:
-    """批量把输入路径下的 `.py` 文件编译成 `.pyc`。"""
+def compile_batch(
+    input_path: Path,
+    output_dir: Path,
+    optimize: int,
+    text_output_dir: Path = DEFAULT_TEXT_OUTPUT_DIR,
+) -> list[PycBuildReport]:
+    """批量把输入路径下的 `.py` 文件编译成 `.pyc` 并写出人类可读的 `.txt`。"""
     sources = collect_python_files(input_path)
     if not sources:
         raise ValueError(f"No .py files found under: {input_path}")
@@ -93,5 +112,17 @@ def compile_batch(input_path: Path, output_dir: Path, optimize: int) -> list[Pyc
     for source_path in sources:
         # 当前阶段每个文件独立编译，出问题时更容易定位是哪一个样例失败了。
         unit = build_compilation_unit(source_path, optimize=optimize)
-        reports.append(build_report(unit, input_path=input_path, output_dir=output_dir))
+        report = build_report(
+            unit,
+            input_path=input_path,
+            output_dir=output_dir,
+            text_output_dir=text_output_dir,
+        )
+        text_output_path = build_text_output_path(
+            source=unit.source_path,
+            root=input_path,
+            output_dir=text_output_dir,
+        )
+        write_text_report(text_output_path, format_text_report(report))
+        reports.append(report)
     return reports

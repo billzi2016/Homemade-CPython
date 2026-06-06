@@ -1,0 +1,181 @@
+========== HUMAN READABLE SUMMARY ==========
+source: /Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_same_tree.py
+output: /Users/bizi/Desktop/GitHub/Homemade-CPython/py2pyc-parser/generated/pyc/test_same_tree.pyc
+ast: nodes=167, top_level=[ClassDef, FunctionDef, Assign, Assign, Assign, Assert, Assert]
+code: name=<module>, argcount=0, posonly=0, kwonly=0, nlocals=0, stacksize=7, flags=16777216, consts=10, names=5
+structure:
+  - ClassDef: Node
+    - FunctionDef: __init__(self, value, left, right)
+      - Assign: self.value = value
+      - Assign: self.left = left
+      - Assign: self.right = right
+  - FunctionDef: is_same_tree(a, b)
+    - If: a is None and b is None
+      - Return: True
+    - If: a is None or b is None
+      - Return: False
+    - Return: a.value == b.value and is_same_tree(a.left, b.left) and is_same_tree(a.right, b.right)
+  - Assign: tree1 = Node(1, Node(2), Node(3))
+  - Assign: tree2 = Node(1, Node(2), Node(3))
+  - Assign: tree3 = Node(1, Node(2), Node(4))
+  - Assert: is_same_tree(tree1, tree2) is True
+  - Assert: is_same_tree(tree1, tree3) is False
+
+========== DISASSEMBLY ==========
+  0           RESUME                   0
+
+  1           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               0 (<code object Node at 0x1031c3a50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_same_tree.py", line 1>)
+              MAKE_FUNCTION
+              LOAD_CONST               1 ('Node')
+              CALL                     2
+              STORE_NAME               0 (Node)
+
+  8           LOAD_CONST               2 (<code object is_same_tree at 0x1031264f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_same_tree.py", line 8>)
+              MAKE_FUNCTION
+              STORE_NAME               1 (is_same_tree)
+
+ 20           LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST               3 (1)
+              LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST               4 (2)
+              CALL                     1
+              LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST               5 (3)
+              CALL                     1
+              CALL                     3
+              STORE_NAME               2 (tree1)
+
+ 21           LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST               3 (1)
+              LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST               4 (2)
+              CALL                     1
+              LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST               5 (3)
+              CALL                     1
+              CALL                     3
+              STORE_NAME               3 (tree2)
+
+ 22           LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST               3 (1)
+              LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST               4 (2)
+              CALL                     1
+              LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST               6 (4)
+              CALL                     1
+              CALL                     3
+              STORE_NAME               4 (tree3)
+
+ 23           LOAD_NAME                1 (is_same_tree)
+              PUSH_NULL
+              LOAD_NAME                2 (tree1)
+              LOAD_NAME                3 (tree2)
+              CALL                     2
+              LOAD_CONST               7 (True)
+              IS_OP                    0
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 24   L1:     LOAD_NAME                1 (is_same_tree)
+              PUSH_NULL
+              LOAD_NAME                2 (tree1)
+              LOAD_NAME                4 (tree3)
+              CALL                     2
+              LOAD_CONST               8 (False)
+              IS_OP                    0
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L2:     RETURN_CONST             9 (None)
+
+Disassembly of <code object Node at 0x1031c3a50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_same_tree.py", line 1>:
+  1           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Node')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (1)
+              STORE_NAME               3 (__firstlineno__)
+
+  2           LOAD_CONST               5 ((None, None))
+              LOAD_CONST               3 (<code object __init__ at 0x102f3ec40, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_same_tree.py", line 2>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               4 (__init__)
+              LOAD_CONST               4 (('left', 'right', 'value'))
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object __init__ at 0x102f3ec40, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_same_tree.py", line 2>:
+  2           RESUME                   0
+
+  3           LOAD_FAST_LOAD_FAST     16 (value, self)
+              STORE_ATTR               0 (value)
+
+  4           LOAD_FAST_LOAD_FAST     32 (left, self)
+              STORE_ATTR               1 (left)
+
+  5           LOAD_FAST_LOAD_FAST     48 (right, self)
+              STORE_ATTR               2 (right)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object is_same_tree at 0x1031264f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_same_tree.py", line 8>:
+  8           RESUME                   0
+
+  9           LOAD_FAST                0 (a)
+              POP_JUMP_IF_NOT_NONE     4 (to L1)
+              LOAD_FAST                1 (b)
+              POP_JUMP_IF_NOT_NONE     1 (to L1)
+
+ 10           RETURN_CONST             1 (True)
+
+ 11   L1:     LOAD_FAST                0 (a)
+              POP_JUMP_IF_NONE         3 (to L2)
+              LOAD_FAST                1 (b)
+              POP_JUMP_IF_NOT_NONE     1 (to L3)
+
+ 12   L2:     RETURN_CONST             2 (False)
+
+ 14   L3:     LOAD_FAST                0 (a)
+              LOAD_ATTR                0 (value)
+              LOAD_FAST                1 (b)
+              LOAD_ATTR                0 (value)
+              COMPARE_OP              72 (==)
+              COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       71 (to L4)
+              POP_TOP
+
+ 15           LOAD_GLOBAL              3 (is_same_tree + NULL)
+              LOAD_FAST                0 (a)
+              LOAD_ATTR                4 (left)
+              LOAD_FAST                1 (b)
+              LOAD_ATTR                4 (left)
+              CALL                     2
+
+ 14           COPY                     1
+              TO_BOOL
+              POP_JUMP_IF_FALSE       32 (to L4)
+              POP_TOP
+
+ 16           LOAD_GLOBAL              3 (is_same_tree + NULL)
+              LOAD_FAST                0 (a)
+              LOAD_ATTR                6 (right)
+              LOAD_FAST                1 (b)
+              LOAD_ATTR                6 (right)
+              CALL                     2
+
+ 13   L4:     RETURN_VALUE

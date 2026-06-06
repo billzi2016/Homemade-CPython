@@ -1,0 +1,86 @@
+========== HUMAN READABLE SUMMARY ==========
+source: /Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_max_subarray.py
+output: /Users/bizi/Desktop/GitHub/Homemade-CPython/py2pyc-parser/generated/pyc/test_max_subarray.pyc
+ast: nodes=92, top_level=[FunctionDef, Assert, Assert]
+code: name=<module>, argcount=0, posonly=0, kwonly=0, nlocals=0, stacksize=4, flags=16777216, consts=5, names=1
+structure:
+  - FunctionDef: max_subarray(nums)
+    - Assign: best = nums[0]
+    - Assign: current = nums[0]
+    - For: value in nums[1:]
+      - Assign: current = max(value, current + value)
+      - Assign: best = max(best, current)
+    - Return: best
+  - Assert: max_subarray([-2, 1, -3, 4, -1, 2, 1, -5, 4]) == 6
+  - Assert: max_subarray([1]) == 1
+
+========== DISASSEMBLY ==========
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object max_subarray at 0x1031d1de0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_max_subarray.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (max_subarray)
+
+ 10           LOAD_NAME                0 (max_subarray)
+              PUSH_NULL
+              BUILD_LIST               0
+              LOAD_CONST               1 ((-2, 1, -3, 4, -1, 2, 1, -5, 4))
+              LIST_EXTEND              1
+              CALL                     1
+              LOAD_CONST               2 (6)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 11   L1:     LOAD_NAME                0 (max_subarray)
+              PUSH_NULL
+              LOAD_CONST               3 (1)
+              BUILD_LIST               1
+              CALL                     1
+              LOAD_CONST               3 (1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L2:     RETURN_CONST             4 (None)
+
+Disassembly of <code object max_subarray at 0x1031d1de0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_max_subarray.py", line 1>:
+  1           RESUME                   0
+
+  2           LOAD_FAST                0 (nums)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              STORE_FAST               1 (best)
+
+  3           LOAD_FAST                0 (nums)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              STORE_FAST               2 (current)
+
+  4           LOAD_FAST                0 (nums)
+              LOAD_CONST               2 (1)
+              LOAD_CONST               0 (None)
+              BINARY_SLICE
+              GET_ITER
+      L1:     FOR_ITER                28 (to L2)
+              STORE_FAST               3 (value)
+
+  5           LOAD_GLOBAL              1 (max + NULL)
+              LOAD_FAST_LOAD_FAST     50 (value, current)
+              LOAD_FAST                3 (value)
+              BINARY_OP                0 (+)
+              CALL                     2
+              STORE_FAST               2 (current)
+
+  6           LOAD_GLOBAL              1 (max + NULL)
+              LOAD_FAST_LOAD_FAST     18 (best, current)
+              CALL                     2
+              STORE_FAST               1 (best)
+              JUMP_BACKWARD           30 (to L1)
+
+  4   L2:     END_FOR
+              POP_TOP
+
+  7           LOAD_FAST                1 (best)
+              RETURN_VALUE

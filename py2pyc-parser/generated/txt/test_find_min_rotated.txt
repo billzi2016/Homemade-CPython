@@ -1,0 +1,98 @@
+========== HUMAN READABLE SUMMARY ==========
+source: /Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_find_min_rotated.py
+output: /Users/bizi/Desktop/GitHub/Homemade-CPython/py2pyc-parser/generated/pyc/test_find_min_rotated.pyc
+ast: nodes=100, top_level=[FunctionDef, Assert, Assert]
+code: name=<module>, argcount=0, posonly=0, kwonly=0, nlocals=0, stacksize=4, flags=16777216, consts=6, names=1
+structure:
+  - FunctionDef: find_min(nums)
+    - Assign: left = 0
+    - Assign: right = len(nums) - 1
+    - While: left < right
+      - Assign: mid = (left + right) // 2
+      - If: nums[mid] > nums[right]
+        - Assign: left = mid + 1
+        - Else: else
+          - Assign: right = mid
+    - Return: nums[left]
+  - Assert: find_min([3, 4, 5, 1, 2]) == 1
+  - Assert: find_min([11, 13, 15, 17]) == 11
+
+========== DISASSEMBLY ==========
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object find_min at 0x1031c9e30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_find_min_rotated.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (find_min)
+
+ 13           LOAD_NAME                0 (find_min)
+              PUSH_NULL
+              BUILD_LIST               0
+              LOAD_CONST               1 ((3, 4, 5, 1, 2))
+              LIST_EXTEND              1
+              CALL                     1
+              LOAD_CONST               2 (1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 14   L1:     LOAD_NAME                0 (find_min)
+              PUSH_NULL
+              BUILD_LIST               0
+              LOAD_CONST               3 ((11, 13, 15, 17))
+              LIST_EXTEND              1
+              CALL                     1
+              LOAD_CONST               4 (11)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L2:     RETURN_CONST             5 (None)
+
+Disassembly of <code object find_min at 0x1031c9e30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_find_min_rotated.py", line 1>:
+  1           RESUME                   0
+
+  2           LOAD_CONST               1 (0)
+              STORE_FAST               1 (left)
+
+  3           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (nums)
+              CALL                     1
+              LOAD_CONST               2 (1)
+              BINARY_OP               10 (-)
+              STORE_FAST               2 (right)
+
+  4           LOAD_FAST_LOAD_FAST     18 (left, right)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       32 (to L4)
+
+  5   L1:     LOAD_FAST_LOAD_FAST     18 (left, right)
+              BINARY_OP                0 (+)
+              LOAD_CONST               3 (2)
+              BINARY_OP                2 (//)
+              STORE_FAST               3 (mid)
+
+  6           LOAD_FAST_LOAD_FAST      3 (nums, mid)
+              BINARY_SUBSCR
+              LOAD_FAST_LOAD_FAST      2 (nums, right)
+              BINARY_SUBSCR
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_FALSE        6 (to L2)
+
+  7           LOAD_FAST                3 (mid)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              STORE_FAST               1 (left)
+              JUMP_FORWARD             2 (to L3)
+
+  9   L2:     LOAD_FAST                3 (mid)
+              STORE_FAST               2 (right)
+
+  4   L3:     LOAD_FAST_LOAD_FAST     18 (left, right)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        2 (to L4)
+              JUMP_BACKWARD           32 (to L1)
+
+ 10   L4:     LOAD_FAST_LOAD_FAST      1 (nums, left)
+              BINARY_SUBSCR
+              RETURN_VALUE

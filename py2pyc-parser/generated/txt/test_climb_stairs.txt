@@ -1,0 +1,94 @@
+========== HUMAN READABLE SUMMARY ==========
+source: /Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_climb_stairs.py
+output: /Users/bizi/Desktop/GitHub/Homemade-CPython/py2pyc-parser/generated/pyc/test_climb_stairs.pyc
+ast: nodes=77, top_level=[FunctionDef, Assert, Assert, Assert]
+code: name=<module>, argcount=0, posonly=0, kwonly=0, nlocals=0, stacksize=3, flags=16777216, consts=6, names=1
+structure:
+  - FunctionDef: climb_stairs(n)
+    - If: n <= 2
+      - Return: n
+    - Assign: a = 1
+    - Assign: b = 2
+    - For: _ in range(3, n + 1)
+      - Assign: (a, b) = (b, a + b)
+    - Return: b
+  - Assert: climb_stairs(2) == 2
+  - Assert: climb_stairs(3) == 3
+  - Assert: climb_stairs(5) == 8
+
+========== DISASSEMBLY ==========
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object climb_stairs at 0x103183bd0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_climb_stairs.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (climb_stairs)
+
+ 11           LOAD_NAME                0 (climb_stairs)
+              PUSH_NULL
+              LOAD_CONST               1 (2)
+              CALL                     1
+              LOAD_CONST               1 (2)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 12   L1:     LOAD_NAME                0 (climb_stairs)
+              PUSH_NULL
+              LOAD_CONST               2 (3)
+              CALL                     1
+              LOAD_CONST               2 (3)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 13   L2:     LOAD_NAME                0 (climb_stairs)
+              PUSH_NULL
+              LOAD_CONST               3 (5)
+              CALL                     1
+              LOAD_CONST               4 (8)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L3)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L3:     RETURN_CONST             5 (None)
+
+Disassembly of <code object climb_stairs at 0x103183bd0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_climb_stairs.py", line 1>:
+  1           RESUME                   0
+
+  2           LOAD_FAST                0 (n)
+              LOAD_CONST               1 (2)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE        2 (to L1)
+
+  3           LOAD_FAST                0 (n)
+              RETURN_VALUE
+
+  4   L1:     LOAD_CONST               2 (1)
+              STORE_FAST               1 (a)
+
+  5           LOAD_CONST               1 (2)
+              STORE_FAST               2 (b)
+
+  6           LOAD_GLOBAL              1 (range + NULL)
+              LOAD_CONST               3 (3)
+              LOAD_FAST                0 (n)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              CALL                     2
+              GET_ITER
+      L2:     FOR_ITER                 8 (to L3)
+              STORE_FAST               3 (_)
+
+  7           LOAD_FAST_LOAD_FAST     33 (b, a)
+              LOAD_FAST                2 (b)
+              BINARY_OP                0 (+)
+              STORE_FAST_STORE_FAST   33 (b, a)
+              JUMP_BACKWARD           10 (to L2)
+
+  6   L3:     END_FOR
+              POP_TOP
+
+  8           LOAD_FAST                2 (b)
+              RETURN_VALUE

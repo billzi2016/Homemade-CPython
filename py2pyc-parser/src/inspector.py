@@ -4,15 +4,21 @@
 
 phase1 的目标不是只生成 `.pyc`，还要让这条链路具备教学价值。
 所以这里会把 AST 和 code object 的关键信息压缩成稳定、清楚的输出。
+
+到了 phase2，这里还承担另一件事：
+- 为每个样例产出一份接近 `dis` 风格的可读文本
+- 让人既能看结构摘要，也能直接看 opcode 级别的反汇编结果
 """
 
 from __future__ import annotations
 
+import dis
+import io
 from dataclasses import dataclass
 from pathlib import Path
 from types import CodeType
 
-from .parser import AstSummary
+from .parser import AstSummary, StructuredNode
 
 
 @dataclass(slots=True)
@@ -38,6 +44,7 @@ class PycBuildReport:
     output_path: Path
     ast_summary: AstSummary
     code_summary: CodeSummary
+    disassembly_text: str
 
 
 def summarize_code_object(code_object: CodeType) -> CodeSummary:
@@ -61,27 +68,47 @@ def format_report(report: PycBuildReport) -> str:
     code_summary = report.code_summary
 
     top_level = ", ".join(ast_summary.top_level_statements) or "(empty)"
+    lines = [
+        f"source: {report.source_path}",
+        f"output: {report.output_path}",
+        (
+            "ast: "
+            f"nodes={ast_summary.module_node_count}, "
+            f"top_level=[{top_level}]"
+        ),
+        (
+            "code: "
+            f"name={code_summary.code_name}, "
+            f"argcount={code_summary.argcount}, "
+            f"posonly={code_summary.posonlyargcount}, "
+            f"kwonly={code_summary.kwonlyargcount}, "
+            f"nlocals={code_summary.nlocals}, "
+            f"stacksize={code_summary.stacksize}, "
+            f"flags={code_summary.flags}, "
+            f"consts={code_summary.const_count}, "
+            f"names={code_summary.names_count}"
+        ),
+        "structure:",
+    ]
+    lines.extend(format_structured_nodes(ast_summary.structured_module.statements, indent=1))
+    return "\n".join(lines)
+
+
+def format_text_report(report: PycBuildReport) -> str:
+    """把单个报告格式化成写入 `.txt` 的完整文本。"""
+    # 这里故意把两段内容分开：
+    # 1. 结构化的人类可读摘要
+    # 2. 接近 dis 的反汇编文本
+    #
+    # 这样既保留教学型总览，也方便直接对照 opcode。
     return "\n".join(
         [
-            f"source: {report.source_path}",
-            f"output: {report.output_path}",
-            (
-                "ast: "
-                f"nodes={ast_summary.module_node_count}, "
-                f"top_level=[{top_level}]"
-            ),
-            (
-                "code: "
-                f"name={code_summary.code_name}, "
-                f"argcount={code_summary.argcount}, "
-                f"posonly={code_summary.posonlyargcount}, "
-                f"kwonly={code_summary.kwonlyargcount}, "
-                f"nlocals={code_summary.nlocals}, "
-                f"stacksize={code_summary.stacksize}, "
-                f"flags={code_summary.flags}, "
-                f"consts={code_summary.const_count}, "
-                f"names={code_summary.names_count}"
-            ),
+            "========== HUMAN READABLE SUMMARY ==========",
+            format_report(report),
+            "",
+            "========== DISASSEMBLY ==========",
+            report.disassembly_text.rstrip(),
+            "",
         ]
     )
 
@@ -98,3 +125,24 @@ def format_batch_report(reports: list[PycBuildReport]) -> str:
         lines.append(format_report(report))
 
     return "\n".join(lines)
+
+
+def format_structured_nodes(nodes: list[StructuredNode], indent: int) -> list[str]:
+    """把结构化节点递归格式化成缩进文本。"""
+    lines: list[str] = []
+    prefix = "  " * indent
+    for node in nodes:
+        lines.append(f"{prefix}- {node.kind}: {node.detail}")
+        if node.children:
+            lines.extend(format_structured_nodes(node.children, indent=indent + 1))
+    return lines
+
+
+def build_disassembly_text(code_object: CodeType) -> str:
+    """生成接近 `dis` 命令输出风格的反汇编文本。"""
+    # 使用标准库 dis 生成 opcode 级别的文本。
+    # 这里不自己重新实现反汇编排版，先复用 CPython 已验证的展示形式，
+    # 让 txt 输出尽量接近用户希望看到的那种格式。
+    buffer = io.StringIO()
+    dis.dis(code_object, file=buffer)
+    return buffer.getvalue()

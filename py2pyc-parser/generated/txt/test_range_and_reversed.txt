@@ -1,0 +1,51 @@
+========== HUMAN READABLE SUMMARY ==========
+source: /Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_range_and_reversed.py
+output: /Users/bizi/Desktop/GitHub/Homemade-CPython/py2pyc-parser/generated/pyc/test_range_and_reversed.pyc
+ast: nodes=47, top_level=[Assign, Assign, Assert, Assert]
+code: name=<module>, argcount=0, posonly=0, kwonly=0, nlocals=0, stacksize=6, flags=16777216, consts=5, names=5
+structure:
+  - Assign: nums = list(range(1, 6))
+  - Assign: reverse_nums = list(reversed(nums))
+  - Assert: nums == [1, 2, 3, 4, 5]
+  - Assert: reverse_nums == [5, 4, 3, 2, 1]
+
+========== DISASSEMBLY ==========
+  0           RESUME                   0
+
+  1           LOAD_NAME                0 (list)
+              PUSH_NULL
+              LOAD_NAME                1 (range)
+              PUSH_NULL
+              LOAD_CONST               0 (1)
+              LOAD_CONST               1 (6)
+              CALL                     2
+              CALL                     1
+              STORE_NAME               2 (nums)
+
+  2           LOAD_NAME                0 (list)
+              PUSH_NULL
+              LOAD_NAME                3 (reversed)
+              PUSH_NULL
+              LOAD_NAME                2 (nums)
+              CALL                     1
+              CALL                     1
+              STORE_NAME               4 (reverse_nums)
+
+  4           LOAD_NAME                2 (nums)
+              BUILD_LIST               0
+              LOAD_CONST               2 ((1, 2, 3, 4, 5))
+              LIST_EXTEND              1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+  5   L1:     LOAD_NAME                4 (reverse_nums)
+              BUILD_LIST               0
+              LOAD_CONST               3 ((5, 4, 3, 2, 1))
+              LIST_EXTEND              1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L2:     RETURN_CONST             4 (None)

@@ -1,0 +1,187 @@
+========== HUMAN READABLE SUMMARY ==========
+source: /Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_combination_sum.py
+output: /Users/bizi/Desktop/GitHub/Homemade-CPython/py2pyc-parser/generated/pyc/test_combination_sum.pyc
+ast: nodes=151, top_level=[FunctionDef, Assign, Assert]
+code: name=<module>, argcount=0, posonly=0, kwonly=0, nlocals=0, stacksize=7, flags=16777216, consts=6, names=3
+structure:
+  - FunctionDef: combination_sum(candidates, target)
+    - Assign: result = []
+    - Assign: candidates = sorted(candidates)
+    - FunctionDef: backtrack(start, remain, path)
+      - If: remain == 0
+        - Expr: result.append(path[:])
+        - Return: None
+      - For: index in range(start, len(candidates))
+        - Assign: value = candidates[index]
+        - If: value > remain
+          - Break: break
+        - Expr: path.append(value)
+        - Expr: backtrack(index, remain - value, path)
+        - Expr: path.pop()
+    - Expr: backtrack(0, target, [])
+    - Return: result
+  - Assign: answer = sorted((sorted(item) for item in combination_sum([2, 3, 6, 7], 7)))
+  - Assert: answer == [[2, 2, 3], [7]]
+
+========== DISASSEMBLY ==========
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object combination_sum at 0x103183bd0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_combination_sum.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (combination_sum)
+
+ 21           LOAD_NAME                1 (sorted)
+              PUSH_NULL
+              LOAD_CONST               1 (<code object <genexpr> at 0x1031e9530, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_combination_sum.py", line 21>)
+              MAKE_FUNCTION
+              LOAD_NAME                0 (combination_sum)
+              PUSH_NULL
+              BUILD_LIST               0
+              LOAD_CONST               2 ((2, 3, 6, 7))
+              LIST_EXTEND              1
+              LOAD_CONST               3 (7)
+              CALL                     2
+              GET_ITER
+              CALL                     0
+              CALL                     1
+              STORE_NAME               2 (answer)
+
+ 22           LOAD_NAME                2 (answer)
+              BUILD_LIST               0
+              LOAD_CONST               4 ((2, 2, 3))
+              LIST_EXTEND              1
+              LOAD_CONST               3 (7)
+              BUILD_LIST               1
+              BUILD_LIST               2
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L1:     RETURN_CONST             5 (None)
+
+Disassembly of <code object combination_sum at 0x103183bd0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_combination_sum.py", line 1>:
+  --           MAKE_CELL                0 (candidates)
+               MAKE_CELL                2 (backtrack)
+               MAKE_CELL                3 (result)
+
+   1           RESUME                   0
+
+   2           BUILD_LIST               0
+               STORE_DEREF              3 (result)
+
+   3           LOAD_GLOBAL              1 (sorted + NULL)
+               LOAD_DEREF               0 (candidates)
+               CALL                     1
+               STORE_DEREF              0 (candidates)
+
+   5           LOAD_FAST                2 (backtrack)
+               LOAD_FAST                0 (candidates)
+               LOAD_FAST                3 (result)
+               BUILD_TUPLE              3
+               LOAD_CONST               1 (<code object backtrack at 0x10310ac10, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_combination_sum.py", line 5>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_DEREF              2 (backtrack)
+
+  17           LOAD_DEREF               2 (backtrack)
+               PUSH_NULL
+               LOAD_CONST               2 (0)
+               LOAD_FAST                1 (target)
+               BUILD_LIST               0
+               CALL                     3
+               POP_TOP
+
+  18           LOAD_DEREF               3 (result)
+               RETURN_VALUE
+
+Disassembly of <code object backtrack at 0x10310ac10, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_combination_sum.py", line 5>:
+  --           COPY_FREE_VARS           3
+
+   5           RESUME                   0
+
+   6           LOAD_FAST                1 (remain)
+               LOAD_CONST               1 (0)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_FALSE       21 (to L1)
+
+   7           LOAD_DEREF               7 (result)
+               LOAD_ATTR                1 (append + NULL|self)
+               LOAD_FAST                2 (path)
+               LOAD_CONST               0 (None)
+               LOAD_CONST               0 (None)
+               BINARY_SLICE
+               CALL                     1
+               POP_TOP
+
+   8           RETURN_CONST             0 (None)
+
+   9   L1:     LOAD_GLOBAL              3 (range + NULL)
+               LOAD_FAST                0 (start)
+               LOAD_GLOBAL              5 (len + NULL)
+               LOAD_DEREF               6 (candidates)
+               CALL                     1
+               CALL                     2
+               GET_ITER
+       L2:     FOR_ITER                60 (to L4)
+               STORE_FAST               3 (index)
+
+  10           LOAD_DEREF               6 (candidates)
+               LOAD_FAST                3 (index)
+               BINARY_SUBSCR
+               STORE_FAST               4 (value)
+
+  11           LOAD_FAST_LOAD_FAST     65 (value, remain)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE        2 (to L3)
+
+  12           POP_TOP
+               RETURN_CONST             0 (None)
+
+  13   L3:     LOAD_FAST                2 (path)
+               LOAD_ATTR                1 (append + NULL|self)
+               LOAD_FAST                4 (value)
+               CALL                     1
+               POP_TOP
+
+  14           LOAD_DEREF               5 (backtrack)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST     49 (index, remain)
+               LOAD_FAST                4 (value)
+               BINARY_OP               10 (-)
+               LOAD_FAST                2 (path)
+               CALL                     3
+               POP_TOP
+
+  15           LOAD_FAST                2 (path)
+               LOAD_ATTR                7 (pop + NULL|self)
+               CALL                     0
+               POP_TOP
+               JUMP_BACKWARD           62 (to L2)
+
+   9   L4:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+Disassembly of <code object <genexpr> at 0x1031e9530, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_combination_sum.py", line 21>:
+  21           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+               LOAD_FAST                0 (.0)
+               GET_ITER
+       L2:     FOR_ITER                16 (to L3)
+               STORE_FAST               1 (item)
+               LOAD_GLOBAL              1 (sorted + NULL)
+               LOAD_FAST                1 (item)
+               CALL                     1
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+               JUMP_BACKWARD           18 (to L2)
+       L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)
+
+  --   L4:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L4 -> L4 [0] lasti

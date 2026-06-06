@@ -1,0 +1,143 @@
+========== HUMAN READABLE SUMMARY ==========
+source: /Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_comprehensions.py
+output: /Users/bizi/Desktop/GitHub/Homemade-CPython/py2pyc-parser/generated/pyc/test_comprehensions.pyc
+ast: nodes=96, top_level=[Assign, Assign, Assign, Assert, Assert, Assert]
+code: name=<module>, argcount=0, posonly=0, kwonly=0, nlocals=1, stacksize=6, flags=16777216, consts=11, names=4
+structure:
+  - Assign: squares = [x * x for x in range(6)]
+  - Assign: evens = {x for x in range(10) if x % 2 == 0}
+  - Assign: mapping = {x: x * x for x in range(4)}
+  - Assert: squares == [0, 1, 4, 9, 16, 25]
+  - Assert: evens == {0, 2, 4, 6, 8}
+  - Assert: mapping == {0: 0, 1: 1, 2: 4, 3: 9}
+
+========== DISASSEMBLY ==========
+   0            RESUME                   0
+
+   1            LOAD_NAME                0 (range)
+                PUSH_NULL
+                LOAD_CONST               0 (6)
+                CALL                     1
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      0 (x)
+                SWAP                     2
+        L1:     BUILD_LIST               0
+                SWAP                     2
+                GET_ITER
+        L2:     FOR_ITER                 7 (to L3)
+                STORE_FAST_LOAD_FAST     0 (x, x)
+                LOAD_FAST                0 (x)
+                BINARY_OP                5 (*)
+                LIST_APPEND              2
+                JUMP_BACKWARD            9 (to L2)
+        L3:     END_FOR
+                POP_TOP
+        L4:     SWAP                     2
+                STORE_FAST               0 (x)
+                STORE_NAME               1 (squares)
+
+   2            LOAD_NAME                0 (range)
+                PUSH_NULL
+                LOAD_CONST               1 (10)
+                CALL                     1
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      0 (x)
+                SWAP                     2
+        L5:     BUILD_SET                0
+                SWAP                     2
+                GET_ITER
+        L6:     FOR_ITER                15 (to L9)
+                STORE_FAST_LOAD_FAST     0 (x, x)
+                LOAD_CONST               2 (2)
+                BINARY_OP                6 (%)
+                LOAD_CONST               3 (0)
+                COMPARE_OP              88 (bool(==))
+        L7:     POP_JUMP_IF_TRUE         2 (to L8)
+                JUMP_BACKWARD           13 (to L6)
+        L8:     LOAD_FAST                0 (x)
+                SET_ADD                  2
+                JUMP_BACKWARD           17 (to L6)
+        L9:     END_FOR
+                POP_TOP
+       L10:     SWAP                     2
+                STORE_FAST               0 (x)
+                STORE_NAME               2 (evens)
+
+   3            LOAD_NAME                0 (range)
+                PUSH_NULL
+                LOAD_CONST               4 (4)
+                CALL                     1
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      0 (x)
+                SWAP                     2
+       L11:     BUILD_MAP                0
+                SWAP                     2
+                GET_ITER
+       L12:     FOR_ITER                 7 (to L13)
+                STORE_FAST_LOAD_FAST     0 (x, x)
+                LOAD_FAST_LOAD_FAST      0 (x, x)
+                BINARY_OP                5 (*)
+                MAP_ADD                  2
+                JUMP_BACKWARD            9 (to L12)
+       L13:     END_FOR
+                POP_TOP
+       L14:     SWAP                     2
+                STORE_FAST               0 (x)
+                STORE_NAME               3 (mapping)
+
+   5            LOAD_NAME                1 (squares)
+                BUILD_LIST               0
+                LOAD_CONST               5 ((0, 1, 4, 9, 16, 25))
+                LIST_EXTEND              1
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         2 (to L15)
+                LOAD_ASSERTION_ERROR
+                RAISE_VARARGS            1
+
+   6   L15:     LOAD_NAME                2 (evens)
+                BUILD_SET                0
+                LOAD_CONST               6 (frozenset({0, 2, 4, 6, 8}))
+                SET_UPDATE               1
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         2 (to L16)
+                LOAD_ASSERTION_ERROR
+                RAISE_VARARGS            1
+
+   7   L16:     LOAD_NAME                3 (mapping)
+                LOAD_CONST               3 (0)
+                LOAD_CONST               7 (1)
+                LOAD_CONST               4 (4)
+                LOAD_CONST               8 (9)
+                LOAD_CONST               9 ((0, 1, 2, 3))
+                BUILD_CONST_KEY_MAP      4
+                COMPARE_OP              88 (bool(==))
+                POP_JUMP_IF_TRUE         2 (to L17)
+                LOAD_ASSERTION_ERROR
+                RAISE_VARARGS            1
+       L17:     RETURN_CONST            10 (None)
+
+  --   L18:     SWAP                     2
+                POP_TOP
+
+   1            SWAP                     2
+                STORE_FAST               0 (x)
+                RERAISE                  0
+
+  --   L19:     SWAP                     2
+                POP_TOP
+
+   2            SWAP                     2
+                STORE_FAST               0 (x)
+                RERAISE                  0
+
+  --   L20:     SWAP                     2
+                POP_TOP
+
+   3            SWAP                     2
+                STORE_FAST               0 (x)
+                RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L18 [2]
+  L5 to L7 -> L19 [2]
+  L8 to L10 -> L19 [2]
+  L11 to L14 -> L20 [2]

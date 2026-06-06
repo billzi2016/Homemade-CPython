@@ -1,0 +1,163 @@
+========== HUMAN READABLE SUMMARY ==========
+source: /Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py
+output: /Users/bizi/Desktop/GitHub/Homemade-CPython/py2pyc-parser/generated/pyc/test_reverse_linked_list.pyc
+ast: nodes=132, top_level=[ClassDef, FunctionDef, FunctionDef, Assign, Assert]
+code: name=<module>, argcount=0, posonly=0, kwonly=0, nlocals=0, stacksize=9, flags=16777216, consts=9, names=4
+structure:
+  - ClassDef: ListNode
+    - FunctionDef: __init__(self, value, next_node)
+      - Assign: self.value = value
+      - Assign: self.next = next_node
+  - FunctionDef: reverse_list(head)
+    - Assign: prev = None
+    - Assign: current = head
+    - While: current is not None
+      - Assign: next_node = current.next
+      - Assign: current.next = prev
+      - Assign: prev = current
+      - Assign: current = next_node
+    - Return: prev
+  - FunctionDef: to_list(head)
+    - Assign: result = []
+    - While: head is not None
+      - Expr: result.append(head.value)
+      - Assign: head = head.next
+    - Return: result
+  - Assign: head = ListNode(1, ListNode(2, ListNode(3)))
+  - Assert: to_list(reverse_list(head)) == [3, 2, 1]
+
+========== DISASSEMBLY ==========
+  0           RESUME                   0
+
+  1           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               0 (<code object ListNode at 0x1031c3a50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py", line 1>)
+              MAKE_FUNCTION
+              LOAD_CONST               1 ('ListNode')
+              CALL                     2
+              STORE_NAME               0 (ListNode)
+
+  7           LOAD_CONST               2 (<code object reverse_list at 0x103183ab0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py", line 7>)
+              MAKE_FUNCTION
+              STORE_NAME               1 (reverse_list)
+
+ 18           LOAD_CONST               3 (<code object to_list at 0x1031d1f10, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py", line 18>)
+              MAKE_FUNCTION
+              STORE_NAME               2 (to_list)
+
+ 26           LOAD_NAME                0 (ListNode)
+              PUSH_NULL
+              LOAD_CONST               4 (1)
+              LOAD_NAME                0 (ListNode)
+              PUSH_NULL
+              LOAD_CONST               5 (2)
+              LOAD_NAME                0 (ListNode)
+              PUSH_NULL
+              LOAD_CONST               6 (3)
+              CALL                     1
+              CALL                     2
+              CALL                     2
+              STORE_NAME               3 (head)
+
+ 27           LOAD_NAME                2 (to_list)
+              PUSH_NULL
+              LOAD_NAME                1 (reverse_list)
+              PUSH_NULL
+              LOAD_NAME                3 (head)
+              CALL                     1
+              CALL                     1
+              BUILD_LIST               0
+              LOAD_CONST               7 ((3, 2, 1))
+              LIST_EXTEND              1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L1:     RETURN_CONST             8 (None)
+
+Disassembly of <code object ListNode at 0x1031c3a50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py", line 1>:
+  1           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('ListNode')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (1)
+              STORE_NAME               3 (__firstlineno__)
+
+  2           LOAD_CONST               5 ((None,))
+              LOAD_CONST               3 (<code object __init__ at 0x1031c2e20, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py", line 2>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               4 (__init__)
+              LOAD_CONST               4 (('next', 'value'))
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object __init__ at 0x1031c2e20, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py", line 2>:
+  2           RESUME                   0
+
+  3           LOAD_FAST_LOAD_FAST     16 (value, self)
+              STORE_ATTR               0 (value)
+
+  4           LOAD_FAST_LOAD_FAST     32 (next_node, self)
+              STORE_ATTR               1 (next)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object reverse_list at 0x103183ab0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py", line 7>:
+  7           RESUME                   0
+
+  8           LOAD_CONST               0 (None)
+              STORE_FAST               1 (prev)
+
+  9           LOAD_FAST                0 (head)
+              STORE_FAST               2 (current)
+
+ 10           LOAD_FAST                2 (current)
+              POP_JUMP_IF_NONE        27 (to L2)
+
+ 11   L1:     LOAD_FAST                2 (current)
+              LOAD_ATTR                0 (next)
+              STORE_FAST               3 (next_node)
+
+ 12           LOAD_FAST_LOAD_FAST     18 (prev, current)
+              STORE_ATTR               0 (next)
+
+ 13           LOAD_FAST                2 (current)
+              STORE_FAST               1 (prev)
+
+ 14           LOAD_FAST                3 (next_node)
+              STORE_FAST               2 (current)
+
+ 10           LOAD_FAST                2 (current)
+              POP_JUMP_IF_NONE         2 (to L2)
+              JUMP_BACKWARD           27 (to L1)
+
+ 15   L2:     LOAD_FAST                1 (prev)
+              RETURN_VALUE
+
+Disassembly of <code object to_list at 0x1031d1f10, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py", line 18>:
+ 18           RESUME                   0
+
+ 19           BUILD_LIST               0
+              STORE_FAST               1 (result)
+
+ 20           LOAD_FAST                0 (head)
+              POP_JUMP_IF_NONE        44 (to L2)
+
+ 21   L1:     LOAD_FAST                1 (result)
+              LOAD_ATTR                1 (append + NULL|self)
+              LOAD_FAST                0 (head)
+              LOAD_ATTR                2 (value)
+              CALL                     1
+              POP_TOP
+
+ 22           LOAD_FAST                0 (head)
+              LOAD_ATTR                4 (next)
+              STORE_FAST               0 (head)
+
+ 20           LOAD_FAST                0 (head)
+              POP_JUMP_IF_NONE         2 (to L2)
+              JUMP_BACKWARD           44 (to L1)
+
+ 23   L2:     LOAD_FAST                1 (result)
+              RETURN_VALUE

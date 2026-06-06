@@ -1,0 +1,124 @@
+========== HUMAN READABLE SUMMARY ==========
+source: /Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_valid_anagram_dict.py
+output: /Users/bizi/Desktop/GitHub/Homemade-CPython/py2pyc-parser/generated/pyc/test_valid_anagram_dict.pyc
+ast: nodes=102, top_level=[FunctionDef, Assert, Assert]
+code: name=<module>, argcount=0, posonly=0, kwonly=0, nlocals=0, stacksize=4, flags=16777216, consts=8, names=1
+structure:
+  - FunctionDef: is_valid_anagram(a, b)
+    - If: len(a) != len(b)
+      - Return: False
+    - Assign: counter = {}
+    - For: ch in a
+      - Assign: counter[ch] = counter.get(ch, 0) + 1
+    - For: ch in b
+      - If: ch not in counter
+        - Return: False
+      - AugAssign: counter[ch] -= 1
+      - If: counter[ch] < 0
+        - Return: False
+    - Return: True
+  - Assert: is_valid_anagram('listen', 'silent') is True
+  - Assert: is_valid_anagram('hello', 'bello') is False
+
+========== DISASSEMBLY ==========
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object is_valid_anagram at 0x1031f6d80, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_valid_anagram_dict.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (is_valid_anagram)
+
+ 16           LOAD_NAME                0 (is_valid_anagram)
+              PUSH_NULL
+              LOAD_CONST               1 ('listen')
+              LOAD_CONST               2 ('silent')
+              CALL                     2
+              LOAD_CONST               3 (True)
+              IS_OP                    0
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 17   L1:     LOAD_NAME                0 (is_valid_anagram)
+              PUSH_NULL
+              LOAD_CONST               4 ('hello')
+              LOAD_CONST               5 ('bello')
+              CALL                     2
+              LOAD_CONST               6 (False)
+              IS_OP                    0
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L2:     RETURN_CONST             7 (None)
+
+Disassembly of <code object is_valid_anagram at 0x1031f6d80, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_valid_anagram_dict.py", line 1>:
+  1           RESUME                   0
+
+  2           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (a)
+              CALL                     1
+              LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                1 (b)
+              CALL                     1
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE        1 (to L1)
+
+  3           RETURN_CONST             1 (False)
+
+  4   L1:     BUILD_MAP                0
+              STORE_FAST               2 (counter)
+
+  5           LOAD_FAST                0 (a)
+              GET_ITER
+      L2:     FOR_ITER                26 (to L3)
+              STORE_FAST               3 (ch)
+
+  6           LOAD_FAST                2 (counter)
+              LOAD_ATTR                3 (get + NULL|self)
+              LOAD_FAST                3 (ch)
+              LOAD_CONST               2 (0)
+              CALL                     2
+              LOAD_CONST               3 (1)
+              BINARY_OP                0 (+)
+              LOAD_FAST_LOAD_FAST     35 (counter, ch)
+              STORE_SUBSCR
+              JUMP_BACKWARD           28 (to L2)
+
+  5   L3:     END_FOR
+              POP_TOP
+
+  7           LOAD_FAST                1 (b)
+              GET_ITER
+      L4:     FOR_ITER                32 (to L7)
+              STORE_FAST               3 (ch)
+
+  8           LOAD_FAST_LOAD_FAST     50 (ch, counter)
+              CONTAINS_OP              1
+              POP_JUMP_IF_FALSE        2 (to L5)
+
+  9           POP_TOP
+              RETURN_CONST             1 (False)
+
+ 10   L5:     LOAD_FAST_LOAD_FAST     35 (counter, ch)
+              COPY                     2
+              COPY                     2
+              BINARY_SUBSCR
+              LOAD_CONST               3 (1)
+              BINARY_OP               23 (-=)
+              SWAP                     3
+              SWAP                     2
+              STORE_SUBSCR
+
+ 11           LOAD_FAST_LOAD_FAST     35 (counter, ch)
+              BINARY_SUBSCR
+              LOAD_CONST               2 (0)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_TRUE         2 (to L6)
+              JUMP_BACKWARD           32 (to L4)
+
+ 12   L6:     POP_TOP
+              RETURN_CONST             1 (False)
+
+  7   L7:     END_FOR
+              POP_TOP
+
+ 13           RETURN_CONST             4 (True)

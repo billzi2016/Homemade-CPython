@@ -1,0 +1,107 @@
+========== HUMAN READABLE SUMMARY ==========
+source: /Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_simple_class.py
+output: /Users/bizi/Desktop/GitHub/Homemade-CPython/py2pyc-parser/generated/pyc/test_simple_class.pyc
+ast: nodes=64, top_level=[ClassDef, Assign, Assert, Assert, Assert]
+code: name=<module>, argcount=0, posonly=0, kwonly=0, nlocals=0, stacksize=4, flags=16777216, consts=7, names=3
+structure:
+  - ClassDef: Counter
+    - FunctionDef: __init__(self, start)
+      - Assign: self.value = start
+    - FunctionDef: inc(self)
+      - AugAssign: self.value += 1
+      - Return: self.value
+  - Assign: counter = Counter()
+  - Assert: counter.inc() == 1
+  - Assert: counter.inc() == 2
+  - Assert: Counter(10).inc() == 11
+
+========== DISASSEMBLY ==========
+  0           RESUME                   0
+
+  1           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               0 (<code object Counter at 0x102f3ec40, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_simple_class.py", line 1>)
+              MAKE_FUNCTION
+              LOAD_CONST               1 ('Counter')
+              CALL                     2
+              STORE_NAME               0 (Counter)
+
+ 10           LOAD_NAME                0 (Counter)
+              PUSH_NULL
+              CALL                     0
+              STORE_NAME               1 (counter)
+
+ 11           LOAD_NAME                1 (counter)
+              LOAD_ATTR                5 (inc + NULL|self)
+              CALL                     0
+              LOAD_CONST               2 (1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 12   L1:     LOAD_NAME                1 (counter)
+              LOAD_ATTR                5 (inc + NULL|self)
+              CALL                     0
+              LOAD_CONST               3 (2)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 13   L2:     LOAD_NAME                0 (Counter)
+              PUSH_NULL
+              LOAD_CONST               4 (10)
+              CALL                     1
+              LOAD_ATTR                5 (inc + NULL|self)
+              CALL                     0
+              LOAD_CONST               5 (11)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L3)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L3:     RETURN_CONST             6 (None)
+
+Disassembly of <code object Counter at 0x102f3ec40, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_simple_class.py", line 1>:
+  1           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Counter')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (1)
+              STORE_NAME               3 (__firstlineno__)
+
+  2           LOAD_CONST               6 ((0,))
+              LOAD_CONST               2 (<code object __init__ at 0x10320a090, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_simple_class.py", line 2>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               4 (__init__)
+
+  5           LOAD_CONST               3 (<code object inc at 0x1031b9df0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_simple_class.py", line 5>)
+              MAKE_FUNCTION
+              STORE_NAME               5 (inc)
+              LOAD_CONST               4 (('value',))
+              STORE_NAME               6 (__static_attributes__)
+              RETURN_CONST             5 (None)
+
+Disassembly of <code object __init__ at 0x10320a090, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_simple_class.py", line 2>:
+  2           RESUME                   0
+
+  3           LOAD_FAST_LOAD_FAST     16 (start, self)
+              STORE_ATTR               0 (value)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object inc at 0x1031b9df0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_simple_class.py", line 5>:
+  5           RESUME                   0
+
+  6           LOAD_FAST                0 (self)
+              COPY                     1
+              LOAD_ATTR                0 (value)
+              LOAD_CONST               1 (1)
+              BINARY_OP               13 (+=)
+              SWAP                     2
+              STORE_ATTR               0 (value)
+
+  7           LOAD_FAST                0 (self)
+              LOAD_ATTR                0 (value)
+              RETURN_VALUE
