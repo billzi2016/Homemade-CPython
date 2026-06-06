@@ -15,8 +15,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+import ast
 from types import CodeType
 
+from .bytecode_ir import ExperimentalCompiledScope
+from .experimental_compiler import compile_experimental_module
+from .ir import ModuleIR
 from .inspector import (
     CodeSummary,
     PycBuildReport,
@@ -24,8 +28,10 @@ from .inspector import (
     format_text_report,
     summarize_code_object,
 )
+from .lowering import lower_module
 from .parser import summarize_ast, parse_source_to_ast
 from .reader import collect_python_files, read_source_text
+from .symbol_table import SymbolScopeInfo, summarize_symbol_scope
 from .writer import (
     DEFAULT_TEXT_OUTPUT_DIR,
     build_output_path,
@@ -41,8 +47,12 @@ class CompilationUnit:
 
     source_path: Path
     source_text: str
+    tree: ast.AST
     code_object: CodeType
     ast_summary: object
+    ir_module: ModuleIR
+    symbol_scope: SymbolScopeInfo
+    experimental_scope: ExperimentalCompiledScope
 
 
 def compile_source_to_code(source_path: Path, source_text: str, optimize: int) -> CodeType:
@@ -61,12 +71,19 @@ def build_compilation_unit(source_path: Path, optimize: int) -> CompilationUnit:
     source_text = read_source_text(source_path)
     tree = parse_source_to_ast(source_text, filename=str(source_path))
     ast_summary = summarize_ast(tree)
+    ir_module = lower_module(tree)
     code_object = compile_source_to_code(source_path, source_text, optimize=optimize)
+    symbol_scope = summarize_symbol_scope(code_object, kind="module")
+    experimental_scope = compile_experimental_module(tree)
     return CompilationUnit(
         source_path=source_path,
         source_text=source_text,
+        tree=tree,
         code_object=code_object,
         ast_summary=ast_summary,
+        ir_module=ir_module,
+        symbol_scope=symbol_scope,
+        experimental_scope=experimental_scope,
     )
 
 
@@ -92,6 +109,9 @@ def build_report(
         source_path=unit.source_path,
         output_path=output_path,
         ast_summary=unit.ast_summary,
+        ir_module=unit.ir_module,
+        symbol_scope=unit.symbol_scope,
+        experimental_scope=unit.experimental_scope,
         code_summary=code_summary,
         disassembly_text=build_disassembly_text(unit.code_object),
     )

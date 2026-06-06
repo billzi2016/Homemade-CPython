@@ -11,11 +11,94 @@ structure:
   - Assign: add_five = make_adder(5)
   - Assert: add_five(3) == 8
   - Assert: make_adder(10)(7) == 17
+ir:
+  - FunctionIR: make_adder(base)
+    - FunctionIR: add(x)
+      - ReturnIR: base + x
+    - ReturnIR: add
+  - AssignIR: add_five = make_adder(5)
+  - AssertIR: add_five(3) == 8
+  - AssertIR: make_adder(10)(7) == 17
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['make_adder', 'add_five']
+    cellvars: []
+    freevars: []
+    consts: ['<code make_adder>', '5', '3', '8', '10', '7', '17', 'None']
+    - scope: function make_adder
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['base', 'add']
+      names: []
+      cellvars: ['base']
+      freevars: []
+      consts: ['None', '<code add>']
+      - scope: function add
+        args: argcount=1, posonly=0, kwonly=0
+        varnames: ['x']
+        names: []
+        cellvars: []
+        freevars: ['base']
+        consts: ['None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope make_adder>', '5', '3', '8', '10', '7', '17']
+    name_pool: ['make_adder', 'add_five']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope make_adder>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (make_adder)
+      [03] LOAD_NAME 0 (make_adder)
+      [04] LOAD_CONST 1 (5)
+      [05] CALL 1
+      [06] STORE_NAME 1 (add_five)
+      [07] LOAD_NAME 1 (add_five)
+      [08] LOAD_CONST 2 (3)
+      [09] CALL 1
+      [10] LOAD_CONST 3 (8)
+      [11] COMPARE_OP ==
+      [12] ASSERT_TRUE
+      [13] LOAD_NAME 0 (make_adder)
+      [14] LOAD_CONST 4 (10)
+      [15] CALL 1
+      [16] LOAD_CONST 5 (7)
+      [17] CALL 1
+      [18] LOAD_CONST 6 (17)
+      [19] COMPARE_OP ==
+      [20] ASSERT_TRUE
+      [21] RETURN_CONST None
+    unsupported: []
+    - scope: function make_adder
+      fully_supported: True
+      const_pool: ['<scope add>']
+      name_pool: ['add']
+      local_pool: ['base']
+      instructions:
+        [00] LOAD_CONST 0 (<scope add>)
+        [01] MAKE_FUNCTION
+        [02] STORE_NAME 0 (add)
+        [03] LOAD_NAME 0 (add)
+        [04] RETURN_VALUE
+      unsupported: []
+      - scope: function add
+        fully_supported: True
+        const_pool: []
+        name_pool: ['base']
+        local_pool: ['x']
+        instructions:
+          [00] LOAD_NAME 0 (base)
+          [01] LOAD_FAST 0 (x)
+          [02] BINARY_OP ADD
+          [03] RETURN_VALUE
+        unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object make_adder at 0x103209990, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_nested_functions.py", line 1>)
+  1           LOAD_CONST               0 (<code object make_adder at 0x100ecd8b0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_nested_functions.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (make_adder)
 
@@ -49,14 +132,14 @@ structure:
               RAISE_VARARGS            1
       L2:     RETURN_CONST             7 (None)
 
-Disassembly of <code object make_adder at 0x103209990, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_nested_functions.py", line 1>:
+Disassembly of <code object make_adder at 0x100ecd8b0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_nested_functions.py", line 1>:
   --           MAKE_CELL                0 (base)
 
    1           RESUME                   0
 
    2           LOAD_FAST                0 (base)
                BUILD_TUPLE              1
-               LOAD_CONST               1 (<code object add at 0x1032090d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_nested_functions.py", line 2>)
+               LOAD_CONST               1 (<code object add at 0x100ecfe50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_nested_functions.py", line 2>)
                MAKE_FUNCTION
                SET_FUNCTION_ATTRIBUTE   8 (closure)
                STORE_FAST               1 (add)
@@ -64,7 +147,7 @@ Disassembly of <code object make_adder at 0x103209990, file "/Users/bizi/Desktop
    5           LOAD_FAST                1 (add)
                RETURN_VALUE
 
-Disassembly of <code object add at 0x1032090d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_nested_functions.py", line 2>:
+Disassembly of <code object add at 0x100ecfe50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_nested_functions.py", line 2>:
   --           COPY_FREE_VARS           1
 
    2           RESUME                   0

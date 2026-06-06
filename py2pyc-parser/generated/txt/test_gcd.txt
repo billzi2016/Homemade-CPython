@@ -11,11 +11,91 @@ structure:
   - Assert: gcd(48, 18) == 6
   - Assert: gcd(21, 14) == 7
   - Assert: gcd(17, 13) == 1
+ir:
+  - FunctionIR: gcd(a, b)
+    - WhileIR: b != 0
+      - AssignIR: (a, b) = (b, a % b)
+    - ReturnIR: a
+  - AssertIR: gcd(48, 18) == 6
+  - AssertIR: gcd(21, 14) == 7
+  - AssertIR: gcd(17, 13) == 1
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['gcd']
+    cellvars: []
+    freevars: []
+    consts: ['<code gcd>', '48', '18', '6', '21', '14', '7', '17', '13', '1', 'None']
+    - scope: function gcd
+      args: argcount=2, posonly=0, kwonly=0
+      varnames: ['a', 'b']
+      names: []
+      cellvars: []
+      freevars: []
+      consts: ['None', '0']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope gcd>', '48', '18', '6', '21', '14', '7', '17', '13', '1']
+    name_pool: ['gcd']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope gcd>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (gcd)
+      [03] LOAD_NAME 0 (gcd)
+      [04] LOAD_CONST 1 (48)
+      [05] LOAD_CONST 2 (18)
+      [06] CALL 2
+      [07] LOAD_CONST 3 (6)
+      [08] COMPARE_OP ==
+      [09] ASSERT_TRUE
+      [10] LOAD_NAME 0 (gcd)
+      [11] LOAD_CONST 4 (21)
+      [12] LOAD_CONST 5 (14)
+      [13] CALL 2
+      [14] LOAD_CONST 6 (7)
+      [15] COMPARE_OP ==
+      [16] ASSERT_TRUE
+      [17] LOAD_NAME 0 (gcd)
+      [18] LOAD_CONST 7 (17)
+      [19] LOAD_CONST 8 (13)
+      [20] CALL 2
+      [21] LOAD_CONST 9 (1)
+      [22] COMPARE_OP ==
+      [23] ASSERT_TRUE
+      [24] RETURN_CONST None
+    unsupported: []
+    - scope: function gcd
+      fully_supported: True
+      const_pool: ['0']
+      name_pool: []
+      local_pool: ['a', 'b']
+      instructions:
+        [00] LABEL while_start_0
+        [01] LOAD_FAST 1 (b)
+        [02] LOAD_CONST 0 (0)
+        [03] COMPARE_OP !=
+        [04] POP_JUMP_IF_FALSE while_end_1
+        [05] LOAD_FAST 1 (b)
+        [06] LOAD_FAST 0 (a)
+        [07] LOAD_FAST 1 (b)
+        [08] BINARY_OP MODULO
+        [09] BUILD_TUPLE 2
+        [10] UNPACK_SEQUENCE 2
+        [11] STORE_FAST 0 (a)
+        [12] STORE_FAST 1 (b)
+        [13] JUMP_BACKWARD while_start_0
+        [14] LABEL while_end_1
+        [15] LOAD_FAST 0 (a)
+        [16] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object gcd at 0x1031e8c30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_gcd.py", line 1>)
+  1           LOAD_CONST               0 (<code object gcd at 0x100eaa030, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_gcd.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (gcd)
 
@@ -53,7 +133,7 @@ structure:
               RAISE_VARARGS            1
       L3:     RETURN_CONST            10 (None)
 
-Disassembly of <code object gcd at 0x1031e8c30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_gcd.py", line 1>:
+Disassembly of <code object gcd at 0x100eaa030, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_gcd.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_FAST                1 (b)

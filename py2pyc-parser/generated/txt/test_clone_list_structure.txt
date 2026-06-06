@@ -12,11 +12,100 @@ structure:
   - Assert: copied is not original
   - Expr: copied.append([4])
   - Assert: original == [[1], [2], [3]]
+ir:
+  - FunctionIR: clone_list(values)
+    - ReturnIR: values[:]
+  - AssignIR: original = [[1], [2], [3]]
+  - AssignIR: copied = clone_list(original)
+  - AssertIR: copied == [[1], [2], [3]]
+  - AssertIR: copied is not original
+  - ExprIR: copied.append([4])
+  - AssertIR: original == [[1], [2], [3]]
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['clone_list', 'original', 'copied', 'append']
+    cellvars: []
+    freevars: []
+    consts: ['<code clone_list>', '1', '2', '3', '4', 'None']
+    - scope: function clone_list
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['values']
+      names: []
+      cellvars: []
+      freevars: []
+      consts: ['None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope clone_list>', '1', '2', '3', '4']
+    name_pool: ['clone_list', 'original', 'copied', 'append']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope clone_list>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (clone_list)
+      [03] LOAD_CONST 1 (1)
+      [04] BUILD_LIST 1
+      [05] LOAD_CONST 2 (2)
+      [06] BUILD_LIST 1
+      [07] LOAD_CONST 3 (3)
+      [08] BUILD_LIST 1
+      [09] BUILD_LIST 3
+      [10] STORE_NAME 1 (original)
+      [11] LOAD_NAME 0 (clone_list)
+      [12] LOAD_NAME 1 (original)
+      [13] CALL 1
+      [14] STORE_NAME 2 (copied)
+      [15] LOAD_NAME 2 (copied)
+      [16] LOAD_CONST 1 (1)
+      [17] BUILD_LIST 1
+      [18] LOAD_CONST 2 (2)
+      [19] BUILD_LIST 1
+      [20] LOAD_CONST 3 (3)
+      [21] BUILD_LIST 1
+      [22] BUILD_LIST 3
+      [23] COMPARE_OP ==
+      [24] ASSERT_TRUE
+      [25] LOAD_NAME 2 (copied)
+      [26] LOAD_NAME 1 (original)
+      [27] COMPARE_OP is not
+      [28] ASSERT_TRUE
+      [29] LOAD_NAME 2 (copied)
+      [30] LOAD_ATTR 3 (append)
+      [31] LOAD_CONST 4 (4)
+      [32] BUILD_LIST 1
+      [33] CALL 1
+      [34] POP_TOP
+      [35] LOAD_NAME 1 (original)
+      [36] LOAD_CONST 1 (1)
+      [37] BUILD_LIST 1
+      [38] LOAD_CONST 2 (2)
+      [39] BUILD_LIST 1
+      [40] LOAD_CONST 3 (3)
+      [41] BUILD_LIST 1
+      [42] BUILD_LIST 3
+      [43] COMPARE_OP ==
+      [44] ASSERT_TRUE
+      [45] RETURN_CONST None
+    unsupported: []
+    - scope: function clone_list
+      fully_supported: True
+      const_pool: []
+      name_pool: []
+      local_pool: ['values']
+      instructions:
+        [00] LOAD_FAST 0 (values)
+        [01] BUILD_SLICE 0
+        [02] BINARY_SUBSCR
+        [03] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object clone_list at 0x102fd0ff0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_clone_list_structure.py", line 1>)
+  1           LOAD_CONST               0 (<code object clone_list at 0x100ecd8b0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_clone_list_structure.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (clone_list)
 
@@ -76,7 +165,7 @@ structure:
               RAISE_VARARGS            1
       L3:     RETURN_CONST             5 (None)
 
-Disassembly of <code object clone_list at 0x102fd0ff0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_clone_list_structure.py", line 1>:
+Disassembly of <code object clone_list at 0x100ecd8b0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_clone_list_structure.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_FAST                0 (values)

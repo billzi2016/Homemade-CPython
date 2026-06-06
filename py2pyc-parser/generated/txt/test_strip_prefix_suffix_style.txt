@@ -7,6 +7,43 @@ structure:
   - Assign: name = 'python.py'
   - Assert: name.removesuffix('.py') == 'python'
   - Assert: 'unhappy'.removeprefix('un') == 'happy'
+ir:
+  - AssignIR: name = 'python.py'
+  - AssertIR: name.removesuffix('.py') == 'python'
+  - AssertIR: 'unhappy'.removeprefix('un') == 'happy'
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['name', 'removesuffix', 'removeprefix']
+    cellvars: []
+    freevars: []
+    consts: ["'python.py'", "'.py'", "'python'", "'unhappy'", "'un'", "'happy'", 'None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ["'python.py'", "'.py'", "'python'", "'unhappy'", "'un'", "'happy'"]
+    name_pool: ['name', 'removesuffix', 'removeprefix']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 ('python.py')
+      [01] STORE_NAME 0 (name)
+      [02] LOAD_NAME 0 (name)
+      [03] LOAD_ATTR 1 (removesuffix)
+      [04] LOAD_CONST 1 ('.py')
+      [05] CALL 1
+      [06] LOAD_CONST 2 ('python')
+      [07] COMPARE_OP ==
+      [08] ASSERT_TRUE
+      [09] LOAD_CONST 3 ('unhappy')
+      [10] LOAD_ATTR 2 (removeprefix)
+      [11] LOAD_CONST 4 ('un')
+      [12] CALL 1
+      [13] LOAD_CONST 5 ('happy')
+      [14] COMPARE_OP ==
+      [15] ASSERT_TRUE
+      [16] RETURN_CONST None
+    unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0

@@ -18,7 +18,28 @@ from dataclasses import dataclass
 from pathlib import Path
 from types import CodeType
 
+from .bytecode_ir import ExperimentalCompiledScope
+from .ir import (
+    AssertIR,
+    AssignIR,
+    AugAssignIR,
+    BreakIR,
+    ClassIR,
+    ContinueIR,
+    ExceptHandlerIR,
+    ExprIR,
+    ForIR,
+    FunctionIR,
+    IfIR,
+    ModuleIR,
+    PassIR,
+    RawIR,
+    ReturnIR,
+    TryIR,
+    WhileIR,
+)
 from .parser import AstSummary, StructuredNode
+from .symbol_table import SymbolScopeInfo
 
 
 @dataclass(slots=True)
@@ -43,6 +64,9 @@ class PycBuildReport:
     source_path: Path
     output_path: Path
     ast_summary: AstSummary
+    ir_module: ModuleIR
+    symbol_scope: SymbolScopeInfo
+    experimental_scope: ExperimentalCompiledScope
     code_summary: CodeSummary
     disassembly_text: str
 
@@ -91,6 +115,12 @@ def format_report(report: PycBuildReport) -> str:
         "structure:",
     ]
     lines.extend(format_structured_nodes(ast_summary.structured_module.statements, indent=1))
+    lines.append("ir:")
+    lines.extend(format_ir_nodes(report.ir_module.statements, indent=1))
+    lines.append("symbols:")
+    lines.extend(format_symbol_scope(report.symbol_scope, indent=1))
+    lines.append("experimental_compile:")
+    lines.extend(format_experimental_scope(report.experimental_scope, indent=1))
     return "\n".join(lines)
 
 
@@ -146,3 +176,158 @@ def build_disassembly_text(code_object: CodeType) -> str:
     buffer = io.StringIO()
     dis.dis(code_object, file=buffer)
     return buffer.getvalue()
+
+
+def format_ir_nodes(nodes: list, indent: int) -> list[str]:
+    """把 IR 节点递归格式化成稳定文本。"""
+    lines: list[str] = []
+    prefix = "  " * indent
+
+    for node in nodes:
+        if isinstance(node, FunctionIR):
+            signature = ", ".join(node.params)
+            lines.append(f"{prefix}- FunctionIR: {node.name}({signature})")
+            lines.extend(format_ir_nodes(node.body, indent + 1))
+            continue
+
+        if isinstance(node, ClassIR):
+            bases = f"({', '.join(node.bases)})" if node.bases else ""
+            lines.append(f"{prefix}- ClassIR: {node.name}{bases}")
+            lines.extend(format_ir_nodes(node.body, indent + 1))
+            continue
+
+        if isinstance(node, AssignIR):
+            targets = ", ".join(node.targets)
+            lines.append(f"{prefix}- AssignIR: {targets} = {node.value}")
+            continue
+
+        if isinstance(node, AugAssignIR):
+            lines.append(f"{prefix}- AugAssignIR: {node.target} {node.operator}= {node.value}")
+            continue
+
+        if isinstance(node, AssertIR):
+            lines.append(f"{prefix}- AssertIR: {node.test}")
+            continue
+
+        if isinstance(node, ReturnIR):
+            lines.append(f"{prefix}- ReturnIR: {node.value}")
+            continue
+
+        if isinstance(node, ExprIR):
+            lines.append(f"{prefix}- ExprIR: {node.value}")
+            continue
+
+        if isinstance(node, IfIR):
+            lines.append(f"{prefix}- IfIR: {node.test}")
+            lines.extend(format_ir_nodes(node.body, indent + 1))
+            if node.orelse:
+                lines.append(f"{prefix}  - ElseIR: else")
+                lines.extend(format_ir_nodes(node.orelse, indent + 2))
+            continue
+
+        if isinstance(node, ForIR):
+            lines.append(f"{prefix}- ForIR: {node.target} in {node.iterator}")
+            lines.extend(format_ir_nodes(node.body, indent + 1))
+            if node.orelse:
+                lines.append(f"{prefix}  - ForElseIR: else")
+                lines.extend(format_ir_nodes(node.orelse, indent + 2))
+            continue
+
+        if isinstance(node, WhileIR):
+            lines.append(f"{prefix}- WhileIR: {node.test}")
+            lines.extend(format_ir_nodes(node.body, indent + 1))
+            if node.orelse:
+                lines.append(f"{prefix}  - WhileElseIR: else")
+                lines.extend(format_ir_nodes(node.orelse, indent + 2))
+            continue
+
+        if isinstance(node, TryIR):
+            lines.append(f"{prefix}- TryIR: try")
+            lines.append(f"{prefix}  - TryBodyIR: try")
+            lines.extend(format_ir_nodes(node.body, indent + 2))
+            for handler in node.handlers:
+                if isinstance(handler, ExceptHandlerIR):
+                    lines.append(f"{prefix}  - ExceptHandlerIR: {handler.header}")
+                    lines.extend(format_ir_nodes(handler.body, indent + 2))
+            if node.orelse:
+                lines.append(f"{prefix}  - TryElseIR: else")
+                lines.extend(format_ir_nodes(node.orelse, indent + 2))
+            if node.finalbody:
+                lines.append(f"{prefix}  - FinallyIR: finally")
+                lines.extend(format_ir_nodes(node.finalbody, indent + 2))
+            continue
+
+        if isinstance(node, BreakIR):
+            lines.append(f"{prefix}- BreakIR: break")
+            continue
+
+        if isinstance(node, ContinueIR):
+            lines.append(f"{prefix}- ContinueIR: continue")
+            continue
+
+        if isinstance(node, PassIR):
+            lines.append(f"{prefix}- PassIR: pass")
+            continue
+
+        if isinstance(node, RawIR):
+            lines.append(f"{prefix}- RawIR[{node.kind}]: {node.detail}")
+            continue
+
+        lines.append(f"{prefix}- UnknownIR: {node}")
+
+    return lines
+
+
+def format_symbol_scope(scope: SymbolScopeInfo, indent: int) -> list[str]:
+    """把符号信息递归格式化成稳定文本。"""
+    lines: list[str] = []
+    prefix = "  " * indent
+
+    lines.append(f"{prefix}- scope: {scope.kind} {scope.name}")
+    lines.append(
+        (
+            f"{prefix}  args: argcount={scope.argcount}, "
+            f"posonly={scope.posonlyargcount}, kwonly={scope.kwonlyargcount}"
+        )
+    )
+    lines.append(f"{prefix}  varnames: {scope.varnames}")
+    lines.append(f"{prefix}  names: {scope.names}")
+    lines.append(f"{prefix}  cellvars: {scope.cellvars}")
+    lines.append(f"{prefix}  freevars: {scope.freevars}")
+    lines.append(f"{prefix}  consts: {scope.constants}")
+
+    for child in scope.children:
+        lines.extend(format_symbol_scope(child, indent + 1))
+
+    return lines
+
+
+def format_experimental_scope(scope: ExperimentalCompiledScope, indent: int) -> list[str]:
+    """把实验性编译结果格式化成稳定文本。"""
+    lines: list[str] = []
+    prefix = "  " * indent
+
+    lines.append(f"{prefix}- scope: {scope.kind} {scope.name}")
+    lines.append(f"{prefix}  fully_supported: {scope.is_fully_supported}")
+    lines.append(f"{prefix}  const_pool: {scope.constants}")
+    lines.append(f"{prefix}  name_pool: {scope.names}")
+    lines.append(f"{prefix}  local_pool: {scope.locals}")
+    lines.append(f"{prefix}  instructions:")
+    if scope.instructions:
+        for index, instruction in enumerate(scope.instructions):
+            argument = f" {instruction.argument}" if instruction.argument else ""
+            lines.append(f"{prefix}    [{index:02d}] {instruction.opcode}{argument}")
+    else:
+        lines.append(f"{prefix}    (empty)")
+
+    if scope.unsupported:
+        lines.append(f"{prefix}  unsupported:")
+        for item in scope.unsupported:
+            lines.append(f"{prefix}    - {item}")
+    else:
+        lines.append(f"{prefix}  unsupported: []")
+
+    for child in scope.children:
+        lines.extend(format_experimental_scope(child, indent + 1))
+
+    return lines

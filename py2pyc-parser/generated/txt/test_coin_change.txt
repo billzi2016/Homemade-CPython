@@ -16,11 +16,149 @@ structure:
     - Return: dp[amount]
   - Assert: coin_change([1, 2, 5], 11) == 3
   - Assert: coin_change([2], 3) == -1
+ir:
+  - FunctionIR: coin_change(coins, amount)
+    - AssignIR: dp = [amount + 1] * (amount + 1)
+    - AssignIR: dp[0] = 0
+    - ForIR: value in range(1, amount + 1)
+      - ForIR: coin in coins
+        - IfIR: coin <= value
+          - AssignIR: dp[value] = min(dp[value], dp[value - coin] + 1)
+    - IfIR: dp[amount] == amount + 1
+      - ReturnIR: -1
+    - ReturnIR: dp[amount]
+  - AssertIR: coin_change([1, 2, 5], 11) == 3
+  - AssertIR: coin_change([2], 3) == -1
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['coin_change']
+    cellvars: []
+    freevars: []
+    consts: ['<code coin_change>', '(1, 2, 5)', '11', '3', '2', '-1', 'None']
+    - scope: function coin_change
+      args: argcount=2, posonly=0, kwonly=0
+      varnames: ['coins', 'amount', 'dp', 'value', 'coin']
+      names: ['range', 'min']
+      cellvars: []
+      freevars: []
+      consts: ['None', '1', '0', '-1']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope coin_change>', '1', '2', '5', '11', '3']
+    name_pool: ['coin_change']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope coin_change>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (coin_change)
+      [03] LOAD_NAME 0 (coin_change)
+      [04] LOAD_CONST 1 (1)
+      [05] LOAD_CONST 2 (2)
+      [06] LOAD_CONST 3 (5)
+      [07] BUILD_LIST 3
+      [08] LOAD_CONST 4 (11)
+      [09] CALL 2
+      [10] LOAD_CONST 5 (3)
+      [11] COMPARE_OP ==
+      [12] ASSERT_TRUE
+      [13] LOAD_NAME 0 (coin_change)
+      [14] LOAD_CONST 2 (2)
+      [15] BUILD_LIST 1
+      [16] LOAD_CONST 5 (3)
+      [17] CALL 2
+      [18] LOAD_CONST 1 (1)
+      [19] UNARY_NEGATIVE
+      [20] COMPARE_OP ==
+      [21] ASSERT_TRUE
+      [22] RETURN_CONST None
+    unsupported: []
+    - scope: function coin_change
+      fully_supported: True
+      const_pool: ['1', '0']
+      name_pool: ['range', 'min']
+      local_pool: ['coins', 'amount', 'dp', 'value', 'coin']
+      instructions:
+        [00] LOAD_FAST 1 (amount)
+        [01] LOAD_CONST 0 (1)
+        [02] BINARY_OP ADD
+        [03] BUILD_LIST 1
+        [04] LOAD_FAST 1 (amount)
+        [05] LOAD_CONST 0 (1)
+        [06] BINARY_OP ADD
+        [07] BINARY_OP MULTIPLY
+        [08] STORE_FAST 2 (dp)
+        [09] LOAD_CONST 1 (0)
+        [10] LOAD_FAST 2 (dp)
+        [11] LOAD_CONST 1 (0)
+        [12] STORE_SUBSCR
+        [13] LOAD_NAME 0 (range)
+        [14] LOAD_CONST 0 (1)
+        [15] LOAD_FAST 1 (amount)
+        [16] LOAD_CONST 0 (1)
+        [17] BINARY_OP ADD
+        [18] CALL 2
+        [19] GET_ITER
+        [20] LABEL for_loop_0
+        [21] FOR_ITER for_end_1
+        [22] STORE_FAST 3 (value)
+        [23] LOAD_FAST 0 (coins)
+        [24] GET_ITER
+        [25] LABEL for_loop_2
+        [26] FOR_ITER for_end_3
+        [27] STORE_FAST 4 (coin)
+        [28] LOAD_FAST 4 (coin)
+        [29] LOAD_FAST 3 (value)
+        [30] COMPARE_OP <=
+        [31] POP_JUMP_IF_FALSE if_else_4
+        [32] LOAD_NAME 1 (min)
+        [33] LOAD_FAST 2 (dp)
+        [34] LOAD_FAST 3 (value)
+        [35] BINARY_SUBSCR
+        [36] LOAD_FAST 2 (dp)
+        [37] LOAD_FAST 3 (value)
+        [38] LOAD_FAST 4 (coin)
+        [39] BINARY_OP SUBTRACT
+        [40] BINARY_SUBSCR
+        [41] LOAD_CONST 0 (1)
+        [42] BINARY_OP ADD
+        [43] CALL 2
+        [44] LOAD_FAST 2 (dp)
+        [45] LOAD_FAST 3 (value)
+        [46] STORE_SUBSCR
+        [47] JUMP_FORWARD if_end_5
+        [48] LABEL if_else_4
+        [49] LABEL if_end_5
+        [50] JUMP_BACKWARD for_loop_2
+        [51] LABEL for_end_3
+        [52] JUMP_BACKWARD for_loop_0
+        [53] LABEL for_end_1
+        [54] LOAD_FAST 2 (dp)
+        [55] LOAD_FAST 1 (amount)
+        [56] BINARY_SUBSCR
+        [57] LOAD_FAST 1 (amount)
+        [58] LOAD_CONST 0 (1)
+        [59] BINARY_OP ADD
+        [60] COMPARE_OP ==
+        [61] POP_JUMP_IF_FALSE if_else_6
+        [62] LOAD_CONST 0 (1)
+        [63] UNARY_NEGATIVE
+        [64] RETURN_VALUE
+        [65] JUMP_FORWARD if_end_7
+        [66] LABEL if_else_6
+        [67] LABEL if_end_7
+        [68] LOAD_FAST 2 (dp)
+        [69] LOAD_FAST 1 (amount)
+        [70] BINARY_SUBSCR
+        [71] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object coin_change at 0x1031f70a0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_coin_change.py", line 1>)
+  1           LOAD_CONST               0 (<code object coin_change at 0x100f15ac0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_coin_change.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (coin_change)
 
@@ -50,7 +188,7 @@ structure:
               RAISE_VARARGS            1
       L2:     RETURN_CONST             6 (None)
 
-Disassembly of <code object coin_change at 0x1031f70a0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_coin_change.py", line 1>:
+Disassembly of <code object coin_change at 0x100f15ac0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_coin_change.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_FAST                1 (amount)

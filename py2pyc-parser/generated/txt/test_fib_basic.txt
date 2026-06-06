@@ -13,11 +13,106 @@ structure:
   - Assert: fib(2) == 1
   - Assert: fib(5) == 5
   - Assert: fib(8) == 21
+ir:
+  - FunctionIR: fib(n)
+    - IfIR: n <= 1
+      - ReturnIR: n
+    - ReturnIR: fib(n - 1) + fib(n - 2)
+  - AssertIR: fib(0) == 0
+  - AssertIR: fib(1) == 1
+  - AssertIR: fib(2) == 1
+  - AssertIR: fib(5) == 5
+  - AssertIR: fib(8) == 21
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['fib']
+    cellvars: []
+    freevars: []
+    consts: ['<code fib>', '0', '1', '2', '5', '8', '21', 'None']
+    - scope: function fib
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['n']
+      names: ['fib']
+      cellvars: []
+      freevars: []
+      consts: ['None', '1', '2']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope fib>', '0', '1', '2', '5', '8', '21']
+    name_pool: ['fib']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope fib>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (fib)
+      [03] LOAD_NAME 0 (fib)
+      [04] LOAD_CONST 1 (0)
+      [05] CALL 1
+      [06] LOAD_CONST 1 (0)
+      [07] COMPARE_OP ==
+      [08] ASSERT_TRUE
+      [09] LOAD_NAME 0 (fib)
+      [10] LOAD_CONST 2 (1)
+      [11] CALL 1
+      [12] LOAD_CONST 2 (1)
+      [13] COMPARE_OP ==
+      [14] ASSERT_TRUE
+      [15] LOAD_NAME 0 (fib)
+      [16] LOAD_CONST 3 (2)
+      [17] CALL 1
+      [18] LOAD_CONST 2 (1)
+      [19] COMPARE_OP ==
+      [20] ASSERT_TRUE
+      [21] LOAD_NAME 0 (fib)
+      [22] LOAD_CONST 4 (5)
+      [23] CALL 1
+      [24] LOAD_CONST 4 (5)
+      [25] COMPARE_OP ==
+      [26] ASSERT_TRUE
+      [27] LOAD_NAME 0 (fib)
+      [28] LOAD_CONST 5 (8)
+      [29] CALL 1
+      [30] LOAD_CONST 6 (21)
+      [31] COMPARE_OP ==
+      [32] ASSERT_TRUE
+      [33] RETURN_CONST None
+    unsupported: []
+    - scope: function fib
+      fully_supported: True
+      const_pool: ['1', '2']
+      name_pool: ['fib']
+      local_pool: ['n']
+      instructions:
+        [00] LOAD_FAST 0 (n)
+        [01] LOAD_CONST 0 (1)
+        [02] COMPARE_OP <=
+        [03] POP_JUMP_IF_FALSE if_else_0
+        [04] LOAD_FAST 0 (n)
+        [05] RETURN_VALUE
+        [06] JUMP_FORWARD if_end_1
+        [07] LABEL if_else_0
+        [08] LABEL if_end_1
+        [09] LOAD_NAME 0 (fib)
+        [10] LOAD_FAST 0 (n)
+        [11] LOAD_CONST 0 (1)
+        [12] BINARY_OP SUBTRACT
+        [13] CALL 1
+        [14] LOAD_NAME 0 (fib)
+        [15] LOAD_FAST 0 (n)
+        [16] LOAD_CONST 1 (2)
+        [17] BINARY_OP SUBTRACT
+        [18] CALL 1
+        [19] BINARY_OP ADD
+        [20] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object fib at 0x103183ab0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_fib_basic.py", line 1>)
+  1           LOAD_CONST               0 (<code object fib at 0x100eefe10, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_fib_basic.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (fib)
 
@@ -72,7 +167,7 @@ structure:
               RAISE_VARARGS            1
       L5:     RETURN_CONST             7 (None)
 
-Disassembly of <code object fib at 0x103183ab0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_fib_basic.py", line 1>:
+Disassembly of <code object fib at 0x100eefe10, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_fib_basic.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_FAST                0 (n)

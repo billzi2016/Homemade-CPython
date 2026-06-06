@@ -16,11 +16,164 @@ structure:
   - Assert: bubble_sort([3]) == [3]
   - Assert: bubble_sort([3, 1, 2]) == [1, 2, 3]
   - Assert: bubble_sort([5, 1, 4, 2, 8]) == [1, 2, 4, 5, 8]
+ir:
+  - FunctionIR: bubble_sort(nums)
+    - AssignIR: items = nums[:]
+    - AssignIR: n = len(items)
+    - ForIR: i in range(n)
+      - ForIR: j in range(0, n - i - 1)
+        - IfIR: items[j] > items[j + 1]
+          - AssignIR: (items[j], items[j + 1]) = (items[j + 1], items[j])
+    - ReturnIR: items
+  - AssertIR: bubble_sort([]) == []
+  - AssertIR: bubble_sort([3]) == [3]
+  - AssertIR: bubble_sort([3, 1, 2]) == [1, 2, 3]
+  - AssertIR: bubble_sort([5, 1, 4, 2, 8]) == [1, 2, 4, 5, 8]
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['bubble_sort']
+    cellvars: []
+    freevars: []
+    consts: ['<code bubble_sort>', '3', '(3, 1, 2)', '(1, 2, 3)', '(5, 1, 4, 2, 8)', '(1, 2, 4, 5, 8)', 'None']
+    - scope: function bubble_sort
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['nums', 'items', 'n', 'i', 'j']
+      names: ['len', 'range']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0', '1']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope bubble_sort>', '3', '1', '2', '5', '4', '8']
+    name_pool: ['bubble_sort']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope bubble_sort>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (bubble_sort)
+      [03] LOAD_NAME 0 (bubble_sort)
+      [04] BUILD_LIST 0
+      [05] CALL 1
+      [06] BUILD_LIST 0
+      [07] COMPARE_OP ==
+      [08] ASSERT_TRUE
+      [09] LOAD_NAME 0 (bubble_sort)
+      [10] LOAD_CONST 1 (3)
+      [11] BUILD_LIST 1
+      [12] CALL 1
+      [13] LOAD_CONST 1 (3)
+      [14] BUILD_LIST 1
+      [15] COMPARE_OP ==
+      [16] ASSERT_TRUE
+      [17] LOAD_NAME 0 (bubble_sort)
+      [18] LOAD_CONST 1 (3)
+      [19] LOAD_CONST 2 (1)
+      [20] LOAD_CONST 3 (2)
+      [21] BUILD_LIST 3
+      [22] CALL 1
+      [23] LOAD_CONST 2 (1)
+      [24] LOAD_CONST 3 (2)
+      [25] LOAD_CONST 1 (3)
+      [26] BUILD_LIST 3
+      [27] COMPARE_OP ==
+      [28] ASSERT_TRUE
+      [29] LOAD_NAME 0 (bubble_sort)
+      [30] LOAD_CONST 4 (5)
+      [31] LOAD_CONST 2 (1)
+      [32] LOAD_CONST 5 (4)
+      [33] LOAD_CONST 3 (2)
+      [34] LOAD_CONST 6 (8)
+      [35] BUILD_LIST 5
+      [36] CALL 1
+      [37] LOAD_CONST 2 (1)
+      [38] LOAD_CONST 3 (2)
+      [39] LOAD_CONST 5 (4)
+      [40] LOAD_CONST 4 (5)
+      [41] LOAD_CONST 6 (8)
+      [42] BUILD_LIST 5
+      [43] COMPARE_OP ==
+      [44] ASSERT_TRUE
+      [45] RETURN_CONST None
+    unsupported: []
+    - scope: function bubble_sort
+      fully_supported: True
+      const_pool: ['0', '1']
+      name_pool: ['len', 'range']
+      local_pool: ['nums', 'items', 'n', 'i', 'j']
+      instructions:
+        [00] LOAD_FAST 0 (nums)
+        [01] BUILD_SLICE 0
+        [02] BINARY_SUBSCR
+        [03] STORE_FAST 1 (items)
+        [04] LOAD_NAME 0 (len)
+        [05] LOAD_FAST 1 (items)
+        [06] CALL 1
+        [07] STORE_FAST 2 (n)
+        [08] LOAD_NAME 1 (range)
+        [09] LOAD_FAST 2 (n)
+        [10] CALL 1
+        [11] GET_ITER
+        [12] LABEL for_loop_0
+        [13] FOR_ITER for_end_1
+        [14] STORE_FAST 3 (i)
+        [15] LOAD_NAME 1 (range)
+        [16] LOAD_CONST 0 (0)
+        [17] LOAD_FAST 2 (n)
+        [18] LOAD_FAST 3 (i)
+        [19] BINARY_OP SUBTRACT
+        [20] LOAD_CONST 1 (1)
+        [21] BINARY_OP SUBTRACT
+        [22] CALL 2
+        [23] GET_ITER
+        [24] LABEL for_loop_2
+        [25] FOR_ITER for_end_3
+        [26] STORE_FAST 4 (j)
+        [27] LOAD_FAST 1 (items)
+        [28] LOAD_FAST 4 (j)
+        [29] BINARY_SUBSCR
+        [30] LOAD_FAST 1 (items)
+        [31] LOAD_FAST 4 (j)
+        [32] LOAD_CONST 1 (1)
+        [33] BINARY_OP ADD
+        [34] BINARY_SUBSCR
+        [35] COMPARE_OP >
+        [36] POP_JUMP_IF_FALSE if_else_4
+        [37] LOAD_FAST 1 (items)
+        [38] LOAD_FAST 4 (j)
+        [39] LOAD_CONST 1 (1)
+        [40] BINARY_OP ADD
+        [41] BINARY_SUBSCR
+        [42] LOAD_FAST 1 (items)
+        [43] LOAD_FAST 4 (j)
+        [44] BINARY_SUBSCR
+        [45] BUILD_TUPLE 2
+        [46] UNPACK_SEQUENCE 2
+        [47] LOAD_FAST 1 (items)
+        [48] LOAD_FAST 4 (j)
+        [49] STORE_SUBSCR
+        [50] LOAD_FAST 1 (items)
+        [51] LOAD_FAST 4 (j)
+        [52] LOAD_CONST 1 (1)
+        [53] BINARY_OP ADD
+        [54] STORE_SUBSCR
+        [55] JUMP_FORWARD if_end_5
+        [56] LABEL if_else_4
+        [57] LABEL if_end_5
+        [58] JUMP_BACKWARD for_loop_2
+        [59] LABEL for_end_3
+        [60] JUMP_BACKWARD for_loop_0
+        [61] LABEL for_end_1
+        [62] LOAD_FAST 1 (items)
+        [63] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object bubble_sort at 0x1031f6d80, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_sort_bubble.py", line 1>)
+  1           LOAD_CONST               0 (<code object bubble_sort at 0x100f14b20, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_sort_bubble.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (bubble_sort)
 
@@ -75,7 +228,7 @@ structure:
               RAISE_VARARGS            1
       L4:     RETURN_CONST             6 (None)
 
-Disassembly of <code object bubble_sort at 0x1031f6d80, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_sort_bubble.py", line 1>:
+Disassembly of <code object bubble_sort at 0x100f14b20, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_sort_bubble.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_FAST                0 (nums)

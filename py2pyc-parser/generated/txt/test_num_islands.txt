@@ -26,11 +26,234 @@ structure:
     - Return: count
   - Assign: sample = [['1', '1', '0', '0', '0'], ['1', '1', '0', '0', '0'], ['0', '0', '1', '0', '0'], ['0', '0', '0', '1', '1']]
   - Assert: num_islands(sample) == 3
+ir:
+  - FunctionIR: num_islands(grid)
+    - AssignIR: rows = len(grid)
+    - AssignIR: cols = len(grid[0])
+    - FunctionIR: dfs(r, c)
+      - IfIR: r < 0 or r >= rows or c < 0 or (c >= cols)
+        - ReturnIR: None
+      - IfIR: grid[r][c] != '1'
+        - ReturnIR: None
+      - AssignIR: grid[r][c] = '0'
+      - ExprIR: dfs(r + 1, c)
+      - ExprIR: dfs(r - 1, c)
+      - ExprIR: dfs(r, c + 1)
+      - ExprIR: dfs(r, c - 1)
+    - AssignIR: count = 0
+    - ForIR: r in range(rows)
+      - ForIR: c in range(cols)
+        - IfIR: grid[r][c] == '1'
+          - AugAssignIR: count += 1
+          - ExprIR: dfs(r, c)
+    - ReturnIR: count
+  - AssignIR: sample = [['1', '1', '0', '0', '0'], ['1', '1', '0', '0', '0'], ['0', '0', '1', '0', '0'], ['0', '0', '0', '1', '1']]
+  - AssertIR: num_islands(sample) == 3
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['num_islands', 'sample']
+    cellvars: []
+    freevars: []
+    consts: ['<code num_islands>', "('1', '1', '0', '0', '0')", "('0', '0', '1', '0', '0')", "('0', '0', '0', '1', '1')", '3', 'None']
+    - scope: function num_islands
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['grid', 'count', 'r', 'c']
+      names: ['len', 'range']
+      cellvars: ['grid', 'cols', 'dfs', 'rows']
+      freevars: []
+      consts: ['None', '0', '<code dfs>', "'1'", '1']
+      - scope: function dfs
+        args: argcount=2, posonly=0, kwonly=0
+        varnames: ['r', 'c']
+        names: []
+        cellvars: []
+        freevars: ['cols', 'dfs', 'grid', 'rows']
+        consts: ['None', '0', "'1'", "'0'", '1']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope num_islands>', "'1'", "'0'", '3']
+    name_pool: ['num_islands', 'sample']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope num_islands>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (num_islands)
+      [03] LOAD_CONST 1 ('1')
+      [04] LOAD_CONST 1 ('1')
+      [05] LOAD_CONST 2 ('0')
+      [06] LOAD_CONST 2 ('0')
+      [07] LOAD_CONST 2 ('0')
+      [08] BUILD_LIST 5
+      [09] LOAD_CONST 1 ('1')
+      [10] LOAD_CONST 1 ('1')
+      [11] LOAD_CONST 2 ('0')
+      [12] LOAD_CONST 2 ('0')
+      [13] LOAD_CONST 2 ('0')
+      [14] BUILD_LIST 5
+      [15] LOAD_CONST 2 ('0')
+      [16] LOAD_CONST 2 ('0')
+      [17] LOAD_CONST 1 ('1')
+      [18] LOAD_CONST 2 ('0')
+      [19] LOAD_CONST 2 ('0')
+      [20] BUILD_LIST 5
+      [21] LOAD_CONST 2 ('0')
+      [22] LOAD_CONST 2 ('0')
+      [23] LOAD_CONST 2 ('0')
+      [24] LOAD_CONST 1 ('1')
+      [25] LOAD_CONST 1 ('1')
+      [26] BUILD_LIST 5
+      [27] BUILD_LIST 4
+      [28] STORE_NAME 1 (sample)
+      [29] LOAD_NAME 0 (num_islands)
+      [30] LOAD_NAME 1 (sample)
+      [31] CALL 1
+      [32] LOAD_CONST 3 (3)
+      [33] COMPARE_OP ==
+      [34] ASSERT_TRUE
+      [35] RETURN_CONST None
+    unsupported: []
+    - scope: function num_islands
+      fully_supported: True
+      const_pool: ['0', '<scope dfs>', "'1'", '1']
+      name_pool: ['len', 'dfs', 'range']
+      local_pool: ['grid', 'rows', 'cols', 'count', 'r', 'c']
+      instructions:
+        [00] LOAD_NAME 0 (len)
+        [01] LOAD_FAST 0 (grid)
+        [02] CALL 1
+        [03] STORE_FAST 1 (rows)
+        [04] LOAD_NAME 0 (len)
+        [05] LOAD_FAST 0 (grid)
+        [06] LOAD_CONST 0 (0)
+        [07] BINARY_SUBSCR
+        [08] CALL 1
+        [09] STORE_FAST 2 (cols)
+        [10] LOAD_CONST 1 (<scope dfs>)
+        [11] MAKE_FUNCTION
+        [12] STORE_NAME 1 (dfs)
+        [13] LOAD_CONST 0 (0)
+        [14] STORE_FAST 3 (count)
+        [15] LOAD_NAME 2 (range)
+        [16] LOAD_FAST 1 (rows)
+        [17] CALL 1
+        [18] GET_ITER
+        [19] LABEL for_loop_0
+        [20] FOR_ITER for_end_1
+        [21] STORE_FAST 4 (r)
+        [22] LOAD_NAME 2 (range)
+        [23] LOAD_FAST 2 (cols)
+        [24] CALL 1
+        [25] GET_ITER
+        [26] LABEL for_loop_2
+        [27] FOR_ITER for_end_3
+        [28] STORE_FAST 5 (c)
+        [29] LOAD_FAST 0 (grid)
+        [30] LOAD_FAST 4 (r)
+        [31] BINARY_SUBSCR
+        [32] LOAD_FAST 5 (c)
+        [33] BINARY_SUBSCR
+        [34] LOAD_CONST 2 ('1')
+        [35] COMPARE_OP ==
+        [36] POP_JUMP_IF_FALSE if_else_4
+        [37] LOAD_FAST 3 (count)
+        [38] LOAD_CONST 3 (1)
+        [39] BINARY_OP ADD
+        [40] STORE_FAST 3 (count)
+        [41] LOAD_NAME 1 (dfs)
+        [42] LOAD_FAST 4 (r)
+        [43] LOAD_FAST 5 (c)
+        [44] CALL 2
+        [45] POP_TOP
+        [46] JUMP_FORWARD if_end_5
+        [47] LABEL if_else_4
+        [48] LABEL if_end_5
+        [49] JUMP_BACKWARD for_loop_2
+        [50] LABEL for_end_3
+        [51] JUMP_BACKWARD for_loop_0
+        [52] LABEL for_end_1
+        [53] LOAD_FAST 3 (count)
+        [54] RETURN_VALUE
+      unsupported: []
+      - scope: function dfs
+        fully_supported: True
+        const_pool: ['0', "'1'", "'0'", '1']
+        name_pool: ['rows', 'cols', 'grid', 'dfs']
+        local_pool: ['r', 'c']
+        instructions:
+          [00] LOAD_FAST 0 (r)
+          [01] LOAD_CONST 0 (0)
+          [02] COMPARE_OP <
+          [03] LOAD_FAST 0 (r)
+          [04] LOAD_NAME 0 (rows)
+          [05] COMPARE_OP >=
+          [06] LOAD_FAST 1 (c)
+          [07] LOAD_CONST 0 (0)
+          [08] COMPARE_OP <
+          [09] LOAD_FAST 1 (c)
+          [10] LOAD_NAME 1 (cols)
+          [11] COMPARE_OP >=
+          [12] BOOL_OP OR
+          [13] POP_JUMP_IF_FALSE if_else_0
+          [14] RETURN_CONST None
+          [15] JUMP_FORWARD if_end_1
+          [16] LABEL if_else_0
+          [17] LABEL if_end_1
+          [18] LOAD_NAME 2 (grid)
+          [19] LOAD_FAST 0 (r)
+          [20] BINARY_SUBSCR
+          [21] LOAD_FAST 1 (c)
+          [22] BINARY_SUBSCR
+          [23] LOAD_CONST 1 ('1')
+          [24] COMPARE_OP !=
+          [25] POP_JUMP_IF_FALSE if_else_2
+          [26] RETURN_CONST None
+          [27] JUMP_FORWARD if_end_3
+          [28] LABEL if_else_2
+          [29] LABEL if_end_3
+          [30] LOAD_CONST 2 ('0')
+          [31] LOAD_NAME 2 (grid)
+          [32] LOAD_FAST 0 (r)
+          [33] BINARY_SUBSCR
+          [34] LOAD_FAST 1 (c)
+          [35] STORE_SUBSCR
+          [36] LOAD_NAME 3 (dfs)
+          [37] LOAD_FAST 0 (r)
+          [38] LOAD_CONST 3 (1)
+          [39] BINARY_OP ADD
+          [40] LOAD_FAST 1 (c)
+          [41] CALL 2
+          [42] POP_TOP
+          [43] LOAD_NAME 3 (dfs)
+          [44] LOAD_FAST 0 (r)
+          [45] LOAD_CONST 3 (1)
+          [46] BINARY_OP SUBTRACT
+          [47] LOAD_FAST 1 (c)
+          [48] CALL 2
+          [49] POP_TOP
+          [50] LOAD_NAME 3 (dfs)
+          [51] LOAD_FAST 0 (r)
+          [52] LOAD_FAST 1 (c)
+          [53] LOAD_CONST 3 (1)
+          [54] BINARY_OP ADD
+          [55] CALL 2
+          [56] POP_TOP
+          [57] LOAD_NAME 3 (dfs)
+          [58] LOAD_FAST 0 (r)
+          [59] LOAD_FAST 1 (c)
+          [60] LOAD_CONST 3 (1)
+          [61] BINARY_OP SUBTRACT
+          [62] CALL 2
+          [63] POP_TOP
+          [64] RETURN_CONST None
+        unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object num_islands at 0x102fa7c50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_num_islands.py", line 1>)
+  1           LOAD_CONST               0 (<code object num_islands at 0x100d87df0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_num_islands.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (num_islands)
 
@@ -64,7 +287,7 @@ structure:
               RAISE_VARARGS            1
       L1:     RETURN_CONST             5 (None)
 
-Disassembly of <code object num_islands at 0x102fa7c50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_num_islands.py", line 1>:
+Disassembly of <code object num_islands at 0x100d87df0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_num_islands.py", line 1>:
   --           MAKE_CELL                0 (grid)
                MAKE_CELL                4 (cols)
                MAKE_CELL                5 (dfs)
@@ -89,7 +312,7 @@ Disassembly of <code object num_islands at 0x102fa7c50, file "/Users/bizi/Deskto
                LOAD_FAST                0 (grid)
                LOAD_FAST                6 (rows)
                BUILD_TUPLE              4
-               LOAD_CONST               2 (<code object dfs at 0x1031f70a0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_num_islands.py", line 5>)
+               LOAD_CONST               2 (<code object dfs at 0x100f15ac0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_num_islands.py", line 5>)
                MAKE_FUNCTION
                SET_FUNCTION_ATTRIBUTE   8 (closure)
                STORE_DEREF              5 (dfs)
@@ -143,7 +366,7 @@ Disassembly of <code object num_islands at 0x102fa7c50, file "/Users/bizi/Deskto
   22           LOAD_FAST                1 (count)
                RETURN_VALUE
 
-Disassembly of <code object dfs at 0x1031f70a0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_num_islands.py", line 5>:
+Disassembly of <code object dfs at 0x100f15ac0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_num_islands.py", line 5>:
   --           COPY_FREE_VARS           4
 
    5           RESUME                   0

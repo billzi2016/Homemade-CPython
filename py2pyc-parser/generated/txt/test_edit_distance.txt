@@ -21,11 +21,209 @@ structure:
     - Return: dp[-1][-1]
   - Assert: min_distance('horse', 'ros') == 3
   - Assert: min_distance('intention', 'execution') == 5
+ir:
+  - FunctionIR: min_distance(a, b)
+    - AssignIR: rows = len(a) + 1
+    - AssignIR: cols = len(b) + 1
+    - AssignIR: dp = [[0] * cols for _ in range(rows)]
+    - ForIR: i in range(rows)
+      - AssignIR: dp[i][0] = i
+    - ForIR: j in range(cols)
+      - AssignIR: dp[0][j] = j
+    - ForIR: i in range(1, rows)
+      - ForIR: j in range(1, cols)
+        - IfIR: a[i - 1] == b[j - 1]
+          - AssignIR: dp[i][j] = dp[i - 1][j - 1]
+          - ElseIR: else
+            - AssignIR: dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])
+    - ReturnIR: dp[-1][-1]
+  - AssertIR: min_distance('horse', 'ros') == 3
+  - AssertIR: min_distance('intention', 'execution') == 5
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['min_distance']
+    cellvars: []
+    freevars: []
+    consts: ['<code min_distance>', "'horse'", "'ros'", '3', "'intention'", "'execution'", '5', 'None']
+    - scope: function min_distance
+      args: argcount=2, posonly=0, kwonly=0
+      varnames: ['a', 'b', 'rows', 'cols', '_', 'dp', 'i', 'j']
+      names: ['len', 'range', 'min']
+      cellvars: []
+      freevars: []
+      consts: ['None', '1', '0', '-1']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: False
+    const_pool: ['<scope min_distance>', "'horse'", "'ros'", '3', "'intention'", "'execution'", '5']
+    name_pool: ['min_distance']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope min_distance>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (min_distance)
+      [03] LOAD_NAME 0 (min_distance)
+      [04] LOAD_CONST 1 ('horse')
+      [05] LOAD_CONST 2 ('ros')
+      [06] CALL 2
+      [07] LOAD_CONST 3 (3)
+      [08] COMPARE_OP ==
+      [09] ASSERT_TRUE
+      [10] LOAD_NAME 0 (min_distance)
+      [11] LOAD_CONST 4 ('intention')
+      [12] LOAD_CONST 5 ('execution')
+      [13] CALL 2
+      [14] LOAD_CONST 6 (5)
+      [15] COMPARE_OP ==
+      [16] ASSERT_TRUE
+      [17] RETURN_CONST None
+    unsupported: []
+    - scope: function min_distance
+      fully_supported: False
+      const_pool: ['1', '0']
+      name_pool: ['len', 'range', 'dp', 'min']
+      local_pool: ['a', 'b', 'rows', 'cols', 'i', 'j']
+      instructions:
+        [00] LOAD_NAME 0 (len)
+        [01] LOAD_FAST 0 (a)
+        [02] CALL 1
+        [03] LOAD_CONST 0 (1)
+        [04] BINARY_OP ADD
+        [05] STORE_FAST 2 (rows)
+        [06] LOAD_NAME 0 (len)
+        [07] LOAD_FAST 1 (b)
+        [08] CALL 1
+        [09] LOAD_CONST 0 (1)
+        [10] BINARY_OP ADD
+        [11] STORE_FAST 3 (cols)
+        [12] LOAD_NAME 1 (range)
+        [13] LOAD_FAST 2 (rows)
+        [14] CALL 1
+        [15] GET_ITER
+        [16] LABEL for_loop_0
+        [17] FOR_ITER for_end_1
+        [18] STORE_FAST 4 (i)
+        [19] LOAD_FAST 4 (i)
+        [20] LOAD_NAME 2 (dp)
+        [21] LOAD_FAST 4 (i)
+        [22] BINARY_SUBSCR
+        [23] LOAD_CONST 1 (0)
+        [24] STORE_SUBSCR
+        [25] JUMP_BACKWARD for_loop_0
+        [26] LABEL for_end_1
+        [27] LOAD_NAME 1 (range)
+        [28] LOAD_FAST 3 (cols)
+        [29] CALL 1
+        [30] GET_ITER
+        [31] LABEL for_loop_2
+        [32] FOR_ITER for_end_3
+        [33] STORE_FAST 5 (j)
+        [34] LOAD_FAST 5 (j)
+        [35] LOAD_NAME 2 (dp)
+        [36] LOAD_CONST 1 (0)
+        [37] BINARY_SUBSCR
+        [38] LOAD_FAST 5 (j)
+        [39] STORE_SUBSCR
+        [40] JUMP_BACKWARD for_loop_2
+        [41] LABEL for_end_3
+        [42] LOAD_NAME 1 (range)
+        [43] LOAD_CONST 0 (1)
+        [44] LOAD_FAST 2 (rows)
+        [45] CALL 2
+        [46] GET_ITER
+        [47] LABEL for_loop_4
+        [48] FOR_ITER for_end_5
+        [49] STORE_FAST 4 (i)
+        [50] LOAD_NAME 1 (range)
+        [51] LOAD_CONST 0 (1)
+        [52] LOAD_FAST 3 (cols)
+        [53] CALL 2
+        [54] GET_ITER
+        [55] LABEL for_loop_6
+        [56] FOR_ITER for_end_7
+        [57] STORE_FAST 5 (j)
+        [58] LOAD_FAST 0 (a)
+        [59] LOAD_FAST 4 (i)
+        [60] LOAD_CONST 0 (1)
+        [61] BINARY_OP SUBTRACT
+        [62] BINARY_SUBSCR
+        [63] LOAD_FAST 1 (b)
+        [64] LOAD_FAST 5 (j)
+        [65] LOAD_CONST 0 (1)
+        [66] BINARY_OP SUBTRACT
+        [67] BINARY_SUBSCR
+        [68] COMPARE_OP ==
+        [69] POP_JUMP_IF_FALSE if_else_8
+        [70] LOAD_NAME 2 (dp)
+        [71] LOAD_FAST 4 (i)
+        [72] LOAD_CONST 0 (1)
+        [73] BINARY_OP SUBTRACT
+        [74] BINARY_SUBSCR
+        [75] LOAD_FAST 5 (j)
+        [76] LOAD_CONST 0 (1)
+        [77] BINARY_OP SUBTRACT
+        [78] BINARY_SUBSCR
+        [79] LOAD_NAME 2 (dp)
+        [80] LOAD_FAST 4 (i)
+        [81] BINARY_SUBSCR
+        [82] LOAD_FAST 5 (j)
+        [83] STORE_SUBSCR
+        [84] JUMP_FORWARD if_end_9
+        [85] LABEL if_else_8
+        [86] LOAD_CONST 0 (1)
+        [87] LOAD_NAME 3 (min)
+        [88] LOAD_NAME 2 (dp)
+        [89] LOAD_FAST 4 (i)
+        [90] LOAD_CONST 0 (1)
+        [91] BINARY_OP SUBTRACT
+        [92] BINARY_SUBSCR
+        [93] LOAD_FAST 5 (j)
+        [94] BINARY_SUBSCR
+        [95] LOAD_NAME 2 (dp)
+        [96] LOAD_FAST 4 (i)
+        [97] BINARY_SUBSCR
+        [98] LOAD_FAST 5 (j)
+        [99] LOAD_CONST 0 (1)
+        [100] BINARY_OP SUBTRACT
+        [101] BINARY_SUBSCR
+        [102] LOAD_NAME 2 (dp)
+        [103] LOAD_FAST 4 (i)
+        [104] LOAD_CONST 0 (1)
+        [105] BINARY_OP SUBTRACT
+        [106] BINARY_SUBSCR
+        [107] LOAD_FAST 5 (j)
+        [108] LOAD_CONST 0 (1)
+        [109] BINARY_OP SUBTRACT
+        [110] BINARY_SUBSCR
+        [111] CALL 3
+        [112] BINARY_OP ADD
+        [113] LOAD_NAME 2 (dp)
+        [114] LOAD_FAST 4 (i)
+        [115] BINARY_SUBSCR
+        [116] LOAD_FAST 5 (j)
+        [117] STORE_SUBSCR
+        [118] LABEL if_end_9
+        [119] JUMP_BACKWARD for_loop_6
+        [120] LABEL for_end_7
+        [121] JUMP_BACKWARD for_loop_4
+        [122] LABEL for_end_5
+        [123] LOAD_NAME 2 (dp)
+        [124] LOAD_CONST 0 (1)
+        [125] UNARY_NEGATIVE
+        [126] BINARY_SUBSCR
+        [127] LOAD_CONST 0 (1)
+        [128] UNARY_NEGATIVE
+        [129] BINARY_SUBSCR
+        [130] RETURN_VALUE
+      unsupported:
+        - line 4: list comprehension not yet supported in experimental compiler
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object min_distance at 0x154091980, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_edit_distance.py", line 1>)
+  1           LOAD_CONST               0 (<code object min_distance at 0x150e1dc20, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_edit_distance.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (min_distance)
 
@@ -52,7 +250,7 @@ structure:
               RAISE_VARARGS            1
       L2:     RETURN_CONST             7 (None)
 
-Disassembly of <code object min_distance at 0x154091980, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_edit_distance.py", line 1>:
+Disassembly of <code object min_distance at 0x150e1dc20, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_edit_distance.py", line 1>:
    1            RESUME                   0
 
    2            LOAD_GLOBAL              1 (len + NULL)

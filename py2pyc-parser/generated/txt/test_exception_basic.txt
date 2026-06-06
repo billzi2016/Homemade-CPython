@@ -12,11 +12,70 @@ structure:
         - Return: None
   - Assert: safe_div(6, 2) == 3
   - Assert: safe_div(6, 0) is None
+ir:
+  - FunctionIR: safe_div(a, b)
+    - TryIR: try
+      - TryBodyIR: try
+        - ReturnIR: a / b
+      - ExceptHandlerIR: except ZeroDivisionError
+        - ReturnIR: None
+  - AssertIR: safe_div(6, 2) == 3
+  - AssertIR: safe_div(6, 0) is None
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['safe_div']
+    cellvars: []
+    freevars: []
+    consts: ['<code safe_div>', '6', '2', '3', '0', 'None']
+    - scope: function safe_div
+      args: argcount=2, posonly=0, kwonly=0
+      varnames: ['a', 'b']
+      names: ['ZeroDivisionError']
+      cellvars: []
+      freevars: []
+      consts: ['None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: False
+    const_pool: ['<scope safe_div>', '6', '2', '3', '0', 'None']
+    name_pool: ['safe_div']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope safe_div>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (safe_div)
+      [03] LOAD_NAME 0 (safe_div)
+      [04] LOAD_CONST 1 (6)
+      [05] LOAD_CONST 2 (2)
+      [06] CALL 2
+      [07] LOAD_CONST 3 (3)
+      [08] COMPARE_OP ==
+      [09] ASSERT_TRUE
+      [10] LOAD_NAME 0 (safe_div)
+      [11] LOAD_CONST 1 (6)
+      [12] LOAD_CONST 4 (0)
+      [13] CALL 2
+      [14] LOAD_CONST 5 (None)
+      [15] COMPARE_OP is
+      [16] ASSERT_TRUE
+      [17] RETURN_CONST None
+    unsupported: []
+    - scope: function safe_div
+      fully_supported: False
+      const_pool: []
+      name_pool: []
+      local_pool: ['a', 'b']
+      instructions:
+        [00] RETURN_CONST None
+      unsupported:
+        - line 2: unsupported statement: Try
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object safe_div at 0x1031e9530, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_exception_basic.py", line 1>)
+  1           LOAD_CONST               0 (<code object safe_div at 0x100ea9e30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_exception_basic.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (safe_div)
 
@@ -41,7 +100,7 @@ structure:
               RAISE_VARARGS            1
       L2:     RETURN_CONST             5 (None)
 
-Disassembly of <code object safe_div at 0x1031e9530, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_exception_basic.py", line 1>:
+Disassembly of <code object safe_div at 0x100ea9e30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_exception_basic.py", line 1>:
    1           RESUME                   0
 
    2           NOP

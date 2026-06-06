@@ -8,11 +8,80 @@ structure:
     - Return: len(nums) != len(set(nums))
   - Assert: contains_duplicate([1, 2, 3, 1]) is True
   - Assert: contains_duplicate([1, 2, 3, 4]) is False
+ir:
+  - FunctionIR: contains_duplicate(nums)
+    - ReturnIR: len(nums) != len(set(nums))
+  - AssertIR: contains_duplicate([1, 2, 3, 1]) is True
+  - AssertIR: contains_duplicate([1, 2, 3, 4]) is False
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['contains_duplicate']
+    cellvars: []
+    freevars: []
+    consts: ['<code contains_duplicate>', '(1, 2, 3, 1)', 'True', '(1, 2, 3, 4)', 'False', 'None']
+    - scope: function contains_duplicate
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['nums']
+      names: ['len', 'set']
+      cellvars: []
+      freevars: []
+      consts: ['None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope contains_duplicate>', '1', '2', '3', 'True', '4', 'False']
+    name_pool: ['contains_duplicate']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope contains_duplicate>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (contains_duplicate)
+      [03] LOAD_NAME 0 (contains_duplicate)
+      [04] LOAD_CONST 1 (1)
+      [05] LOAD_CONST 2 (2)
+      [06] LOAD_CONST 3 (3)
+      [07] LOAD_CONST 1 (1)
+      [08] BUILD_LIST 4
+      [09] CALL 1
+      [10] LOAD_CONST 4 (True)
+      [11] COMPARE_OP is
+      [12] ASSERT_TRUE
+      [13] LOAD_NAME 0 (contains_duplicate)
+      [14] LOAD_CONST 1 (1)
+      [15] LOAD_CONST 2 (2)
+      [16] LOAD_CONST 3 (3)
+      [17] LOAD_CONST 5 (4)
+      [18] BUILD_LIST 4
+      [19] CALL 1
+      [20] LOAD_CONST 6 (False)
+      [21] COMPARE_OP is
+      [22] ASSERT_TRUE
+      [23] RETURN_CONST None
+    unsupported: []
+    - scope: function contains_duplicate
+      fully_supported: True
+      const_pool: []
+      name_pool: ['len', 'set']
+      local_pool: ['nums']
+      instructions:
+        [00] LOAD_NAME 0 (len)
+        [01] LOAD_FAST 0 (nums)
+        [02] CALL 1
+        [03] LOAD_NAME 0 (len)
+        [04] LOAD_NAME 1 (set)
+        [05] LOAD_FAST 0 (nums)
+        [06] CALL 1
+        [07] CALL 1
+        [08] COMPARE_OP !=
+        [09] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object contains_duplicate at 0x1031ba010, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_contains_duplicate.py", line 1>)
+  1           LOAD_CONST               0 (<code object contains_duplicate at 0x100e5e120, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_contains_duplicate.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (contains_duplicate)
 
@@ -41,7 +110,7 @@ structure:
               RAISE_VARARGS            1
       L2:     RETURN_CONST             5 (None)
 
-Disassembly of <code object contains_duplicate at 0x1031ba010, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_contains_duplicate.py", line 1>:
+Disassembly of <code object contains_duplicate at 0x100e5e120, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_contains_duplicate.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_GLOBAL              1 (len + NULL)

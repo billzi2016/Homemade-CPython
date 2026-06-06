@@ -24,11 +24,185 @@ structure:
   - Assert: len(answer) == 6
   - Assert: [1, 2, 3] in answer
   - Assert: [3, 2, 1] in answer
+ir:
+  - FunctionIR: permute(nums)
+    - AssignIR: result = []
+    - FunctionIR: backtrack(path, used)
+      - IfIR: len(path) == len(nums)
+        - ExprIR: result.append(path[:])
+        - ReturnIR: None
+      - ForIR: (index, value) in enumerate(nums)
+        - IfIR: used[index]
+          - ContinueIR: continue
+        - AssignIR: used[index] = True
+        - ExprIR: path.append(value)
+        - ExprIR: backtrack(path, used)
+        - ExprIR: path.pop()
+        - AssignIR: used[index] = False
+    - ExprIR: backtrack([], [False] * len(nums))
+    - ReturnIR: result
+  - AssignIR: answer = permute([1, 2, 3])
+  - AssertIR: len(answer) == 6
+  - AssertIR: [1, 2, 3] in answer
+  - AssertIR: [3, 2, 1] in answer
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['permute', 'answer', 'len']
+    cellvars: []
+    freevars: []
+    consts: ['<code permute>', '(1, 2, 3)', '6', '(3, 2, 1)', 'None']
+    - scope: function permute
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['nums']
+      names: ['len']
+      cellvars: ['nums', 'backtrack', 'result']
+      freevars: []
+      consts: ['None', '<code backtrack>', 'False']
+      - scope: function backtrack
+        args: argcount=2, posonly=0, kwonly=0
+        varnames: ['path', 'used', 'index', 'value']
+        names: ['len', 'append', 'enumerate', 'pop']
+        cellvars: []
+        freevars: ['backtrack', 'nums', 'result']
+        consts: ['None', 'True', 'False']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope permute>', '1', '2', '3', '6']
+    name_pool: ['permute', 'answer', 'len']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope permute>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (permute)
+      [03] LOAD_NAME 0 (permute)
+      [04] LOAD_CONST 1 (1)
+      [05] LOAD_CONST 2 (2)
+      [06] LOAD_CONST 3 (3)
+      [07] BUILD_LIST 3
+      [08] CALL 1
+      [09] STORE_NAME 1 (answer)
+      [10] LOAD_NAME 2 (len)
+      [11] LOAD_NAME 1 (answer)
+      [12] CALL 1
+      [13] LOAD_CONST 4 (6)
+      [14] COMPARE_OP ==
+      [15] ASSERT_TRUE
+      [16] LOAD_CONST 1 (1)
+      [17] LOAD_CONST 2 (2)
+      [18] LOAD_CONST 3 (3)
+      [19] BUILD_LIST 3
+      [20] LOAD_NAME 1 (answer)
+      [21] COMPARE_OP in
+      [22] ASSERT_TRUE
+      [23] LOAD_CONST 3 (3)
+      [24] LOAD_CONST 2 (2)
+      [25] LOAD_CONST 1 (1)
+      [26] BUILD_LIST 3
+      [27] LOAD_NAME 1 (answer)
+      [28] COMPARE_OP in
+      [29] ASSERT_TRUE
+      [30] RETURN_CONST None
+    unsupported: []
+    - scope: function permute
+      fully_supported: True
+      const_pool: ['<scope backtrack>', 'False']
+      name_pool: ['backtrack', 'len']
+      local_pool: ['nums', 'result']
+      instructions:
+        [00] BUILD_LIST 0
+        [01] STORE_FAST 1 (result)
+        [02] LOAD_CONST 0 (<scope backtrack>)
+        [03] MAKE_FUNCTION
+        [04] STORE_NAME 0 (backtrack)
+        [05] LOAD_NAME 0 (backtrack)
+        [06] BUILD_LIST 0
+        [07] LOAD_CONST 1 (False)
+        [08] BUILD_LIST 1
+        [09] LOAD_NAME 1 (len)
+        [10] LOAD_FAST 0 (nums)
+        [11] CALL 1
+        [12] BINARY_OP MULTIPLY
+        [13] CALL 2
+        [14] POP_TOP
+        [15] LOAD_FAST 1 (result)
+        [16] RETURN_VALUE
+      unsupported: []
+      - scope: function backtrack
+        fully_supported: True
+        const_pool: ['True', 'False']
+        name_pool: ['len', 'nums', 'result', 'append', 'enumerate', 'backtrack', 'pop']
+        local_pool: ['path', 'used', 'index', 'value']
+        instructions:
+          [00] LOAD_NAME 0 (len)
+          [01] LOAD_FAST 0 (path)
+          [02] CALL 1
+          [03] LOAD_NAME 0 (len)
+          [04] LOAD_NAME 1 (nums)
+          [05] CALL 1
+          [06] COMPARE_OP ==
+          [07] POP_JUMP_IF_FALSE if_else_0
+          [08] LOAD_NAME 2 (result)
+          [09] LOAD_ATTR 3 (append)
+          [10] LOAD_FAST 0 (path)
+          [11] BUILD_SLICE 0
+          [12] BINARY_SUBSCR
+          [13] CALL 1
+          [14] POP_TOP
+          [15] RETURN_CONST None
+          [16] JUMP_FORWARD if_end_1
+          [17] LABEL if_else_0
+          [18] LABEL if_end_1
+          [19] LOAD_NAME 4 (enumerate)
+          [20] LOAD_NAME 1 (nums)
+          [21] CALL 1
+          [22] GET_ITER
+          [23] LABEL for_loop_2
+          [24] FOR_ITER for_end_3
+          [25] UNPACK_SEQUENCE 2
+          [26] STORE_FAST 2 (index)
+          [27] STORE_FAST 3 (value)
+          [28] LOAD_FAST 1 (used)
+          [29] LOAD_FAST 2 (index)
+          [30] BINARY_SUBSCR
+          [31] POP_JUMP_IF_FALSE if_else_4
+          [32] JUMP_BACKWARD for_loop_2
+          [33] JUMP_FORWARD if_end_5
+          [34] LABEL if_else_4
+          [35] LABEL if_end_5
+          [36] LOAD_CONST 0 (True)
+          [37] LOAD_FAST 1 (used)
+          [38] LOAD_FAST 2 (index)
+          [39] STORE_SUBSCR
+          [40] LOAD_FAST 0 (path)
+          [41] LOAD_ATTR 3 (append)
+          [42] LOAD_FAST 3 (value)
+          [43] CALL 1
+          [44] POP_TOP
+          [45] LOAD_NAME 5 (backtrack)
+          [46] LOAD_FAST 0 (path)
+          [47] LOAD_FAST 1 (used)
+          [48] CALL 2
+          [49] POP_TOP
+          [50] LOAD_FAST 0 (path)
+          [51] LOAD_ATTR 6 (pop)
+          [52] CALL 0
+          [53] POP_TOP
+          [54] LOAD_CONST 1 (False)
+          [55] LOAD_FAST 1 (used)
+          [56] LOAD_FAST 2 (index)
+          [57] STORE_SUBSCR
+          [58] JUMP_BACKWARD for_loop_2
+          [59] LABEL for_end_3
+          [60] RETURN_CONST None
+        unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object permute at 0x103183bd0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_permutations.py", line 1>)
+  1           LOAD_CONST               0 (<code object permute at 0x100e47870, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_permutations.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (permute)
 
@@ -69,7 +243,7 @@ structure:
               RAISE_VARARGS            1
       L3:     RETURN_CONST             4 (None)
 
-Disassembly of <code object permute at 0x103183bd0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_permutations.py", line 1>:
+Disassembly of <code object permute at 0x100e47870, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_permutations.py", line 1>:
   --           MAKE_CELL                0 (nums)
                MAKE_CELL                1 (backtrack)
                MAKE_CELL                2 (result)
@@ -83,7 +257,7 @@ Disassembly of <code object permute at 0x103183bd0, file "/Users/bizi/Desktop/Gi
                LOAD_FAST                0 (nums)
                LOAD_FAST                2 (result)
                BUILD_TUPLE              3
-               LOAD_CONST               1 (<code object backtrack at 0x10311a810, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_permutations.py", line 4>)
+               LOAD_CONST               1 (<code object backtrack at 0x100ddf2f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_permutations.py", line 4>)
                MAKE_FUNCTION
                SET_FUNCTION_ATTRIBUTE   8 (closure)
                STORE_DEREF              1 (backtrack)
@@ -103,7 +277,7 @@ Disassembly of <code object permute at 0x103183bd0, file "/Users/bizi/Desktop/Gi
   18           LOAD_DEREF               2 (result)
                RETURN_VALUE
 
-Disassembly of <code object backtrack at 0x10311a810, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_permutations.py", line 4>:
+Disassembly of <code object backtrack at 0x100ddf2f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_permutations.py", line 4>:
   --           COPY_FREE_VARS           3
 
    4           RESUME                   0

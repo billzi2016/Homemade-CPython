@@ -12,11 +12,123 @@ structure:
           - Assign: dp[i] = max(dp[i], dp[j] + 1)
     - Return: max(dp)
   - Assert: length_of_lis([10, 9, 2, 5, 3, 7, 101, 18]) == 4
+ir:
+  - FunctionIR: length_of_lis(nums)
+    - AssignIR: dp = [1] * len(nums)
+    - ForIR: i in range(len(nums))
+      - ForIR: j in range(i)
+        - IfIR: nums[j] < nums[i]
+          - AssignIR: dp[i] = max(dp[i], dp[j] + 1)
+    - ReturnIR: max(dp)
+  - AssertIR: length_of_lis([10, 9, 2, 5, 3, 7, 101, 18]) == 4
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['length_of_lis']
+    cellvars: []
+    freevars: []
+    consts: ['<code length_of_lis>', '(10, 9, 2, 5, 3, 7, 101, 18)', '4', 'None']
+    - scope: function length_of_lis
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['nums', 'dp', 'i', 'j']
+      names: ['len', 'range', 'max']
+      cellvars: []
+      freevars: []
+      consts: ['None', '1']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope length_of_lis>', '10', '9', '2', '5', '3', '7', '101', '18', '4']
+    name_pool: ['length_of_lis']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope length_of_lis>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (length_of_lis)
+      [03] LOAD_NAME 0 (length_of_lis)
+      [04] LOAD_CONST 1 (10)
+      [05] LOAD_CONST 2 (9)
+      [06] LOAD_CONST 3 (2)
+      [07] LOAD_CONST 4 (5)
+      [08] LOAD_CONST 5 (3)
+      [09] LOAD_CONST 6 (7)
+      [10] LOAD_CONST 7 (101)
+      [11] LOAD_CONST 8 (18)
+      [12] BUILD_LIST 8
+      [13] CALL 1
+      [14] LOAD_CONST 9 (4)
+      [15] COMPARE_OP ==
+      [16] ASSERT_TRUE
+      [17] RETURN_CONST None
+    unsupported: []
+    - scope: function length_of_lis
+      fully_supported: True
+      const_pool: ['1']
+      name_pool: ['len', 'range', 'max']
+      local_pool: ['nums', 'dp', 'i', 'j']
+      instructions:
+        [00] LOAD_CONST 0 (1)
+        [01] BUILD_LIST 1
+        [02] LOAD_NAME 0 (len)
+        [03] LOAD_FAST 0 (nums)
+        [04] CALL 1
+        [05] BINARY_OP MULTIPLY
+        [06] STORE_FAST 1 (dp)
+        [07] LOAD_NAME 1 (range)
+        [08] LOAD_NAME 0 (len)
+        [09] LOAD_FAST 0 (nums)
+        [10] CALL 1
+        [11] CALL 1
+        [12] GET_ITER
+        [13] LABEL for_loop_0
+        [14] FOR_ITER for_end_1
+        [15] STORE_FAST 2 (i)
+        [16] LOAD_NAME 1 (range)
+        [17] LOAD_FAST 2 (i)
+        [18] CALL 1
+        [19] GET_ITER
+        [20] LABEL for_loop_2
+        [21] FOR_ITER for_end_3
+        [22] STORE_FAST 3 (j)
+        [23] LOAD_FAST 0 (nums)
+        [24] LOAD_FAST 3 (j)
+        [25] BINARY_SUBSCR
+        [26] LOAD_FAST 0 (nums)
+        [27] LOAD_FAST 2 (i)
+        [28] BINARY_SUBSCR
+        [29] COMPARE_OP <
+        [30] POP_JUMP_IF_FALSE if_else_4
+        [31] LOAD_NAME 2 (max)
+        [32] LOAD_FAST 1 (dp)
+        [33] LOAD_FAST 2 (i)
+        [34] BINARY_SUBSCR
+        [35] LOAD_FAST 1 (dp)
+        [36] LOAD_FAST 3 (j)
+        [37] BINARY_SUBSCR
+        [38] LOAD_CONST 0 (1)
+        [39] BINARY_OP ADD
+        [40] CALL 2
+        [41] LOAD_FAST 1 (dp)
+        [42] LOAD_FAST 2 (i)
+        [43] STORE_SUBSCR
+        [44] JUMP_FORWARD if_end_5
+        [45] LABEL if_else_4
+        [46] LABEL if_end_5
+        [47] JUMP_BACKWARD for_loop_2
+        [48] LABEL for_end_3
+        [49] JUMP_BACKWARD for_loop_0
+        [50] LABEL for_end_1
+        [51] LOAD_NAME 2 (max)
+        [52] LOAD_FAST 1 (dp)
+        [53] CALL 1
+        [54] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object length_of_lis at 0x1032701d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_longest_increasing_subsequence.py", line 1>)
+  1           LOAD_CONST               0 (<code object length_of_lis at 0x100f60850, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_longest_increasing_subsequence.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (length_of_lis)
 
@@ -33,7 +145,7 @@ structure:
               RAISE_VARARGS            1
       L1:     RETURN_CONST             3 (None)
 
-Disassembly of <code object length_of_lis at 0x1032701d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_longest_increasing_subsequence.py", line 1>:
+Disassembly of <code object length_of_lis at 0x100f60850, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_longest_increasing_subsequence.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_CONST               1 (1)

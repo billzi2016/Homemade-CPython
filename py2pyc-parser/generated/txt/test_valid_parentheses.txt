@@ -19,11 +19,141 @@ structure:
   - Assert: is_valid('()[]{}') is True
   - Assert: is_valid('(]') is False
   - Assert: is_valid('([)]') is False
+ir:
+  - FunctionIR: is_valid(text)
+    - AssignIR: pairs = {')': '(', ']': '[', '}': '{'}
+    - AssignIR: stack = []
+    - ForIR: ch in text
+      - IfIR: ch in '([{'
+        - ExprIR: stack.append(ch)
+        - ElseIR: else
+          - IfIR: not stack or stack[-1] != pairs[ch]
+            - ReturnIR: False
+          - ExprIR: stack.pop()
+    - ReturnIR: len(stack) == 0
+  - AssertIR: is_valid('()') is True
+  - AssertIR: is_valid('()[]{}') is True
+  - AssertIR: is_valid('(]') is False
+  - AssertIR: is_valid('([)]') is False
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['is_valid']
+    cellvars: []
+    freevars: []
+    consts: ['<code is_valid>', "'()'", 'True', "'()[]{}'", "'(]'", 'False', "'([)]'", 'None']
+    - scope: function is_valid
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['text', 'pairs', 'stack', 'ch']
+      names: ['append', 'pop', 'len']
+      cellvars: []
+      freevars: []
+      consts: ['None', "'('", "'['", "'{'", "(')', ']', '}')", "'([{'", '-1', 'False', '0']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope is_valid>', "'()'", 'True', "'()[]{}'", "'(]'", 'False', "'([)]'"]
+    name_pool: ['is_valid']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope is_valid>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (is_valid)
+      [03] LOAD_NAME 0 (is_valid)
+      [04] LOAD_CONST 1 ('()')
+      [05] CALL 1
+      [06] LOAD_CONST 2 (True)
+      [07] COMPARE_OP is
+      [08] ASSERT_TRUE
+      [09] LOAD_NAME 0 (is_valid)
+      [10] LOAD_CONST 3 ('()[]{}')
+      [11] CALL 1
+      [12] LOAD_CONST 2 (True)
+      [13] COMPARE_OP is
+      [14] ASSERT_TRUE
+      [15] LOAD_NAME 0 (is_valid)
+      [16] LOAD_CONST 4 ('(]')
+      [17] CALL 1
+      [18] LOAD_CONST 5 (False)
+      [19] COMPARE_OP is
+      [20] ASSERT_TRUE
+      [21] LOAD_NAME 0 (is_valid)
+      [22] LOAD_CONST 6 ('([)]')
+      [23] CALL 1
+      [24] LOAD_CONST 5 (False)
+      [25] COMPARE_OP is
+      [26] ASSERT_TRUE
+      [27] RETURN_CONST None
+    unsupported: []
+    - scope: function is_valid
+      fully_supported: True
+      const_pool: ["')'", "'('", "']'", "'['", "'}'", "'{'", "'([{'", '1', 'False', '0']
+      name_pool: ['append', 'pop', 'len']
+      local_pool: ['text', 'pairs', 'stack', 'ch']
+      instructions:
+        [00] LOAD_CONST 0 (')')
+        [01] LOAD_CONST 1 ('(')
+        [02] LOAD_CONST 2 (']')
+        [03] LOAD_CONST 3 ('[')
+        [04] LOAD_CONST 4 ('}')
+        [05] LOAD_CONST 5 ('{')
+        [06] BUILD_MAP 3
+        [07] STORE_FAST 1 (pairs)
+        [08] BUILD_LIST 0
+        [09] STORE_FAST 2 (stack)
+        [10] LOAD_FAST 0 (text)
+        [11] GET_ITER
+        [12] LABEL for_loop_0
+        [13] FOR_ITER for_end_1
+        [14] STORE_FAST 3 (ch)
+        [15] LOAD_FAST 3 (ch)
+        [16] LOAD_CONST 6 ('([{')
+        [17] COMPARE_OP in
+        [18] POP_JUMP_IF_FALSE if_else_2
+        [19] LOAD_FAST 2 (stack)
+        [20] LOAD_ATTR 0 (append)
+        [21] LOAD_FAST 3 (ch)
+        [22] CALL 1
+        [23] POP_TOP
+        [24] JUMP_FORWARD if_end_3
+        [25] LABEL if_else_2
+        [26] LOAD_FAST 2 (stack)
+        [27] UNARY_NOT
+        [28] LOAD_FAST 2 (stack)
+        [29] LOAD_CONST 7 (1)
+        [30] UNARY_NEGATIVE
+        [31] BINARY_SUBSCR
+        [32] LOAD_FAST 1 (pairs)
+        [33] LOAD_FAST 3 (ch)
+        [34] BINARY_SUBSCR
+        [35] COMPARE_OP !=
+        [36] BOOL_OP OR
+        [37] POP_JUMP_IF_FALSE if_else_4
+        [38] LOAD_CONST 8 (False)
+        [39] RETURN_VALUE
+        [40] JUMP_FORWARD if_end_5
+        [41] LABEL if_else_4
+        [42] LABEL if_end_5
+        [43] LOAD_FAST 2 (stack)
+        [44] LOAD_ATTR 1 (pop)
+        [45] CALL 0
+        [46] POP_TOP
+        [47] LABEL if_end_3
+        [48] JUMP_BACKWARD for_loop_0
+        [49] LABEL for_end_1
+        [50] LOAD_NAME 2 (len)
+        [51] LOAD_FAST 2 (stack)
+        [52] CALL 1
+        [53] LOAD_CONST 9 (0)
+        [54] COMPARE_OP ==
+        [55] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object is_valid at 0x1031f70a0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_valid_parentheses.py", line 1>)
+  1           LOAD_CONST               0 (<code object is_valid at 0x100f14b20, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_valid_parentheses.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (is_valid)
 
@@ -68,7 +198,7 @@ structure:
               RAISE_VARARGS            1
       L4:     RETURN_CONST             7 (None)
 
-Disassembly of <code object is_valid at 0x1031f70a0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_valid_parentheses.py", line 1>:
+Disassembly of <code object is_valid at 0x100f14b20, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_valid_parentheses.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_CONST               1 ('(')

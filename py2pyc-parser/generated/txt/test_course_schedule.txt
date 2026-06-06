@@ -28,11 +28,208 @@ structure:
     - Return: True
   - Assert: can_finish(2, [[1, 0]]) is True
   - Assert: can_finish(2, [[1, 0], [0, 1]]) is False
+ir:
+  - FunctionIR: can_finish(num_courses, prerequisites)
+    - AssignIR: graph = {i: [] for i in range(num_courses)}
+    - ForIR: (course, prereq) in prerequisites
+      - ExprIR: graph[course].append(prereq)
+    - AssignIR: visiting = set()
+    - AssignIR: visited = set()
+    - FunctionIR: dfs(course)
+      - IfIR: course in visiting
+        - ReturnIR: False
+      - IfIR: course in visited
+        - ReturnIR: True
+      - ExprIR: visiting.add(course)
+      - ForIR: prereq in graph[course]
+        - IfIR: not dfs(prereq)
+          - ReturnIR: False
+      - ExprIR: visiting.remove(course)
+      - ExprIR: visited.add(course)
+      - ReturnIR: True
+    - ForIR: course in range(num_courses)
+      - IfIR: not dfs(course)
+        - ReturnIR: False
+    - ReturnIR: True
+  - AssertIR: can_finish(2, [[1, 0]]) is True
+  - AssertIR: can_finish(2, [[1, 0], [0, 1]]) is False
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['can_finish']
+    cellvars: []
+    freevars: []
+    consts: ['<code can_finish>', '2', '1', '0', 'True', 'False', 'None']
+    - scope: function can_finish
+      args: argcount=2, posonly=0, kwonly=0
+      varnames: ['num_courses', 'prerequisites', 'i', 'course', 'prereq']
+      names: ['range', 'append', 'set']
+      cellvars: ['dfs', 'graph', 'visited', 'visiting']
+      freevars: []
+      consts: ['None', '<code dfs>', 'False', 'True']
+      - scope: function dfs
+        args: argcount=1, posonly=0, kwonly=0
+        varnames: ['course', 'prereq']
+        names: ['add', 'remove']
+        cellvars: []
+        freevars: ['dfs', 'graph', 'visited', 'visiting']
+        consts: ['None', 'False', 'True']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: False
+    const_pool: ['<scope can_finish>', '2', '1', '0', 'True', 'False']
+    name_pool: ['can_finish']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope can_finish>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (can_finish)
+      [03] LOAD_NAME 0 (can_finish)
+      [04] LOAD_CONST 1 (2)
+      [05] LOAD_CONST 2 (1)
+      [06] LOAD_CONST 3 (0)
+      [07] BUILD_LIST 2
+      [08] BUILD_LIST 1
+      [09] CALL 2
+      [10] LOAD_CONST 4 (True)
+      [11] COMPARE_OP is
+      [12] ASSERT_TRUE
+      [13] LOAD_NAME 0 (can_finish)
+      [14] LOAD_CONST 1 (2)
+      [15] LOAD_CONST 2 (1)
+      [16] LOAD_CONST 3 (0)
+      [17] BUILD_LIST 2
+      [18] LOAD_CONST 3 (0)
+      [19] LOAD_CONST 2 (1)
+      [20] BUILD_LIST 2
+      [21] BUILD_LIST 2
+      [22] CALL 2
+      [23] LOAD_CONST 5 (False)
+      [24] COMPARE_OP is
+      [25] ASSERT_TRUE
+      [26] RETURN_CONST None
+    unsupported: []
+    - scope: function can_finish
+      fully_supported: False
+      const_pool: ['<scope dfs>', 'False', 'True']
+      name_pool: ['graph', 'append', 'set', 'dfs', 'range']
+      local_pool: ['num_courses', 'prerequisites', 'course', 'prereq', 'visiting', 'visited']
+      instructions:
+        [00] LOAD_FAST 1 (prerequisites)
+        [01] GET_ITER
+        [02] LABEL for_loop_0
+        [03] FOR_ITER for_end_1
+        [04] UNPACK_SEQUENCE 2
+        [05] STORE_FAST 2 (course)
+        [06] STORE_FAST 3 (prereq)
+        [07] LOAD_NAME 0 (graph)
+        [08] LOAD_FAST 2 (course)
+        [09] BINARY_SUBSCR
+        [10] LOAD_ATTR 1 (append)
+        [11] LOAD_FAST 3 (prereq)
+        [12] CALL 1
+        [13] POP_TOP
+        [14] JUMP_BACKWARD for_loop_0
+        [15] LABEL for_end_1
+        [16] LOAD_NAME 2 (set)
+        [17] CALL 0
+        [18] STORE_FAST 4 (visiting)
+        [19] LOAD_NAME 2 (set)
+        [20] CALL 0
+        [21] STORE_FAST 5 (visited)
+        [22] LOAD_CONST 0 (<scope dfs>)
+        [23] MAKE_FUNCTION
+        [24] STORE_NAME 3 (dfs)
+        [25] LOAD_NAME 4 (range)
+        [26] LOAD_FAST 0 (num_courses)
+        [27] CALL 1
+        [28] GET_ITER
+        [29] LABEL for_loop_2
+        [30] FOR_ITER for_end_3
+        [31] STORE_FAST 2 (course)
+        [32] LOAD_NAME 3 (dfs)
+        [33] LOAD_FAST 2 (course)
+        [34] CALL 1
+        [35] UNARY_NOT
+        [36] POP_JUMP_IF_FALSE if_else_4
+        [37] LOAD_CONST 1 (False)
+        [38] RETURN_VALUE
+        [39] JUMP_FORWARD if_end_5
+        [40] LABEL if_else_4
+        [41] LABEL if_end_5
+        [42] JUMP_BACKWARD for_loop_2
+        [43] LABEL for_end_3
+        [44] LOAD_CONST 2 (True)
+        [45] RETURN_VALUE
+      unsupported:
+        - line 2: dict comprehension not yet supported in experimental compiler
+      - scope: function dfs
+        fully_supported: True
+        const_pool: ['False', 'True']
+        name_pool: ['visiting', 'visited', 'add', 'graph', 'dfs', 'remove']
+        local_pool: ['course', 'prereq']
+        instructions:
+          [00] LOAD_FAST 0 (course)
+          [01] LOAD_NAME 0 (visiting)
+          [02] COMPARE_OP in
+          [03] POP_JUMP_IF_FALSE if_else_0
+          [04] LOAD_CONST 0 (False)
+          [05] RETURN_VALUE
+          [06] JUMP_FORWARD if_end_1
+          [07] LABEL if_else_0
+          [08] LABEL if_end_1
+          [09] LOAD_FAST 0 (course)
+          [10] LOAD_NAME 1 (visited)
+          [11] COMPARE_OP in
+          [12] POP_JUMP_IF_FALSE if_else_2
+          [13] LOAD_CONST 1 (True)
+          [14] RETURN_VALUE
+          [15] JUMP_FORWARD if_end_3
+          [16] LABEL if_else_2
+          [17] LABEL if_end_3
+          [18] LOAD_NAME 0 (visiting)
+          [19] LOAD_ATTR 2 (add)
+          [20] LOAD_FAST 0 (course)
+          [21] CALL 1
+          [22] POP_TOP
+          [23] LOAD_NAME 3 (graph)
+          [24] LOAD_FAST 0 (course)
+          [25] BINARY_SUBSCR
+          [26] GET_ITER
+          [27] LABEL for_loop_4
+          [28] FOR_ITER for_end_5
+          [29] STORE_FAST 1 (prereq)
+          [30] LOAD_NAME 4 (dfs)
+          [31] LOAD_FAST 1 (prereq)
+          [32] CALL 1
+          [33] UNARY_NOT
+          [34] POP_JUMP_IF_FALSE if_else_6
+          [35] LOAD_CONST 0 (False)
+          [36] RETURN_VALUE
+          [37] JUMP_FORWARD if_end_7
+          [38] LABEL if_else_6
+          [39] LABEL if_end_7
+          [40] JUMP_BACKWARD for_loop_4
+          [41] LABEL for_end_5
+          [42] LOAD_NAME 0 (visiting)
+          [43] LOAD_ATTR 5 (remove)
+          [44] LOAD_FAST 0 (course)
+          [45] CALL 1
+          [46] POP_TOP
+          [47] LOAD_NAME 1 (visited)
+          [48] LOAD_ATTR 2 (add)
+          [49] LOAD_FAST 0 (course)
+          [50] CALL 1
+          [51] POP_TOP
+          [52] LOAD_CONST 1 (True)
+          [53] RETURN_VALUE
+        unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object can_finish at 0x10311a810, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_course_schedule.py", line 1>)
+  1           LOAD_CONST               0 (<code object can_finish at 0x100ddf2f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_course_schedule.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (can_finish)
 
@@ -68,7 +265,7 @@ structure:
               RAISE_VARARGS            1
       L2:     RETURN_CONST             6 (None)
 
-Disassembly of <code object can_finish at 0x10311a810, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_course_schedule.py", line 1>:
+Disassembly of <code object can_finish at 0x100ddf2f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_course_schedule.py", line 1>:
   --            MAKE_CELL                5 (dfs)
                 MAKE_CELL                6 (graph)
                 MAKE_CELL                7 (visited)
@@ -127,7 +324,7 @@ Disassembly of <code object can_finish at 0x10311a810, file "/Users/bizi/Desktop
                 LOAD_FAST                7 (visited)
                 LOAD_FAST                8 (visiting)
                 BUILD_TUPLE              4
-                LOAD_CONST               1 (<code object dfs at 0x1031f6d80, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_course_schedule.py", line 8>)
+                LOAD_CONST               1 (<code object dfs at 0x100f15480, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_course_schedule.py", line 8>)
                 MAKE_FUNCTION
                 SET_FUNCTION_ATTRIBUTE   8 (closure)
                 STORE_DEREF              5 (dfs)
@@ -164,7 +361,7 @@ Disassembly of <code object can_finish at 0x10311a810, file "/Users/bizi/Desktop
 ExceptionTable:
   L1 to L4 -> L10 [2]
 
-Disassembly of <code object dfs at 0x1031f6d80, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_course_schedule.py", line 8>:
+Disassembly of <code object dfs at 0x100f15480, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_course_schedule.py", line 8>:
   --           COPY_FREE_VARS           4
 
    8           RESUME                   0

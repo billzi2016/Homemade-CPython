@@ -24,19 +24,176 @@ structure:
     - Return: result
   - Assign: tree = Node(1, Node(2, Node(4), Node(5)), Node(3))
   - Assert: level_order(tree) == [1, 2, 3, 4, 5]
+ir:
+  - ClassIR: Node
+    - FunctionIR: __init__(self, value, left, right)
+      - AssignIR: self.value = value
+      - AssignIR: self.left = left
+      - AssignIR: self.right = right
+  - FunctionIR: level_order(root)
+    - IfIR: root is None
+      - ReturnIR: []
+    - AssignIR: queue = [root]
+    - AssignIR: result = []
+    - WhileIR: queue
+      - AssignIR: node = queue.pop(0)
+      - ExprIR: result.append(node.value)
+      - IfIR: node.left is not None
+        - ExprIR: queue.append(node.left)
+      - IfIR: node.right is not None
+        - ExprIR: queue.append(node.right)
+    - ReturnIR: result
+  - AssignIR: tree = Node(1, Node(2, Node(4), Node(5)), Node(3))
+  - AssertIR: level_order(tree) == [1, 2, 3, 4, 5]
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['Node', 'level_order', 'tree']
+    cellvars: []
+    freevars: []
+    consts: ['<code Node>', "'Node'", '<code level_order>', '1', '2', '4', '5', '3', '(1, 2, 3, 4, 5)', 'None']
+    - scope: function Node
+      args: argcount=0, posonly=0, kwonly=0
+      varnames: []
+      names: ['__name__', '__module__', '__qualname__', '__firstlineno__', '__init__', '__static_attributes__']
+      cellvars: []
+      freevars: []
+      consts: ["'Node'", '1', 'None', '<code __init__>', "('left', 'right', 'value')", '(None, None)']
+      - scope: function __init__
+        args: argcount=4, posonly=0, kwonly=0
+        varnames: ['self', 'value', 'left', 'right']
+        names: ['value', 'left', 'right']
+        cellvars: []
+        freevars: []
+        consts: ['None']
+    - scope: function level_order
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['root', 'queue', 'result', 'node']
+      names: ['pop', 'append', 'value', 'left', 'right']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: False
+    const_pool: ['<scope level_order>', '1', '2', '4', '5', '3']
+    name_pool: ['level_order', 'Node', 'tree']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope level_order>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (level_order)
+      [03] LOAD_NAME 1 (Node)
+      [04] LOAD_CONST 1 (1)
+      [05] LOAD_NAME 1 (Node)
+      [06] LOAD_CONST 2 (2)
+      [07] LOAD_NAME 1 (Node)
+      [08] LOAD_CONST 3 (4)
+      [09] CALL 1
+      [10] LOAD_NAME 1 (Node)
+      [11] LOAD_CONST 4 (5)
+      [12] CALL 1
+      [13] CALL 3
+      [14] LOAD_NAME 1 (Node)
+      [15] LOAD_CONST 5 (3)
+      [16] CALL 1
+      [17] CALL 3
+      [18] STORE_NAME 2 (tree)
+      [19] LOAD_NAME 0 (level_order)
+      [20] LOAD_NAME 2 (tree)
+      [21] CALL 1
+      [22] LOAD_CONST 1 (1)
+      [23] LOAD_CONST 2 (2)
+      [24] LOAD_CONST 5 (3)
+      [25] LOAD_CONST 3 (4)
+      [26] LOAD_CONST 4 (5)
+      [27] BUILD_LIST 5
+      [28] COMPARE_OP ==
+      [29] ASSERT_TRUE
+      [30] RETURN_CONST None
+    unsupported:
+      - line 1: unsupported statement: ClassDef
+    - scope: function level_order
+      fully_supported: True
+      const_pool: ['None', '0']
+      name_pool: ['pop', 'append', 'value', 'left', 'right']
+      local_pool: ['root', 'queue', 'result', 'node']
+      instructions:
+        [00] LOAD_FAST 0 (root)
+        [01] LOAD_CONST 0 (None)
+        [02] COMPARE_OP is
+        [03] POP_JUMP_IF_FALSE if_else_0
+        [04] BUILD_LIST 0
+        [05] RETURN_VALUE
+        [06] JUMP_FORWARD if_end_1
+        [07] LABEL if_else_0
+        [08] LABEL if_end_1
+        [09] LOAD_FAST 0 (root)
+        [10] BUILD_LIST 1
+        [11] STORE_FAST 1 (queue)
+        [12] BUILD_LIST 0
+        [13] STORE_FAST 2 (result)
+        [14] LABEL while_start_2
+        [15] LOAD_FAST 1 (queue)
+        [16] POP_JUMP_IF_FALSE while_end_3
+        [17] LOAD_FAST 1 (queue)
+        [18] LOAD_ATTR 0 (pop)
+        [19] LOAD_CONST 1 (0)
+        [20] CALL 1
+        [21] STORE_FAST 3 (node)
+        [22] LOAD_FAST 2 (result)
+        [23] LOAD_ATTR 1 (append)
+        [24] LOAD_FAST 3 (node)
+        [25] LOAD_ATTR 2 (value)
+        [26] CALL 1
+        [27] POP_TOP
+        [28] LOAD_FAST 3 (node)
+        [29] LOAD_ATTR 3 (left)
+        [30] LOAD_CONST 0 (None)
+        [31] COMPARE_OP is not
+        [32] POP_JUMP_IF_FALSE if_else_4
+        [33] LOAD_FAST 1 (queue)
+        [34] LOAD_ATTR 1 (append)
+        [35] LOAD_FAST 3 (node)
+        [36] LOAD_ATTR 3 (left)
+        [37] CALL 1
+        [38] POP_TOP
+        [39] JUMP_FORWARD if_end_5
+        [40] LABEL if_else_4
+        [41] LABEL if_end_5
+        [42] LOAD_FAST 3 (node)
+        [43] LOAD_ATTR 4 (right)
+        [44] LOAD_CONST 0 (None)
+        [45] COMPARE_OP is not
+        [46] POP_JUMP_IF_FALSE if_else_6
+        [47] LOAD_FAST 1 (queue)
+        [48] LOAD_ATTR 1 (append)
+        [49] LOAD_FAST 3 (node)
+        [50] LOAD_ATTR 4 (right)
+        [51] CALL 1
+        [52] POP_TOP
+        [53] JUMP_FORWARD if_end_7
+        [54] LABEL if_else_6
+        [55] LABEL if_end_7
+        [56] JUMP_BACKWARD while_start_2
+        [57] LABEL while_end_3
+        [58] LOAD_FAST 2 (result)
+        [59] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
   1           LOAD_BUILD_CLASS
               PUSH_NULL
-              LOAD_CONST               0 (<code object Node at 0x1031c35a0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_level_order_simple.py", line 1>)
+              LOAD_CONST               0 (<code object Node at 0x100e6fa50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_level_order_simple.py", line 1>)
               MAKE_FUNCTION
               LOAD_CONST               1 ('Node')
               CALL                     2
               STORE_NAME               0 (Node)
 
-  8           LOAD_CONST               2 (<code object level_order at 0x1031ed830, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_level_order_simple.py", line 8>)
+  8           LOAD_CONST               2 (<code object level_order at 0x100ead830, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_level_order_simple.py", line 8>)
               MAKE_FUNCTION
               STORE_NAME               1 (level_order)
 
@@ -75,7 +232,7 @@ structure:
               RAISE_VARARGS            1
       L1:     RETURN_CONST             9 (None)
 
-Disassembly of <code object Node at 0x1031c35a0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_level_order_simple.py", line 1>:
+Disassembly of <code object Node at 0x100e6fa50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_level_order_simple.py", line 1>:
   1           RESUME                   0
               LOAD_NAME                0 (__name__)
               STORE_NAME               1 (__module__)
@@ -85,7 +242,7 @@ Disassembly of <code object Node at 0x1031c35a0, file "/Users/bizi/Desktop/GitHu
               STORE_NAME               3 (__firstlineno__)
 
   2           LOAD_CONST               5 ((None, None))
-              LOAD_CONST               3 (<code object __init__ at 0x102f3ec40, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_level_order_simple.py", line 2>)
+              LOAD_CONST               3 (<code object __init__ at 0x100e6f3c0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_level_order_simple.py", line 2>)
               MAKE_FUNCTION
               SET_FUNCTION_ATTRIBUTE   1 (defaults)
               STORE_NAME               4 (__init__)
@@ -93,7 +250,7 @@ Disassembly of <code object Node at 0x1031c35a0, file "/Users/bizi/Desktop/GitHu
               STORE_NAME               5 (__static_attributes__)
               RETURN_CONST             2 (None)
 
-Disassembly of <code object __init__ at 0x102f3ec40, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_level_order_simple.py", line 2>:
+Disassembly of <code object __init__ at 0x100e6f3c0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_level_order_simple.py", line 2>:
   2           RESUME                   0
 
   3           LOAD_FAST_LOAD_FAST     16 (value, self)
@@ -106,7 +263,7 @@ Disassembly of <code object __init__ at 0x102f3ec40, file "/Users/bizi/Desktop/G
               STORE_ATTR               2 (right)
               RETURN_CONST             0 (None)
 
-Disassembly of <code object level_order at 0x1031ed830, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_level_order_simple.py", line 8>:
+Disassembly of <code object level_order at 0x100ead830, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_level_order_simple.py", line 8>:
   8           RESUME                   0
 
   9           LOAD_FAST                0 (root)

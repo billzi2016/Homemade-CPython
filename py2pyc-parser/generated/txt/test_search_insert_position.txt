@@ -17,11 +17,128 @@ structure:
   - Assert: search_insert([1, 3, 5, 6], 5) == 2
   - Assert: search_insert([1, 3, 5, 6], 2) == 1
   - Assert: search_insert([1, 3, 5, 6], 7) == 4
+ir:
+  - FunctionIR: search_insert(nums, target)
+    - AssignIR: left = 0
+    - AssignIR: right = len(nums)
+    - WhileIR: left < right
+      - AssignIR: mid = (left + right) // 2
+      - IfIR: nums[mid] < target
+        - AssignIR: left = mid + 1
+        - ElseIR: else
+          - AssignIR: right = mid
+    - ReturnIR: left
+  - AssertIR: search_insert([1, 3, 5, 6], 5) == 2
+  - AssertIR: search_insert([1, 3, 5, 6], 2) == 1
+  - AssertIR: search_insert([1, 3, 5, 6], 7) == 4
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['search_insert']
+    cellvars: []
+    freevars: []
+    consts: ['<code search_insert>', '(1, 3, 5, 6)', '5', '2', '1', '7', '4', 'None']
+    - scope: function search_insert
+      args: argcount=2, posonly=0, kwonly=0
+      varnames: ['nums', 'target', 'left', 'right', 'mid']
+      names: ['len']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0', '2', '1']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope search_insert>', '1', '3', '5', '6', '2', '7', '4']
+    name_pool: ['search_insert']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope search_insert>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (search_insert)
+      [03] LOAD_NAME 0 (search_insert)
+      [04] LOAD_CONST 1 (1)
+      [05] LOAD_CONST 2 (3)
+      [06] LOAD_CONST 3 (5)
+      [07] LOAD_CONST 4 (6)
+      [08] BUILD_LIST 4
+      [09] LOAD_CONST 3 (5)
+      [10] CALL 2
+      [11] LOAD_CONST 5 (2)
+      [12] COMPARE_OP ==
+      [13] ASSERT_TRUE
+      [14] LOAD_NAME 0 (search_insert)
+      [15] LOAD_CONST 1 (1)
+      [16] LOAD_CONST 2 (3)
+      [17] LOAD_CONST 3 (5)
+      [18] LOAD_CONST 4 (6)
+      [19] BUILD_LIST 4
+      [20] LOAD_CONST 5 (2)
+      [21] CALL 2
+      [22] LOAD_CONST 1 (1)
+      [23] COMPARE_OP ==
+      [24] ASSERT_TRUE
+      [25] LOAD_NAME 0 (search_insert)
+      [26] LOAD_CONST 1 (1)
+      [27] LOAD_CONST 2 (3)
+      [28] LOAD_CONST 3 (5)
+      [29] LOAD_CONST 4 (6)
+      [30] BUILD_LIST 4
+      [31] LOAD_CONST 6 (7)
+      [32] CALL 2
+      [33] LOAD_CONST 7 (4)
+      [34] COMPARE_OP ==
+      [35] ASSERT_TRUE
+      [36] RETURN_CONST None
+    unsupported: []
+    - scope: function search_insert
+      fully_supported: True
+      const_pool: ['0', '2', '1']
+      name_pool: ['len']
+      local_pool: ['nums', 'target', 'left', 'right', 'mid']
+      instructions:
+        [00] LOAD_CONST 0 (0)
+        [01] STORE_FAST 2 (left)
+        [02] LOAD_NAME 0 (len)
+        [03] LOAD_FAST 0 (nums)
+        [04] CALL 1
+        [05] STORE_FAST 3 (right)
+        [06] LABEL while_start_0
+        [07] LOAD_FAST 2 (left)
+        [08] LOAD_FAST 3 (right)
+        [09] COMPARE_OP <
+        [10] POP_JUMP_IF_FALSE while_end_1
+        [11] LOAD_FAST 2 (left)
+        [12] LOAD_FAST 3 (right)
+        [13] BINARY_OP ADD
+        [14] LOAD_CONST 1 (2)
+        [15] BINARY_OP FLOOR_DIVIDE
+        [16] STORE_FAST 4 (mid)
+        [17] LOAD_FAST 0 (nums)
+        [18] LOAD_FAST 4 (mid)
+        [19] BINARY_SUBSCR
+        [20] LOAD_FAST 1 (target)
+        [21] COMPARE_OP <
+        [22] POP_JUMP_IF_FALSE if_else_2
+        [23] LOAD_FAST 4 (mid)
+        [24] LOAD_CONST 2 (1)
+        [25] BINARY_OP ADD
+        [26] STORE_FAST 2 (left)
+        [27] JUMP_FORWARD if_end_3
+        [28] LABEL if_else_2
+        [29] LOAD_FAST 4 (mid)
+        [30] STORE_FAST 3 (right)
+        [31] LABEL if_end_3
+        [32] JUMP_BACKWARD while_start_0
+        [33] LABEL while_end_1
+        [34] LOAD_FAST 2 (left)
+        [35] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object search_insert at 0x1031d1de0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_search_insert_position.py", line 1>)
+  1           LOAD_CONST               0 (<code object search_insert at 0x100eb23d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_search_insert_position.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (search_insert)
 
@@ -65,7 +182,7 @@ structure:
               RAISE_VARARGS            1
       L3:     RETURN_CONST             7 (None)
 
-Disassembly of <code object search_insert at 0x1031d1de0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_search_insert_position.py", line 1>:
+Disassembly of <code object search_insert at 0x100eb23d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_search_insert_position.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_CONST               1 (0)

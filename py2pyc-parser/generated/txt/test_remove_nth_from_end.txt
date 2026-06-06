@@ -27,23 +27,205 @@ structure:
     - Return: result
   - Assign: head = ListNode(1, ListNode(2, ListNode(3, ListNode(4, ListNode(5)))))
   - Assert: to_list(remove_nth_from_end(head, 2)) == [1, 2, 3, 5]
+ir:
+  - ClassIR: ListNode
+    - FunctionIR: __init__(self, value, next_node)
+      - AssignIR: self.value = value
+      - AssignIR: self.next = next_node
+  - FunctionIR: remove_nth_from_end(head, n)
+    - AssignIR: dummy = ListNode(0, head)
+    - AssignIR: fast = dummy
+    - AssignIR: slow = dummy
+    - ForIR: _ in range(n + 1)
+      - AssignIR: fast = fast.next
+    - WhileIR: fast is not None
+      - AssignIR: fast = fast.next
+      - AssignIR: slow = slow.next
+    - AssignIR: slow.next = slow.next.next
+    - ReturnIR: dummy.next
+  - FunctionIR: to_list(head)
+    - AssignIR: result = []
+    - WhileIR: head is not None
+      - ExprIR: result.append(head.value)
+      - AssignIR: head = head.next
+    - ReturnIR: result
+  - AssignIR: head = ListNode(1, ListNode(2, ListNode(3, ListNode(4, ListNode(5)))))
+  - AssertIR: to_list(remove_nth_from_end(head, 2)) == [1, 2, 3, 5]
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['ListNode', 'remove_nth_from_end', 'to_list', 'head']
+    cellvars: []
+    freevars: []
+    consts: ['<code ListNode>', "'ListNode'", '<code remove_nth_from_end>', '<code to_list>', '1', '2', '3', '4', '5', '(1, 2, 3, 5)', 'None']
+    - scope: function ListNode
+      args: argcount=0, posonly=0, kwonly=0
+      varnames: []
+      names: ['__name__', '__module__', '__qualname__', '__firstlineno__', '__init__', '__static_attributes__']
+      cellvars: []
+      freevars: []
+      consts: ["'ListNode'", '1', 'None', '<code __init__>', "('next', 'value')", '(None,)']
+      - scope: function __init__
+        args: argcount=3, posonly=0, kwonly=0
+        varnames: ['self', 'value', 'next_node']
+        names: ['value', 'next']
+        cellvars: []
+        freevars: []
+        consts: ['None']
+    - scope: function remove_nth_from_end
+      args: argcount=2, posonly=0, kwonly=0
+      varnames: ['head', 'n', 'dummy', 'fast', 'slow', '_']
+      names: ['ListNode', 'range', 'next']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0', '1']
+    - scope: function to_list
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['head', 'result']
+      names: ['append', 'value', 'next']
+      cellvars: []
+      freevars: []
+      consts: ['None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: False
+    const_pool: ['<scope remove_nth_from_end>', '<scope to_list>', '1', '2', '3', '4', '5']
+    name_pool: ['remove_nth_from_end', 'to_list', 'ListNode', 'head']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope remove_nth_from_end>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (remove_nth_from_end)
+      [03] LOAD_CONST 1 (<scope to_list>)
+      [04] MAKE_FUNCTION
+      [05] STORE_NAME 1 (to_list)
+      [06] LOAD_NAME 2 (ListNode)
+      [07] LOAD_CONST 2 (1)
+      [08] LOAD_NAME 2 (ListNode)
+      [09] LOAD_CONST 3 (2)
+      [10] LOAD_NAME 2 (ListNode)
+      [11] LOAD_CONST 4 (3)
+      [12] LOAD_NAME 2 (ListNode)
+      [13] LOAD_CONST 5 (4)
+      [14] LOAD_NAME 2 (ListNode)
+      [15] LOAD_CONST 6 (5)
+      [16] CALL 1
+      [17] CALL 2
+      [18] CALL 2
+      [19] CALL 2
+      [20] CALL 2
+      [21] STORE_NAME 3 (head)
+      [22] LOAD_NAME 1 (to_list)
+      [23] LOAD_NAME 0 (remove_nth_from_end)
+      [24] LOAD_NAME 3 (head)
+      [25] LOAD_CONST 3 (2)
+      [26] CALL 2
+      [27] CALL 1
+      [28] LOAD_CONST 2 (1)
+      [29] LOAD_CONST 3 (2)
+      [30] LOAD_CONST 4 (3)
+      [31] LOAD_CONST 6 (5)
+      [32] BUILD_LIST 4
+      [33] COMPARE_OP ==
+      [34] ASSERT_TRUE
+      [35] RETURN_CONST None
+    unsupported:
+      - line 1: unsupported statement: ClassDef
+    - scope: function remove_nth_from_end
+      fully_supported: False
+      const_pool: ['0', '1', 'None']
+      name_pool: ['ListNode', 'range', 'next']
+      local_pool: ['head', 'n', 'dummy', 'fast', 'slow', '_']
+      instructions:
+        [00] LOAD_NAME 0 (ListNode)
+        [01] LOAD_CONST 0 (0)
+        [02] LOAD_FAST 0 (head)
+        [03] CALL 2
+        [04] STORE_FAST 2 (dummy)
+        [05] LOAD_FAST 2 (dummy)
+        [06] STORE_FAST 3 (fast)
+        [07] LOAD_FAST 2 (dummy)
+        [08] STORE_FAST 4 (slow)
+        [09] LOAD_NAME 1 (range)
+        [10] LOAD_FAST 1 (n)
+        [11] LOAD_CONST 1 (1)
+        [12] BINARY_OP ADD
+        [13] CALL 1
+        [14] GET_ITER
+        [15] LABEL for_loop_0
+        [16] FOR_ITER for_end_1
+        [17] STORE_FAST 5 (_)
+        [18] LOAD_FAST 3 (fast)
+        [19] LOAD_ATTR 2 (next)
+        [20] STORE_FAST 3 (fast)
+        [21] JUMP_BACKWARD for_loop_0
+        [22] LABEL for_end_1
+        [23] LABEL while_start_2
+        [24] LOAD_FAST 3 (fast)
+        [25] LOAD_CONST 2 (None)
+        [26] COMPARE_OP is not
+        [27] POP_JUMP_IF_FALSE while_end_3
+        [28] LOAD_FAST 3 (fast)
+        [29] LOAD_ATTR 2 (next)
+        [30] STORE_FAST 3 (fast)
+        [31] LOAD_FAST 4 (slow)
+        [32] LOAD_ATTR 2 (next)
+        [33] STORE_FAST 4 (slow)
+        [34] JUMP_BACKWARD while_start_2
+        [35] LABEL while_end_3
+        [36] LOAD_FAST 4 (slow)
+        [37] LOAD_ATTR 2 (next)
+        [38] LOAD_ATTR 2 (next)
+        [39] LOAD_FAST 2 (dummy)
+        [40] LOAD_ATTR 2 (next)
+        [41] RETURN_VALUE
+      unsupported:
+        - line 16: unsupported assignment target: Attribute
+    - scope: function to_list
+      fully_supported: True
+      const_pool: ['None']
+      name_pool: ['append', 'value', 'next']
+      local_pool: ['head', 'result']
+      instructions:
+        [00] BUILD_LIST 0
+        [01] STORE_FAST 1 (result)
+        [02] LABEL while_start_0
+        [03] LOAD_FAST 0 (head)
+        [04] LOAD_CONST 0 (None)
+        [05] COMPARE_OP is not
+        [06] POP_JUMP_IF_FALSE while_end_1
+        [07] LOAD_FAST 1 (result)
+        [08] LOAD_ATTR 0 (append)
+        [09] LOAD_FAST 0 (head)
+        [10] LOAD_ATTR 1 (value)
+        [11] CALL 1
+        [12] POP_TOP
+        [13] LOAD_FAST 0 (head)
+        [14] LOAD_ATTR 2 (next)
+        [15] STORE_FAST 0 (head)
+        [16] JUMP_BACKWARD while_start_0
+        [17] LABEL while_end_1
+        [18] LOAD_FAST 1 (result)
+        [19] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
   1           LOAD_BUILD_CLASS
               PUSH_NULL
-              LOAD_CONST               0 (<code object ListNode at 0x1031c35a0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_remove_nth_from_end.py", line 1>)
+              LOAD_CONST               0 (<code object ListNode at 0x100e6fa50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_remove_nth_from_end.py", line 1>)
               MAKE_FUNCTION
               LOAD_CONST               1 ('ListNode')
               CALL                     2
               STORE_NAME               0 (ListNode)
 
-  7           LOAD_CONST               2 (<code object remove_nth_from_end at 0x1031264f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_remove_nth_from_end.py", line 7>)
+  7           LOAD_CONST               2 (<code object remove_nth_from_end at 0x100dea870, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_remove_nth_from_end.py", line 7>)
               MAKE_FUNCTION
               STORE_NAME               1 (remove_nth_from_end)
 
- 20           LOAD_CONST               3 (<code object to_list at 0x1031d1de0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_remove_nth_from_end.py", line 20>)
+ 20           LOAD_CONST               3 (<code object to_list at 0x100eb23d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_remove_nth_from_end.py", line 20>)
               MAKE_FUNCTION
               STORE_NAME               2 (to_list)
 
@@ -86,7 +268,7 @@ structure:
               RAISE_VARARGS            1
       L1:     RETURN_CONST            10 (None)
 
-Disassembly of <code object ListNode at 0x1031c35a0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_remove_nth_from_end.py", line 1>:
+Disassembly of <code object ListNode at 0x100e6fa50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_remove_nth_from_end.py", line 1>:
   1           RESUME                   0
               LOAD_NAME                0 (__name__)
               STORE_NAME               1 (__module__)
@@ -96,7 +278,7 @@ Disassembly of <code object ListNode at 0x1031c35a0, file "/Users/bizi/Desktop/G
               STORE_NAME               3 (__firstlineno__)
 
   2           LOAD_CONST               5 ((None,))
-              LOAD_CONST               3 (<code object __init__ at 0x102f3ec40, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_remove_nth_from_end.py", line 2>)
+              LOAD_CONST               3 (<code object __init__ at 0x100e6f3c0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_remove_nth_from_end.py", line 2>)
               MAKE_FUNCTION
               SET_FUNCTION_ATTRIBUTE   1 (defaults)
               STORE_NAME               4 (__init__)
@@ -104,7 +286,7 @@ Disassembly of <code object ListNode at 0x1031c35a0, file "/Users/bizi/Desktop/G
               STORE_NAME               5 (__static_attributes__)
               RETURN_CONST             2 (None)
 
-Disassembly of <code object __init__ at 0x102f3ec40, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_remove_nth_from_end.py", line 2>:
+Disassembly of <code object __init__ at 0x100e6f3c0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_remove_nth_from_end.py", line 2>:
   2           RESUME                   0
 
   3           LOAD_FAST_LOAD_FAST     16 (value, self)
@@ -114,7 +296,7 @@ Disassembly of <code object __init__ at 0x102f3ec40, file "/Users/bizi/Desktop/G
               STORE_ATTR               1 (next)
               RETURN_CONST             0 (None)
 
-Disassembly of <code object remove_nth_from_end at 0x1031264f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_remove_nth_from_end.py", line 7>:
+Disassembly of <code object remove_nth_from_end at 0x100dea870, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_remove_nth_from_end.py", line 7>:
   7           RESUME                   0
 
   8           LOAD_GLOBAL              1 (ListNode + NULL)
@@ -171,7 +353,7 @@ Disassembly of <code object remove_nth_from_end at 0x1031264f0, file "/Users/biz
               LOAD_ATTR                4 (next)
               RETURN_VALUE
 
-Disassembly of <code object to_list at 0x1031d1de0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_remove_nth_from_end.py", line 20>:
+Disassembly of <code object to_list at 0x100eb23d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_remove_nth_from_end.py", line 20>:
  20           RESUME                   0
 
  21           BUILD_LIST               0

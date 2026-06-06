@@ -17,11 +17,136 @@ structure:
       - AugAssign: suffix *= nums[i]
     - Return: answer
   - Assert: product_except_self([1, 2, 3, 4]) == [24, 12, 8, 6]
+ir:
+  - FunctionIR: product_except_self(nums)
+    - AssignIR: length = len(nums)
+    - AssignIR: answer = [1] * length
+    - AssignIR: prefix = 1
+    - ForIR: i in range(length)
+      - AssignIR: answer[i] = prefix
+      - AugAssignIR: prefix *= nums[i]
+    - AssignIR: suffix = 1
+    - ForIR: i in range(length - 1, -1, -1)
+      - AugAssignIR: answer[i] *= suffix
+      - AugAssignIR: suffix *= nums[i]
+    - ReturnIR: answer
+  - AssertIR: product_except_self([1, 2, 3, 4]) == [24, 12, 8, 6]
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['product_except_self']
+    cellvars: []
+    freevars: []
+    consts: ['<code product_except_self>', '(1, 2, 3, 4)', '(24, 12, 8, 6)', 'None']
+    - scope: function product_except_self
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['nums', 'length', 'answer', 'prefix', 'i', 'suffix']
+      names: ['len', 'range']
+      cellvars: []
+      freevars: []
+      consts: ['None', '1', '-1']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope product_except_self>', '1', '2', '3', '4', '24', '12', '8', '6']
+    name_pool: ['product_except_self']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope product_except_self>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (product_except_self)
+      [03] LOAD_NAME 0 (product_except_self)
+      [04] LOAD_CONST 1 (1)
+      [05] LOAD_CONST 2 (2)
+      [06] LOAD_CONST 3 (3)
+      [07] LOAD_CONST 4 (4)
+      [08] BUILD_LIST 4
+      [09] CALL 1
+      [10] LOAD_CONST 5 (24)
+      [11] LOAD_CONST 6 (12)
+      [12] LOAD_CONST 7 (8)
+      [13] LOAD_CONST 8 (6)
+      [14] BUILD_LIST 4
+      [15] COMPARE_OP ==
+      [16] ASSERT_TRUE
+      [17] RETURN_CONST None
+    unsupported: []
+    - scope: function product_except_self
+      fully_supported: True
+      const_pool: ['1']
+      name_pool: ['len', 'range']
+      local_pool: ['nums', 'length', 'answer', 'prefix', 'i', 'suffix']
+      instructions:
+        [00] LOAD_NAME 0 (len)
+        [01] LOAD_FAST 0 (nums)
+        [02] CALL 1
+        [03] STORE_FAST 1 (length)
+        [04] LOAD_CONST 0 (1)
+        [05] BUILD_LIST 1
+        [06] LOAD_FAST 1 (length)
+        [07] BINARY_OP MULTIPLY
+        [08] STORE_FAST 2 (answer)
+        [09] LOAD_CONST 0 (1)
+        [10] STORE_FAST 3 (prefix)
+        [11] LOAD_NAME 1 (range)
+        [12] LOAD_FAST 1 (length)
+        [13] CALL 1
+        [14] GET_ITER
+        [15] LABEL for_loop_0
+        [16] FOR_ITER for_end_1
+        [17] STORE_FAST 4 (i)
+        [18] LOAD_FAST 3 (prefix)
+        [19] LOAD_FAST 2 (answer)
+        [20] LOAD_FAST 4 (i)
+        [21] STORE_SUBSCR
+        [22] LOAD_FAST 3 (prefix)
+        [23] LOAD_FAST 0 (nums)
+        [24] LOAD_FAST 4 (i)
+        [25] BINARY_SUBSCR
+        [26] BINARY_OP MULTIPLY
+        [27] STORE_FAST 3 (prefix)
+        [28] JUMP_BACKWARD for_loop_0
+        [29] LABEL for_end_1
+        [30] LOAD_CONST 0 (1)
+        [31] STORE_FAST 5 (suffix)
+        [32] LOAD_NAME 1 (range)
+        [33] LOAD_FAST 1 (length)
+        [34] LOAD_CONST 0 (1)
+        [35] BINARY_OP SUBTRACT
+        [36] LOAD_CONST 0 (1)
+        [37] UNARY_NEGATIVE
+        [38] LOAD_CONST 0 (1)
+        [39] UNARY_NEGATIVE
+        [40] CALL 3
+        [41] GET_ITER
+        [42] LABEL for_loop_2
+        [43] FOR_ITER for_end_3
+        [44] STORE_FAST 4 (i)
+        [45] LOAD_FAST 2 (answer)
+        [46] LOAD_FAST 4 (i)
+        [47] BINARY_SUBSCR
+        [48] LOAD_FAST 5 (suffix)
+        [49] BINARY_OP MULTIPLY
+        [50] LOAD_FAST 2 (answer)
+        [51] LOAD_FAST 4 (i)
+        [52] STORE_SUBSCR
+        [53] LOAD_FAST 5 (suffix)
+        [54] LOAD_FAST 0 (nums)
+        [55] LOAD_FAST 4 (i)
+        [56] BINARY_SUBSCR
+        [57] BINARY_OP MULTIPLY
+        [58] STORE_FAST 5 (suffix)
+        [59] JUMP_BACKWARD for_loop_2
+        [60] LABEL for_end_3
+        [61] LOAD_FAST 2 (answer)
+        [62] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object product_except_self at 0x1031f70a0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_product_except_self.py", line 1>)
+  1           LOAD_CONST               0 (<code object product_except_self at 0x100f16420, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_product_except_self.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (product_except_self)
 
@@ -40,7 +165,7 @@ structure:
               RAISE_VARARGS            1
       L1:     RETURN_CONST             3 (None)
 
-Disassembly of <code object product_except_self at 0x1031f70a0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_product_except_self.py", line 1>:
+Disassembly of <code object product_except_self at 0x100f16420, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_product_except_self.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_GLOBAL              1 (len + NULL)

@@ -16,11 +16,127 @@ structure:
           - AugAssign: right -= 1
     - Return: best
   - Assert: max_area([1, 8, 6, 2, 5, 4, 8, 3, 7]) == 49
+ir:
+  - FunctionIR: max_area(height)
+    - AssignIR: left = 0
+    - AssignIR: right = len(height) - 1
+    - AssignIR: best = 0
+    - WhileIR: left < right
+      - AssignIR: best = max(best, min(height[left], height[right]) * (right - left))
+      - IfIR: height[left] < height[right]
+        - AugAssignIR: left += 1
+        - ElseIR: else
+          - AugAssignIR: right -= 1
+    - ReturnIR: best
+  - AssertIR: max_area([1, 8, 6, 2, 5, 4, 8, 3, 7]) == 49
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['max_area']
+    cellvars: []
+    freevars: []
+    consts: ['<code max_area>', '(1, 8, 6, 2, 5, 4, 8, 3, 7)', '49', 'None']
+    - scope: function max_area
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['height', 'left', 'right', 'best']
+      names: ['len', 'max', 'min']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0', '1']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope max_area>', '1', '8', '6', '2', '5', '4', '3', '7', '49']
+    name_pool: ['max_area']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope max_area>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (max_area)
+      [03] LOAD_NAME 0 (max_area)
+      [04] LOAD_CONST 1 (1)
+      [05] LOAD_CONST 2 (8)
+      [06] LOAD_CONST 3 (6)
+      [07] LOAD_CONST 4 (2)
+      [08] LOAD_CONST 5 (5)
+      [09] LOAD_CONST 6 (4)
+      [10] LOAD_CONST 2 (8)
+      [11] LOAD_CONST 7 (3)
+      [12] LOAD_CONST 8 (7)
+      [13] BUILD_LIST 9
+      [14] CALL 1
+      [15] LOAD_CONST 9 (49)
+      [16] COMPARE_OP ==
+      [17] ASSERT_TRUE
+      [18] RETURN_CONST None
+    unsupported: []
+    - scope: function max_area
+      fully_supported: True
+      const_pool: ['0', '1']
+      name_pool: ['len', 'max', 'min']
+      local_pool: ['height', 'left', 'right', 'best']
+      instructions:
+        [00] LOAD_CONST 0 (0)
+        [01] STORE_FAST 1 (left)
+        [02] LOAD_NAME 0 (len)
+        [03] LOAD_FAST 0 (height)
+        [04] CALL 1
+        [05] LOAD_CONST 1 (1)
+        [06] BINARY_OP SUBTRACT
+        [07] STORE_FAST 2 (right)
+        [08] LOAD_CONST 0 (0)
+        [09] STORE_FAST 3 (best)
+        [10] LABEL while_start_0
+        [11] LOAD_FAST 1 (left)
+        [12] LOAD_FAST 2 (right)
+        [13] COMPARE_OP <
+        [14] POP_JUMP_IF_FALSE while_end_1
+        [15] LOAD_NAME 1 (max)
+        [16] LOAD_FAST 3 (best)
+        [17] LOAD_NAME 2 (min)
+        [18] LOAD_FAST 0 (height)
+        [19] LOAD_FAST 1 (left)
+        [20] BINARY_SUBSCR
+        [21] LOAD_FAST 0 (height)
+        [22] LOAD_FAST 2 (right)
+        [23] BINARY_SUBSCR
+        [24] CALL 2
+        [25] LOAD_FAST 2 (right)
+        [26] LOAD_FAST 1 (left)
+        [27] BINARY_OP SUBTRACT
+        [28] BINARY_OP MULTIPLY
+        [29] CALL 2
+        [30] STORE_FAST 3 (best)
+        [31] LOAD_FAST 0 (height)
+        [32] LOAD_FAST 1 (left)
+        [33] BINARY_SUBSCR
+        [34] LOAD_FAST 0 (height)
+        [35] LOAD_FAST 2 (right)
+        [36] BINARY_SUBSCR
+        [37] COMPARE_OP <
+        [38] POP_JUMP_IF_FALSE if_else_2
+        [39] LOAD_FAST 1 (left)
+        [40] LOAD_CONST 1 (1)
+        [41] BINARY_OP ADD
+        [42] STORE_FAST 1 (left)
+        [43] JUMP_FORWARD if_end_3
+        [44] LABEL if_else_2
+        [45] LOAD_FAST 2 (right)
+        [46] LOAD_CONST 1 (1)
+        [47] BINARY_OP SUBTRACT
+        [48] STORE_FAST 2 (right)
+        [49] LABEL if_end_3
+        [50] JUMP_BACKWARD while_start_0
+        [51] LABEL while_end_1
+        [52] LOAD_FAST 3 (best)
+        [53] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object max_area at 0x103196430, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_container_with_most_water.py", line 1>)
+  1           LOAD_CONST               0 (<code object max_area at 0x100e36430, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_container_with_most_water.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (max_area)
 
@@ -37,7 +153,7 @@ structure:
               RAISE_VARARGS            1
       L1:     RETURN_CONST             3 (None)
 
-Disassembly of <code object max_area at 0x103196430, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_container_with_most_water.py", line 1>:
+Disassembly of <code object max_area at 0x100e36430, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_container_with_most_water.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_CONST               1 (0)

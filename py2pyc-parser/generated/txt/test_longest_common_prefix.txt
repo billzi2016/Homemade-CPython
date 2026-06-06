@@ -16,11 +16,124 @@ structure:
     - Return: prefix
   - Assert: longest_common_prefix(['flower', 'flow', 'flight']) == 'fl'
   - Assert: longest_common_prefix(['dog', 'racecar', 'car']) == ''
+ir:
+  - FunctionIR: longest_common_prefix(words)
+    - IfIR: not words
+      - ReturnIR: ''
+    - AssignIR: prefix = words[0]
+    - ForIR: word in words[1:]
+      - WhileIR: not word.startswith(prefix)
+        - AssignIR: prefix = prefix[:-1]
+        - IfIR: prefix == ''
+          - ReturnIR: ''
+    - ReturnIR: prefix
+  - AssertIR: longest_common_prefix(['flower', 'flow', 'flight']) == 'fl'
+  - AssertIR: longest_common_prefix(['dog', 'racecar', 'car']) == ''
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['longest_common_prefix']
+    cellvars: []
+    freevars: []
+    consts: ['<code longest_common_prefix>', "('flower', 'flow', 'flight')", "'fl'", "('dog', 'racecar', 'car')", "''", 'None']
+    - scope: function longest_common_prefix
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['words', 'prefix', 'word']
+      names: ['startswith']
+      cellvars: []
+      freevars: []
+      consts: ['None', "''", '0', '1', '-1']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope longest_common_prefix>', "'flower'", "'flow'", "'flight'", "'fl'", "'dog'", "'racecar'", "'car'", "''"]
+    name_pool: ['longest_common_prefix']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope longest_common_prefix>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (longest_common_prefix)
+      [03] LOAD_NAME 0 (longest_common_prefix)
+      [04] LOAD_CONST 1 ('flower')
+      [05] LOAD_CONST 2 ('flow')
+      [06] LOAD_CONST 3 ('flight')
+      [07] BUILD_LIST 3
+      [08] CALL 1
+      [09] LOAD_CONST 4 ('fl')
+      [10] COMPARE_OP ==
+      [11] ASSERT_TRUE
+      [12] LOAD_NAME 0 (longest_common_prefix)
+      [13] LOAD_CONST 5 ('dog')
+      [14] LOAD_CONST 6 ('racecar')
+      [15] LOAD_CONST 7 ('car')
+      [16] BUILD_LIST 3
+      [17] CALL 1
+      [18] LOAD_CONST 8 ('')
+      [19] COMPARE_OP ==
+      [20] ASSERT_TRUE
+      [21] RETURN_CONST None
+    unsupported: []
+    - scope: function longest_common_prefix
+      fully_supported: True
+      const_pool: ["''", '0', '1']
+      name_pool: ['startswith']
+      local_pool: ['words', 'prefix', 'word']
+      instructions:
+        [00] LOAD_FAST 0 (words)
+        [01] UNARY_NOT
+        [02] POP_JUMP_IF_FALSE if_else_0
+        [03] LOAD_CONST 0 ('')
+        [04] RETURN_VALUE
+        [05] JUMP_FORWARD if_end_1
+        [06] LABEL if_else_0
+        [07] LABEL if_end_1
+        [08] LOAD_FAST 0 (words)
+        [09] LOAD_CONST 1 (0)
+        [10] BINARY_SUBSCR
+        [11] STORE_FAST 1 (prefix)
+        [12] LOAD_FAST 0 (words)
+        [13] LOAD_CONST 2 (1)
+        [14] BUILD_SLICE 1
+        [15] BINARY_SUBSCR
+        [16] GET_ITER
+        [17] LABEL for_loop_2
+        [18] FOR_ITER for_end_3
+        [19] STORE_FAST 2 (word)
+        [20] LABEL while_start_4
+        [21] LOAD_FAST 2 (word)
+        [22] LOAD_ATTR 0 (startswith)
+        [23] LOAD_FAST 1 (prefix)
+        [24] CALL 1
+        [25] UNARY_NOT
+        [26] POP_JUMP_IF_FALSE while_end_5
+        [27] LOAD_FAST 1 (prefix)
+        [28] LOAD_CONST 2 (1)
+        [29] UNARY_NEGATIVE
+        [30] BUILD_SLICE 1
+        [31] BINARY_SUBSCR
+        [32] STORE_FAST 1 (prefix)
+        [33] LOAD_FAST 1 (prefix)
+        [34] LOAD_CONST 0 ('')
+        [35] COMPARE_OP ==
+        [36] POP_JUMP_IF_FALSE if_else_6
+        [37] LOAD_CONST 0 ('')
+        [38] RETURN_VALUE
+        [39] JUMP_FORWARD if_end_7
+        [40] LABEL if_else_6
+        [41] LABEL if_end_7
+        [42] JUMP_BACKWARD while_start_4
+        [43] LABEL while_end_5
+        [44] JUMP_BACKWARD for_loop_2
+        [45] LABEL for_end_3
+        [46] LOAD_FAST 1 (prefix)
+        [47] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object longest_common_prefix at 0x103196430, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_longest_common_prefix.py", line 1>)
+  1           LOAD_CONST               0 (<code object longest_common_prefix at 0x100e36430, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_longest_common_prefix.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (longest_common_prefix)
 
@@ -49,7 +162,7 @@ structure:
               RAISE_VARARGS            1
       L2:     RETURN_CONST             5 (None)
 
-Disassembly of <code object longest_common_prefix at 0x103196430, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_longest_common_prefix.py", line 1>:
+Disassembly of <code object longest_common_prefix at 0x100e36430, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_longest_common_prefix.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_FAST                0 (words)

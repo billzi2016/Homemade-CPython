@@ -8,6 +8,59 @@ structure:
   - Assign: reverse_nums = list(reversed(nums))
   - Assert: nums == [1, 2, 3, 4, 5]
   - Assert: reverse_nums == [5, 4, 3, 2, 1]
+ir:
+  - AssignIR: nums = list(range(1, 6))
+  - AssignIR: reverse_nums = list(reversed(nums))
+  - AssertIR: nums == [1, 2, 3, 4, 5]
+  - AssertIR: reverse_nums == [5, 4, 3, 2, 1]
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['list', 'range', 'nums', 'reversed', 'reverse_nums']
+    cellvars: []
+    freevars: []
+    consts: ['1', '6', '(1, 2, 3, 4, 5)', '(5, 4, 3, 2, 1)', 'None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['1', '6', '2', '3', '4', '5']
+    name_pool: ['list', 'range', 'nums', 'reversed', 'reverse_nums']
+    local_pool: []
+    instructions:
+      [00] LOAD_NAME 0 (list)
+      [01] LOAD_NAME 1 (range)
+      [02] LOAD_CONST 0 (1)
+      [03] LOAD_CONST 1 (6)
+      [04] CALL 2
+      [05] CALL 1
+      [06] STORE_NAME 2 (nums)
+      [07] LOAD_NAME 0 (list)
+      [08] LOAD_NAME 3 (reversed)
+      [09] LOAD_NAME 2 (nums)
+      [10] CALL 1
+      [11] CALL 1
+      [12] STORE_NAME 4 (reverse_nums)
+      [13] LOAD_NAME 2 (nums)
+      [14] LOAD_CONST 0 (1)
+      [15] LOAD_CONST 2 (2)
+      [16] LOAD_CONST 3 (3)
+      [17] LOAD_CONST 4 (4)
+      [18] LOAD_CONST 5 (5)
+      [19] BUILD_LIST 5
+      [20] COMPARE_OP ==
+      [21] ASSERT_TRUE
+      [22] LOAD_NAME 4 (reverse_nums)
+      [23] LOAD_CONST 5 (5)
+      [24] LOAD_CONST 4 (4)
+      [25] LOAD_CONST 3 (3)
+      [26] LOAD_CONST 2 (2)
+      [27] LOAD_CONST 0 (1)
+      [28] BUILD_LIST 5
+      [29] COMPARE_OP ==
+      [30] ASSERT_TRUE
+      [31] RETURN_CONST None
+    unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0

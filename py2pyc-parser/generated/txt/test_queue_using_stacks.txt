@@ -28,13 +28,136 @@ structure:
   - Assert: queue.peek() == 1
   - Assert: queue.pop() == 1
   - Assert: queue.empty() is False
+ir:
+  - ClassIR: MyQueue
+    - FunctionIR: __init__(self)
+      - AssignIR: self.in_stack = []
+      - AssignIR: self.out_stack = []
+    - FunctionIR: push(self, value)
+      - ExprIR: self.in_stack.append(value)
+    - FunctionIR: _shift(self)
+      - IfIR: not self.out_stack
+        - WhileIR: self.in_stack
+          - ExprIR: self.out_stack.append(self.in_stack.pop())
+    - FunctionIR: pop(self)
+      - ExprIR: self._shift()
+      - ReturnIR: self.out_stack.pop()
+    - FunctionIR: peek(self)
+      - ExprIR: self._shift()
+      - ReturnIR: self.out_stack[-1]
+    - FunctionIR: empty(self)
+      - ReturnIR: not self.in_stack and (not self.out_stack)
+  - AssignIR: queue = MyQueue()
+  - ExprIR: queue.push(1)
+  - ExprIR: queue.push(2)
+  - AssertIR: queue.peek() == 1
+  - AssertIR: queue.pop() == 1
+  - AssertIR: queue.empty() is False
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['MyQueue', 'queue', 'push', 'peek', 'pop', 'empty']
+    cellvars: []
+    freevars: []
+    consts: ['<code MyQueue>', "'MyQueue'", '1', '2', 'False', 'None']
+    - scope: function MyQueue
+      args: argcount=0, posonly=0, kwonly=0
+      varnames: []
+      names: ['__name__', '__module__', '__qualname__', '__firstlineno__', '__init__', 'push', '_shift', 'pop', 'peek', 'empty', '__static_attributes__']
+      cellvars: []
+      freevars: []
+      consts: ["'MyQueue'", '1', '<code __init__>', '<code push>', '<code _shift>', '<code pop>', '<code peek>', '<code empty>', "('in_stack', 'out_stack')", 'None']
+      - scope: function __init__
+        args: argcount=1, posonly=0, kwonly=0
+        varnames: ['self']
+        names: ['in_stack', 'out_stack']
+        cellvars: []
+        freevars: []
+        consts: ['None']
+      - scope: function push
+        args: argcount=2, posonly=0, kwonly=0
+        varnames: ['self', 'value']
+        names: ['in_stack', 'append']
+        cellvars: []
+        freevars: []
+        consts: ['None']
+      - scope: function _shift
+        args: argcount=1, posonly=0, kwonly=0
+        varnames: ['self']
+        names: ['out_stack', 'in_stack', 'append', 'pop']
+        cellvars: []
+        freevars: []
+        consts: ['None']
+      - scope: function pop
+        args: argcount=1, posonly=0, kwonly=0
+        varnames: ['self']
+        names: ['_shift', 'out_stack', 'pop']
+        cellvars: []
+        freevars: []
+        consts: ['None']
+      - scope: function peek
+        args: argcount=1, posonly=0, kwonly=0
+        varnames: ['self']
+        names: ['_shift', 'out_stack']
+        cellvars: []
+        freevars: []
+        consts: ['None', '-1']
+      - scope: function empty
+        args: argcount=1, posonly=0, kwonly=0
+        varnames: ['self']
+        names: ['in_stack', 'out_stack']
+        cellvars: []
+        freevars: []
+        consts: ['None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: False
+    const_pool: ['1', '2', 'False']
+    name_pool: ['MyQueue', 'queue', 'push', 'peek', 'pop', 'empty']
+    local_pool: []
+    instructions:
+      [00] LOAD_NAME 0 (MyQueue)
+      [01] CALL 0
+      [02] STORE_NAME 1 (queue)
+      [03] LOAD_NAME 1 (queue)
+      [04] LOAD_ATTR 2 (push)
+      [05] LOAD_CONST 0 (1)
+      [06] CALL 1
+      [07] POP_TOP
+      [08] LOAD_NAME 1 (queue)
+      [09] LOAD_ATTR 2 (push)
+      [10] LOAD_CONST 1 (2)
+      [11] CALL 1
+      [12] POP_TOP
+      [13] LOAD_NAME 1 (queue)
+      [14] LOAD_ATTR 3 (peek)
+      [15] CALL 0
+      [16] LOAD_CONST 0 (1)
+      [17] COMPARE_OP ==
+      [18] ASSERT_TRUE
+      [19] LOAD_NAME 1 (queue)
+      [20] LOAD_ATTR 4 (pop)
+      [21] CALL 0
+      [22] LOAD_CONST 0 (1)
+      [23] COMPARE_OP ==
+      [24] ASSERT_TRUE
+      [25] LOAD_NAME 1 (queue)
+      [26] LOAD_ATTR 5 (empty)
+      [27] CALL 0
+      [28] LOAD_CONST 2 (False)
+      [29] COMPARE_OP is
+      [30] ASSERT_TRUE
+      [31] RETURN_CONST None
+    unsupported:
+      - line 1: unsupported statement: ClassDef
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
   1           LOAD_BUILD_CLASS
               PUSH_NULL
-              LOAD_CONST               0 (<code object MyQueue at 0x1031e9530, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 1>)
+              LOAD_CONST               0 (<code object MyQueue at 0x100eaa430, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 1>)
               MAKE_FUNCTION
               LOAD_CONST               1 ('MyQueue')
               CALL                     2
@@ -85,7 +208,7 @@ structure:
               RAISE_VARARGS            1
       L3:     RETURN_CONST             5 (None)
 
-Disassembly of <code object MyQueue at 0x1031e9530, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 1>:
+Disassembly of <code object MyQueue at 0x100eaa430, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 1>:
   1           RESUME                   0
               LOAD_NAME                0 (__name__)
               STORE_NAME               1 (__module__)
@@ -94,34 +217,34 @@ Disassembly of <code object MyQueue at 0x1031e9530, file "/Users/bizi/Desktop/Gi
               LOAD_CONST               1 (1)
               STORE_NAME               3 (__firstlineno__)
 
-  2           LOAD_CONST               2 (<code object __init__ at 0x102f3ec40, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 2>)
+  2           LOAD_CONST               2 (<code object __init__ at 0x100e6fa50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 2>)
               MAKE_FUNCTION
               STORE_NAME               4 (__init__)
 
-  6           LOAD_CONST               3 (<code object push at 0x1031b9df0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 6>)
+  6           LOAD_CONST               3 (<code object push at 0x100e5e120, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 6>)
               MAKE_FUNCTION
               STORE_NAME               5 (push)
 
-  9           LOAD_CONST               4 (<code object _shift at 0x1032701d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 9>)
+  9           LOAD_CONST               4 (<code object _shift at 0x100f609f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 9>)
               MAKE_FUNCTION
               STORE_NAME               6 (_shift)
 
- 14           LOAD_CONST               5 (<code object pop at 0x103183ab0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 14>)
+ 14           LOAD_CONST               5 (<code object pop at 0x1012c4030, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 14>)
               MAKE_FUNCTION
               STORE_NAME               7 (pop)
 
- 18           LOAD_CONST               6 (<code object peek at 0x1031ba010, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 18>)
+ 18           LOAD_CONST               6 (<code object peek at 0x100e5e450, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 18>)
               MAKE_FUNCTION
               STORE_NAME               8 (peek)
 
- 22           LOAD_CONST               7 (<code object empty at 0x10322b750, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 22>)
+ 22           LOAD_CONST               7 (<code object empty at 0x1012c4270, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 22>)
               MAKE_FUNCTION
               STORE_NAME               9 (empty)
               LOAD_CONST               8 (('in_stack', 'out_stack'))
               STORE_NAME              10 (__static_attributes__)
               RETURN_CONST             9 (None)
 
-Disassembly of <code object __init__ at 0x102f3ec40, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 2>:
+Disassembly of <code object __init__ at 0x100e6fa50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 2>:
   2           RESUME                   0
 
   3           BUILD_LIST               0
@@ -133,7 +256,7 @@ Disassembly of <code object __init__ at 0x102f3ec40, file "/Users/bizi/Desktop/G
               STORE_ATTR               1 (out_stack)
               RETURN_CONST             0 (None)
 
-Disassembly of <code object push at 0x1031b9df0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 6>:
+Disassembly of <code object push at 0x100e5e120, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 6>:
   6           RESUME                   0
 
   7           LOAD_FAST                0 (self)
@@ -144,7 +267,7 @@ Disassembly of <code object push at 0x1031b9df0, file "/Users/bizi/Desktop/GitHu
               POP_TOP
               RETURN_CONST             0 (None)
 
-Disassembly of <code object _shift at 0x1032701d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 9>:
+Disassembly of <code object _shift at 0x100f609f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 9>:
   9           RESUME                   0
 
  10           LOAD_FAST                0 (self)
@@ -177,7 +300,7 @@ Disassembly of <code object _shift at 0x1032701d0, file "/Users/bizi/Desktop/Git
 
  10   L4:     RETURN_CONST             0 (None)
 
-Disassembly of <code object pop at 0x103183ab0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 14>:
+Disassembly of <code object pop at 0x1012c4030, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 14>:
  14           RESUME                   0
 
  15           LOAD_FAST                0 (self)
@@ -191,7 +314,7 @@ Disassembly of <code object pop at 0x103183ab0, file "/Users/bizi/Desktop/GitHub
               CALL                     0
               RETURN_VALUE
 
-Disassembly of <code object peek at 0x1031ba010, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 18>:
+Disassembly of <code object peek at 0x100e5e450, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 18>:
  18           RESUME                   0
 
  19           LOAD_FAST                0 (self)
@@ -205,7 +328,7 @@ Disassembly of <code object peek at 0x1031ba010, file "/Users/bizi/Desktop/GitHu
               BINARY_SUBSCR
               RETURN_VALUE
 
-Disassembly of <code object empty at 0x10322b750, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 22>:
+Disassembly of <code object empty at 0x1012c4270, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_queue_using_stacks.py", line 22>:
  22           RESUME                   0
 
  23           LOAD_FAST                0 (self)

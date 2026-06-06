@@ -13,11 +13,111 @@ structure:
       - Assign: result = [prefix + ch for prefix in result for ch in mapping[digit]]
     - Return: result
   - Assert: sorted(letter_combinations('23')) == ['ad', 'ae', 'af', 'bd', 'be', 'bf', 'cd', 'ce', 'cf']
+ir:
+  - FunctionIR: letter_combinations(digits)
+    - IfIR: not digits
+      - ReturnIR: []
+    - AssignIR: mapping = {'2': 'abc', '3': 'def', '4': 'ghi', '5': 'jkl', '6': 'mno', '7': 'pqrs', '8': 'tuv', '9': 'wxyz'}
+    - AssignIR: result = ['']
+    - ForIR: digit in digits
+      - AssignIR: result = [prefix + ch for prefix in result for ch in mapping[digit]]
+    - ReturnIR: result
+  - AssertIR: sorted(letter_combinations('23')) == ['ad', 'ae', 'af', 'bd', 'be', 'bf', 'cd', 'ce', 'cf']
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['letter_combinations', 'sorted']
+    cellvars: []
+    freevars: []
+    consts: ['<code letter_combinations>', "'23'", "('ad', 'ae', 'af', 'bd', 'be', 'bf', 'cd', 'ce', 'cf')", 'None']
+    - scope: function letter_combinations
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['digits', 'mapping', 'result', 'digit', 'prefix', 'ch']
+      names: []
+      cellvars: []
+      freevars: []
+      consts: ['None', "'abc'", "'def'", "'ghi'", "'jkl'", "'mno'", "'pqrs'", "'tuv'", "'wxyz'", "('2', '3', '4', '5', '6', '7', '8', '9')", "''"]
+experimental_compile:
+  - scope: module <module>
+    fully_supported: False
+    const_pool: ['<scope letter_combinations>', "'23'", "'ad'", "'ae'", "'af'", "'bd'", "'be'", "'bf'", "'cd'", "'ce'", "'cf'"]
+    name_pool: ['letter_combinations', 'sorted']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope letter_combinations>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (letter_combinations)
+      [03] LOAD_NAME 1 (sorted)
+      [04] LOAD_NAME 0 (letter_combinations)
+      [05] LOAD_CONST 1 ('23')
+      [06] CALL 1
+      [07] CALL 1
+      [08] LOAD_CONST 2 ('ad')
+      [09] LOAD_CONST 3 ('ae')
+      [10] LOAD_CONST 4 ('af')
+      [11] LOAD_CONST 5 ('bd')
+      [12] LOAD_CONST 6 ('be')
+      [13] LOAD_CONST 7 ('bf')
+      [14] LOAD_CONST 8 ('cd')
+      [15] LOAD_CONST 9 ('ce')
+      [16] LOAD_CONST 10 ('cf')
+      [17] BUILD_LIST 9
+      [18] COMPARE_OP ==
+      [19] ASSERT_TRUE
+      [20] RETURN_CONST None
+    unsupported: []
+    - scope: function letter_combinations
+      fully_supported: False
+      const_pool: ["'2'", "'abc'", "'3'", "'def'", "'4'", "'ghi'", "'5'", "'jkl'", "'6'", "'mno'", "'7'", "'pqrs'", "'8'", "'tuv'", "'9'", "'wxyz'", "''"]
+      name_pool: []
+      local_pool: ['digits', 'mapping', 'result', 'digit']
+      instructions:
+        [00] LOAD_FAST 0 (digits)
+        [01] UNARY_NOT
+        [02] POP_JUMP_IF_FALSE if_else_0
+        [03] BUILD_LIST 0
+        [04] RETURN_VALUE
+        [05] JUMP_FORWARD if_end_1
+        [06] LABEL if_else_0
+        [07] LABEL if_end_1
+        [08] LOAD_CONST 0 ('2')
+        [09] LOAD_CONST 1 ('abc')
+        [10] LOAD_CONST 2 ('3')
+        [11] LOAD_CONST 3 ('def')
+        [12] LOAD_CONST 4 ('4')
+        [13] LOAD_CONST 5 ('ghi')
+        [14] LOAD_CONST 6 ('5')
+        [15] LOAD_CONST 7 ('jkl')
+        [16] LOAD_CONST 8 ('6')
+        [17] LOAD_CONST 9 ('mno')
+        [18] LOAD_CONST 10 ('7')
+        [19] LOAD_CONST 11 ('pqrs')
+        [20] LOAD_CONST 12 ('8')
+        [21] LOAD_CONST 13 ('tuv')
+        [22] LOAD_CONST 14 ('9')
+        [23] LOAD_CONST 15 ('wxyz')
+        [24] BUILD_MAP 8
+        [25] STORE_FAST 1 (mapping)
+        [26] LOAD_CONST 16 ('')
+        [27] BUILD_LIST 1
+        [28] STORE_FAST 2 (result)
+        [29] LOAD_FAST 0 (digits)
+        [30] GET_ITER
+        [31] LABEL for_loop_2
+        [32] FOR_ITER for_end_3
+        [33] STORE_FAST 3 (digit)
+        [34] JUMP_BACKWARD for_loop_2
+        [35] LABEL for_end_3
+        [36] LOAD_FAST 2 (result)
+        [37] RETURN_VALUE
+      unsupported:
+        - line 16: list comprehension not yet supported in experimental compiler
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object letter_combinations at 0x103254df0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_letter_combinations_phone.py", line 1>)
+  1           LOAD_CONST               0 (<code object letter_combinations at 0x100f294d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_letter_combinations_phone.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (letter_combinations)
 
@@ -37,7 +137,7 @@ structure:
               RAISE_VARARGS            1
       L1:     RETURN_CONST             3 (None)
 
-Disassembly of <code object letter_combinations at 0x103254df0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_letter_combinations_phone.py", line 1>:
+Disassembly of <code object letter_combinations at 0x100f294d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_letter_combinations_phone.py", line 1>:
    1            RESUME                   0
 
    2            LOAD_FAST                0 (digits)

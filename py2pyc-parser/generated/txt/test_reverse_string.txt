@@ -15,11 +15,115 @@ structure:
     - Return: ''.join(chars)
   - Assert: reverse_string('abcd') == 'dcba'
   - Assert: reverse_string('a') == 'a'
+ir:
+  - FunctionIR: reverse_string(text)
+    - AssignIR: chars = list(text)
+    - AssignIR: left = 0
+    - AssignIR: right = len(chars) - 1
+    - WhileIR: left < right
+      - AssignIR: (chars[left], chars[right]) = (chars[right], chars[left])
+      - AugAssignIR: left += 1
+      - AugAssignIR: right -= 1
+    - ReturnIR: ''.join(chars)
+  - AssertIR: reverse_string('abcd') == 'dcba'
+  - AssertIR: reverse_string('a') == 'a'
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['reverse_string']
+    cellvars: []
+    freevars: []
+    consts: ['<code reverse_string>', "'abcd'", "'dcba'", "'a'", 'None']
+    - scope: function reverse_string
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['text', 'chars', 'left', 'right']
+      names: ['list', 'len', 'join']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0', '1', "''"]
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope reverse_string>', "'abcd'", "'dcba'", "'a'"]
+    name_pool: ['reverse_string']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope reverse_string>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (reverse_string)
+      [03] LOAD_NAME 0 (reverse_string)
+      [04] LOAD_CONST 1 ('abcd')
+      [05] CALL 1
+      [06] LOAD_CONST 2 ('dcba')
+      [07] COMPARE_OP ==
+      [08] ASSERT_TRUE
+      [09] LOAD_NAME 0 (reverse_string)
+      [10] LOAD_CONST 3 ('a')
+      [11] CALL 1
+      [12] LOAD_CONST 3 ('a')
+      [13] COMPARE_OP ==
+      [14] ASSERT_TRUE
+      [15] RETURN_CONST None
+    unsupported: []
+    - scope: function reverse_string
+      fully_supported: True
+      const_pool: ['0', '1', "''"]
+      name_pool: ['list', 'len', 'join']
+      local_pool: ['text', 'chars', 'left', 'right']
+      instructions:
+        [00] LOAD_NAME 0 (list)
+        [01] LOAD_FAST 0 (text)
+        [02] CALL 1
+        [03] STORE_FAST 1 (chars)
+        [04] LOAD_CONST 0 (0)
+        [05] STORE_FAST 2 (left)
+        [06] LOAD_NAME 1 (len)
+        [07] LOAD_FAST 1 (chars)
+        [08] CALL 1
+        [09] LOAD_CONST 1 (1)
+        [10] BINARY_OP SUBTRACT
+        [11] STORE_FAST 3 (right)
+        [12] LABEL while_start_0
+        [13] LOAD_FAST 2 (left)
+        [14] LOAD_FAST 3 (right)
+        [15] COMPARE_OP <
+        [16] POP_JUMP_IF_FALSE while_end_1
+        [17] LOAD_FAST 1 (chars)
+        [18] LOAD_FAST 3 (right)
+        [19] BINARY_SUBSCR
+        [20] LOAD_FAST 1 (chars)
+        [21] LOAD_FAST 2 (left)
+        [22] BINARY_SUBSCR
+        [23] BUILD_TUPLE 2
+        [24] UNPACK_SEQUENCE 2
+        [25] LOAD_FAST 1 (chars)
+        [26] LOAD_FAST 2 (left)
+        [27] STORE_SUBSCR
+        [28] LOAD_FAST 1 (chars)
+        [29] LOAD_FAST 3 (right)
+        [30] STORE_SUBSCR
+        [31] LOAD_FAST 2 (left)
+        [32] LOAD_CONST 1 (1)
+        [33] BINARY_OP ADD
+        [34] STORE_FAST 2 (left)
+        [35] LOAD_FAST 3 (right)
+        [36] LOAD_CONST 1 (1)
+        [37] BINARY_OP SUBTRACT
+        [38] STORE_FAST 3 (right)
+        [39] JUMP_BACKWARD while_start_0
+        [40] LABEL while_end_1
+        [41] LOAD_CONST 2 ('')
+        [42] LOAD_ATTR 2 (join)
+        [43] LOAD_FAST 1 (chars)
+        [44] CALL 1
+        [45] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object reverse_string at 0x103192b50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_string.py", line 1>)
+  1           LOAD_CONST               0 (<code object reverse_string at 0x100e2b6d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_string.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (reverse_string)
 
@@ -44,7 +148,7 @@ structure:
               RAISE_VARARGS            1
       L2:     RETURN_CONST             4 (None)
 
-Disassembly of <code object reverse_string at 0x103192b50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_string.py", line 1>:
+Disassembly of <code object reverse_string at 0x100e2b6d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_string.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_GLOBAL              1 (list + NULL)

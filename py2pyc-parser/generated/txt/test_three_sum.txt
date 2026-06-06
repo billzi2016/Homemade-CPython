@@ -29,11 +29,249 @@ structure:
                 - AugAssign: right -= 1
     - Return: answer
   - Assert: three_sum([-1, 0, 1, 2, -1, -4]) == [[-1, -1, 2], [-1, 0, 1]]
+ir:
+  - FunctionIR: three_sum(nums)
+    - AssignIR: nums = sorted(nums)
+    - AssignIR: answer = []
+    - ForIR: i in range(len(nums))
+      - IfIR: i > 0 and nums[i] == nums[i - 1]
+        - ContinueIR: continue
+      - AssignIR: left = i + 1
+      - AssignIR: right = len(nums) - 1
+      - WhileIR: left < right
+        - AssignIR: total = nums[i] + nums[left] + nums[right]
+        - IfIR: total == 0
+          - ExprIR: answer.append([nums[i], nums[left], nums[right]])
+          - AugAssignIR: left += 1
+          - AugAssignIR: right -= 1
+          - WhileIR: left < right and nums[left] == nums[left - 1]
+            - AugAssignIR: left += 1
+          - WhileIR: left < right and nums[right] == nums[right + 1]
+            - AugAssignIR: right -= 1
+          - ElseIR: else
+            - IfIR: total < 0
+              - AugAssignIR: left += 1
+              - ElseIR: else
+                - AugAssignIR: right -= 1
+    - ReturnIR: answer
+  - AssertIR: three_sum([-1, 0, 1, 2, -1, -4]) == [[-1, -1, 2], [-1, 0, 1]]
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['three_sum']
+    cellvars: []
+    freevars: []
+    consts: ['<code three_sum>', '(-1, 0, 1, 2, -1, -4)', '(-1, -1, 2)', '(-1, 0, 1)', 'None']
+    - scope: function three_sum
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['nums', 'answer', 'i', 'left', 'right', 'total']
+      names: ['sorted', 'range', 'len', 'append']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0', '1']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope three_sum>', '1', '0', '2', '4']
+    name_pool: ['three_sum']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope three_sum>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (three_sum)
+      [03] LOAD_NAME 0 (three_sum)
+      [04] LOAD_CONST 1 (1)
+      [05] UNARY_NEGATIVE
+      [06] LOAD_CONST 2 (0)
+      [07] LOAD_CONST 1 (1)
+      [08] LOAD_CONST 3 (2)
+      [09] LOAD_CONST 1 (1)
+      [10] UNARY_NEGATIVE
+      [11] LOAD_CONST 4 (4)
+      [12] UNARY_NEGATIVE
+      [13] BUILD_LIST 6
+      [14] CALL 1
+      [15] LOAD_CONST 1 (1)
+      [16] UNARY_NEGATIVE
+      [17] LOAD_CONST 1 (1)
+      [18] UNARY_NEGATIVE
+      [19] LOAD_CONST 3 (2)
+      [20] BUILD_LIST 3
+      [21] LOAD_CONST 1 (1)
+      [22] UNARY_NEGATIVE
+      [23] LOAD_CONST 2 (0)
+      [24] LOAD_CONST 1 (1)
+      [25] BUILD_LIST 3
+      [26] BUILD_LIST 2
+      [27] COMPARE_OP ==
+      [28] ASSERT_TRUE
+      [29] RETURN_CONST None
+    unsupported: []
+    - scope: function three_sum
+      fully_supported: True
+      const_pool: ['0', '1']
+      name_pool: ['sorted', 'range', 'len', 'append']
+      local_pool: ['nums', 'answer', 'i', 'left', 'right', 'total']
+      instructions:
+        [00] LOAD_NAME 0 (sorted)
+        [01] LOAD_FAST 0 (nums)
+        [02] CALL 1
+        [03] STORE_FAST 0 (nums)
+        [04] BUILD_LIST 0
+        [05] STORE_FAST 1 (answer)
+        [06] LOAD_NAME 1 (range)
+        [07] LOAD_NAME 2 (len)
+        [08] LOAD_FAST 0 (nums)
+        [09] CALL 1
+        [10] CALL 1
+        [11] GET_ITER
+        [12] LABEL for_loop_0
+        [13] FOR_ITER for_end_1
+        [14] STORE_FAST 2 (i)
+        [15] LOAD_FAST 2 (i)
+        [16] LOAD_CONST 0 (0)
+        [17] COMPARE_OP >
+        [18] LOAD_FAST 0 (nums)
+        [19] LOAD_FAST 2 (i)
+        [20] BINARY_SUBSCR
+        [21] LOAD_FAST 0 (nums)
+        [22] LOAD_FAST 2 (i)
+        [23] LOAD_CONST 1 (1)
+        [24] BINARY_OP SUBTRACT
+        [25] BINARY_SUBSCR
+        [26] COMPARE_OP ==
+        [27] BOOL_OP AND
+        [28] POP_JUMP_IF_FALSE if_else_2
+        [29] JUMP_BACKWARD for_loop_0
+        [30] JUMP_FORWARD if_end_3
+        [31] LABEL if_else_2
+        [32] LABEL if_end_3
+        [33] LOAD_FAST 2 (i)
+        [34] LOAD_CONST 1 (1)
+        [35] BINARY_OP ADD
+        [36] STORE_FAST 3 (left)
+        [37] LOAD_NAME 2 (len)
+        [38] LOAD_FAST 0 (nums)
+        [39] CALL 1
+        [40] LOAD_CONST 1 (1)
+        [41] BINARY_OP SUBTRACT
+        [42] STORE_FAST 4 (right)
+        [43] LABEL while_start_4
+        [44] LOAD_FAST 3 (left)
+        [45] LOAD_FAST 4 (right)
+        [46] COMPARE_OP <
+        [47] POP_JUMP_IF_FALSE while_end_5
+        [48] LOAD_FAST 0 (nums)
+        [49] LOAD_FAST 2 (i)
+        [50] BINARY_SUBSCR
+        [51] LOAD_FAST 0 (nums)
+        [52] LOAD_FAST 3 (left)
+        [53] BINARY_SUBSCR
+        [54] BINARY_OP ADD
+        [55] LOAD_FAST 0 (nums)
+        [56] LOAD_FAST 4 (right)
+        [57] BINARY_SUBSCR
+        [58] BINARY_OP ADD
+        [59] STORE_FAST 5 (total)
+        [60] LOAD_FAST 5 (total)
+        [61] LOAD_CONST 0 (0)
+        [62] COMPARE_OP ==
+        [63] POP_JUMP_IF_FALSE if_else_6
+        [64] LOAD_FAST 1 (answer)
+        [65] LOAD_ATTR 3 (append)
+        [66] LOAD_FAST 0 (nums)
+        [67] LOAD_FAST 2 (i)
+        [68] BINARY_SUBSCR
+        [69] LOAD_FAST 0 (nums)
+        [70] LOAD_FAST 3 (left)
+        [71] BINARY_SUBSCR
+        [72] LOAD_FAST 0 (nums)
+        [73] LOAD_FAST 4 (right)
+        [74] BINARY_SUBSCR
+        [75] BUILD_LIST 3
+        [76] CALL 1
+        [77] POP_TOP
+        [78] LOAD_FAST 3 (left)
+        [79] LOAD_CONST 1 (1)
+        [80] BINARY_OP ADD
+        [81] STORE_FAST 3 (left)
+        [82] LOAD_FAST 4 (right)
+        [83] LOAD_CONST 1 (1)
+        [84] BINARY_OP SUBTRACT
+        [85] STORE_FAST 4 (right)
+        [86] LABEL while_start_8
+        [87] LOAD_FAST 3 (left)
+        [88] LOAD_FAST 4 (right)
+        [89] COMPARE_OP <
+        [90] LOAD_FAST 0 (nums)
+        [91] LOAD_FAST 3 (left)
+        [92] BINARY_SUBSCR
+        [93] LOAD_FAST 0 (nums)
+        [94] LOAD_FAST 3 (left)
+        [95] LOAD_CONST 1 (1)
+        [96] BINARY_OP SUBTRACT
+        [97] BINARY_SUBSCR
+        [98] COMPARE_OP ==
+        [99] BOOL_OP AND
+        [100] POP_JUMP_IF_FALSE while_end_9
+        [101] LOAD_FAST 3 (left)
+        [102] LOAD_CONST 1 (1)
+        [103] BINARY_OP ADD
+        [104] STORE_FAST 3 (left)
+        [105] JUMP_BACKWARD while_start_8
+        [106] LABEL while_end_9
+        [107] LABEL while_start_10
+        [108] LOAD_FAST 3 (left)
+        [109] LOAD_FAST 4 (right)
+        [110] COMPARE_OP <
+        [111] LOAD_FAST 0 (nums)
+        [112] LOAD_FAST 4 (right)
+        [113] BINARY_SUBSCR
+        [114] LOAD_FAST 0 (nums)
+        [115] LOAD_FAST 4 (right)
+        [116] LOAD_CONST 1 (1)
+        [117] BINARY_OP ADD
+        [118] BINARY_SUBSCR
+        [119] COMPARE_OP ==
+        [120] BOOL_OP AND
+        [121] POP_JUMP_IF_FALSE while_end_11
+        [122] LOAD_FAST 4 (right)
+        [123] LOAD_CONST 1 (1)
+        [124] BINARY_OP SUBTRACT
+        [125] STORE_FAST 4 (right)
+        [126] JUMP_BACKWARD while_start_10
+        [127] LABEL while_end_11
+        [128] JUMP_FORWARD if_end_7
+        [129] LABEL if_else_6
+        [130] LOAD_FAST 5 (total)
+        [131] LOAD_CONST 0 (0)
+        [132] COMPARE_OP <
+        [133] POP_JUMP_IF_FALSE if_else_12
+        [134] LOAD_FAST 3 (left)
+        [135] LOAD_CONST 1 (1)
+        [136] BINARY_OP ADD
+        [137] STORE_FAST 3 (left)
+        [138] JUMP_FORWARD if_end_13
+        [139] LABEL if_else_12
+        [140] LOAD_FAST 4 (right)
+        [141] LOAD_CONST 1 (1)
+        [142] BINARY_OP SUBTRACT
+        [143] STORE_FAST 4 (right)
+        [144] LABEL if_end_13
+        [145] LABEL if_end_7
+        [146] JUMP_BACKWARD while_start_4
+        [147] LABEL while_end_5
+        [148] JUMP_BACKWARD for_loop_0
+        [149] LABEL for_end_1
+        [150] LOAD_FAST 1 (answer)
+        [151] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object three_sum at 0x152709f70, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_three_sum.py", line 1>)
+  1           LOAD_CONST               0 (<code object three_sum at 0x150f15d10, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_three_sum.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (three_sum)
 
@@ -56,7 +294,7 @@ structure:
               RAISE_VARARGS            1
       L1:     RETURN_CONST             4 (None)
 
-Disassembly of <code object three_sum at 0x152709f70, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_three_sum.py", line 1>:
+Disassembly of <code object three_sum at 0x150f15d10, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_three_sum.py", line 1>:
    1            RESUME                   0
 
    2            LOAD_GLOBAL              1 (sorted + NULL)

@@ -20,11 +20,134 @@ structure:
   - Assert: count_primes(1) == 0
   - Assert: count_primes(10) == 4
   - Assert: count_primes(20) == 8
+ir:
+  - FunctionIR: count_primes(n)
+    - AssignIR: count = 0
+    - ForIR: value in range(2, n + 1)
+      - AssignIR: is_prime = True
+      - AssignIR: divisor = 2
+      - WhileIR: divisor * divisor <= value
+        - IfIR: value % divisor == 0
+          - AssignIR: is_prime = False
+          - BreakIR: break
+        - AugAssignIR: divisor += 1
+      - IfIR: is_prime
+        - AugAssignIR: count += 1
+    - ReturnIR: count
+  - AssertIR: count_primes(1) == 0
+  - AssertIR: count_primes(10) == 4
+  - AssertIR: count_primes(20) == 8
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['count_primes']
+    cellvars: []
+    freevars: []
+    consts: ['<code count_primes>', '1', '0', '10', '4', '20', '8', 'None']
+    - scope: function count_primes
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['n', 'count', 'value', 'is_prime', 'divisor']
+      names: ['range']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0', '2', '1', 'True', 'False']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope count_primes>', '1', '0', '10', '4', '20', '8']
+    name_pool: ['count_primes']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope count_primes>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (count_primes)
+      [03] LOAD_NAME 0 (count_primes)
+      [04] LOAD_CONST 1 (1)
+      [05] CALL 1
+      [06] LOAD_CONST 2 (0)
+      [07] COMPARE_OP ==
+      [08] ASSERT_TRUE
+      [09] LOAD_NAME 0 (count_primes)
+      [10] LOAD_CONST 3 (10)
+      [11] CALL 1
+      [12] LOAD_CONST 4 (4)
+      [13] COMPARE_OP ==
+      [14] ASSERT_TRUE
+      [15] LOAD_NAME 0 (count_primes)
+      [16] LOAD_CONST 5 (20)
+      [17] CALL 1
+      [18] LOAD_CONST 6 (8)
+      [19] COMPARE_OP ==
+      [20] ASSERT_TRUE
+      [21] RETURN_CONST None
+    unsupported: []
+    - scope: function count_primes
+      fully_supported: True
+      const_pool: ['0', '2', '1', 'True', 'False']
+      name_pool: ['range']
+      local_pool: ['n', 'count', 'value', 'is_prime', 'divisor']
+      instructions:
+        [00] LOAD_CONST 0 (0)
+        [01] STORE_FAST 1 (count)
+        [02] LOAD_NAME 0 (range)
+        [03] LOAD_CONST 1 (2)
+        [04] LOAD_FAST 0 (n)
+        [05] LOAD_CONST 2 (1)
+        [06] BINARY_OP ADD
+        [07] CALL 2
+        [08] GET_ITER
+        [09] LABEL for_loop_0
+        [10] FOR_ITER for_end_1
+        [11] STORE_FAST 2 (value)
+        [12] LOAD_CONST 3 (True)
+        [13] STORE_FAST 3 (is_prime)
+        [14] LOAD_CONST 1 (2)
+        [15] STORE_FAST 4 (divisor)
+        [16] LABEL while_start_2
+        [17] LOAD_FAST 4 (divisor)
+        [18] LOAD_FAST 4 (divisor)
+        [19] BINARY_OP MULTIPLY
+        [20] LOAD_FAST 2 (value)
+        [21] COMPARE_OP <=
+        [22] POP_JUMP_IF_FALSE while_end_3
+        [23] LOAD_FAST 2 (value)
+        [24] LOAD_FAST 4 (divisor)
+        [25] BINARY_OP MODULO
+        [26] LOAD_CONST 0 (0)
+        [27] COMPARE_OP ==
+        [28] POP_JUMP_IF_FALSE if_else_4
+        [29] LOAD_CONST 4 (False)
+        [30] STORE_FAST 3 (is_prime)
+        [31] JUMP_FORWARD while_end_3
+        [32] JUMP_FORWARD if_end_5
+        [33] LABEL if_else_4
+        [34] LABEL if_end_5
+        [35] LOAD_FAST 4 (divisor)
+        [36] LOAD_CONST 2 (1)
+        [37] BINARY_OP ADD
+        [38] STORE_FAST 4 (divisor)
+        [39] JUMP_BACKWARD while_start_2
+        [40] LABEL while_end_3
+        [41] LOAD_FAST 3 (is_prime)
+        [42] POP_JUMP_IF_FALSE if_else_6
+        [43] LOAD_FAST 1 (count)
+        [44] LOAD_CONST 2 (1)
+        [45] BINARY_OP ADD
+        [46] STORE_FAST 1 (count)
+        [47] JUMP_FORWARD if_end_7
+        [48] LABEL if_else_6
+        [49] LABEL if_end_7
+        [50] JUMP_BACKWARD for_loop_0
+        [51] LABEL for_end_1
+        [52] LOAD_FAST 1 (count)
+        [53] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object count_primes at 0x103192cc0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_prime_count.py", line 1>)
+  1           LOAD_CONST               0 (<code object count_primes at 0x100e2b3f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_prime_count.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (count_primes)
 
@@ -59,7 +182,7 @@ structure:
               RAISE_VARARGS            1
       L3:     RETURN_CONST             7 (None)
 
-Disassembly of <code object count_primes at 0x103192cc0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_prime_count.py", line 1>:
+Disassembly of <code object count_primes at 0x100e2b3f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_prime_count.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_CONST               1 (0)

@@ -20,11 +20,134 @@ structure:
   - Assert: num_decodings('12') == 2
   - Assert: num_decodings('226') == 3
   - Assert: num_decodings('06') == 0
+ir:
+  - FunctionIR: num_decodings(text)
+    - IfIR: not text or text[0] == '0'
+      - ReturnIR: 0
+    - AssignIR: prev2 = 1
+    - AssignIR: prev1 = 1
+    - ForIR: i in range(1, len(text))
+      - AssignIR: current = 0
+      - IfIR: text[i] != '0'
+        - AugAssignIR: current += prev1
+      - IfIR: 10 <= int(text[i - 1:i + 1]) <= 26
+        - AugAssignIR: current += prev2
+      - AssignIR: (prev2, prev1) = (prev1, current)
+    - ReturnIR: prev1
+  - AssertIR: num_decodings('12') == 2
+  - AssertIR: num_decodings('226') == 3
+  - AssertIR: num_decodings('06') == 0
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['num_decodings']
+    cellvars: []
+    freevars: []
+    consts: ['<code num_decodings>', "'12'", '2', "'226'", '3', "'06'", '0', 'None']
+    - scope: function num_decodings
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['text', 'prev2', 'prev1', 'i', 'current']
+      names: ['range', 'len', 'int']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0', "'0'", '1', '10', '26']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: False
+    const_pool: ['<scope num_decodings>', "'12'", '2', "'226'", '3', "'06'", '0']
+    name_pool: ['num_decodings']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope num_decodings>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (num_decodings)
+      [03] LOAD_NAME 0 (num_decodings)
+      [04] LOAD_CONST 1 ('12')
+      [05] CALL 1
+      [06] LOAD_CONST 2 (2)
+      [07] COMPARE_OP ==
+      [08] ASSERT_TRUE
+      [09] LOAD_NAME 0 (num_decodings)
+      [10] LOAD_CONST 3 ('226')
+      [11] CALL 1
+      [12] LOAD_CONST 4 (3)
+      [13] COMPARE_OP ==
+      [14] ASSERT_TRUE
+      [15] LOAD_NAME 0 (num_decodings)
+      [16] LOAD_CONST 5 ('06')
+      [17] CALL 1
+      [18] LOAD_CONST 6 (0)
+      [19] COMPARE_OP ==
+      [20] ASSERT_TRUE
+      [21] RETURN_CONST None
+    unsupported: []
+    - scope: function num_decodings
+      fully_supported: False
+      const_pool: ['0', "'0'", '1']
+      name_pool: ['range', 'len']
+      local_pool: ['text', 'prev2', 'prev1', 'i', 'current']
+      instructions:
+        [00] LOAD_FAST 0 (text)
+        [01] UNARY_NOT
+        [02] LOAD_FAST 0 (text)
+        [03] LOAD_CONST 0 (0)
+        [04] BINARY_SUBSCR
+        [05] LOAD_CONST 1 ('0')
+        [06] COMPARE_OP ==
+        [07] BOOL_OP OR
+        [08] POP_JUMP_IF_FALSE if_else_0
+        [09] LOAD_CONST 0 (0)
+        [10] RETURN_VALUE
+        [11] JUMP_FORWARD if_end_1
+        [12] LABEL if_else_0
+        [13] LABEL if_end_1
+        [14] LOAD_CONST 2 (1)
+        [15] STORE_FAST 1 (prev2)
+        [16] LOAD_CONST 2 (1)
+        [17] STORE_FAST 2 (prev1)
+        [18] LOAD_NAME 0 (range)
+        [19] LOAD_CONST 2 (1)
+        [20] LOAD_NAME 1 (len)
+        [21] LOAD_FAST 0 (text)
+        [22] CALL 1
+        [23] CALL 2
+        [24] GET_ITER
+        [25] LABEL for_loop_2
+        [26] FOR_ITER for_end_3
+        [27] STORE_FAST 3 (i)
+        [28] LOAD_CONST 0 (0)
+        [29] STORE_FAST 4 (current)
+        [30] LOAD_FAST 0 (text)
+        [31] LOAD_FAST 3 (i)
+        [32] BINARY_SUBSCR
+        [33] LOAD_CONST 1 ('0')
+        [34] COMPARE_OP !=
+        [35] POP_JUMP_IF_FALSE if_else_4
+        [36] LOAD_FAST 4 (current)
+        [37] LOAD_FAST 2 (prev1)
+        [38] BINARY_OP ADD
+        [39] STORE_FAST 4 (current)
+        [40] JUMP_FORWARD if_end_5
+        [41] LABEL if_else_4
+        [42] LABEL if_end_5
+        [43] LOAD_FAST 2 (prev1)
+        [44] LOAD_FAST 4 (current)
+        [45] BUILD_TUPLE 2
+        [46] UNPACK_SEQUENCE 2
+        [47] STORE_FAST 1 (prev2)
+        [48] STORE_FAST 2 (prev1)
+        [49] JUMP_BACKWARD for_loop_2
+        [50] LABEL for_end_3
+        [51] LOAD_FAST 2 (prev1)
+        [52] RETURN_VALUE
+      unsupported:
+        - line 10: chained compare is not supported in experimental compiler
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object num_decodings at 0x102fa7c50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_decode_ways.py", line 1>)
+  1           LOAD_CONST               0 (<code object num_decodings at 0x100d87df0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_decode_ways.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (num_decodings)
 
@@ -59,7 +182,7 @@ structure:
               RAISE_VARARGS            1
       L3:     RETURN_CONST             7 (None)
 
-Disassembly of <code object num_decodings at 0x102fa7c50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_decode_ways.py", line 1>:
+Disassembly of <code object num_decodings at 0x100d87df0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_decode_ways.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_FAST                0 (text)

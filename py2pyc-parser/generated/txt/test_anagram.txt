@@ -8,11 +8,72 @@ structure:
     - Return: sorted(a) == sorted(b)
   - Assert: is_anagram('anagram', 'nagaram') is True
   - Assert: is_anagram('rat', 'car') is False
+ir:
+  - FunctionIR: is_anagram(a, b)
+    - ReturnIR: sorted(a) == sorted(b)
+  - AssertIR: is_anagram('anagram', 'nagaram') is True
+  - AssertIR: is_anagram('rat', 'car') is False
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['is_anagram']
+    cellvars: []
+    freevars: []
+    consts: ['<code is_anagram>', "'anagram'", "'nagaram'", 'True', "'rat'", "'car'", 'False', 'None']
+    - scope: function is_anagram
+      args: argcount=2, posonly=0, kwonly=0
+      varnames: ['a', 'b']
+      names: ['sorted']
+      cellvars: []
+      freevars: []
+      consts: ['None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope is_anagram>', "'anagram'", "'nagaram'", 'True', "'rat'", "'car'", 'False']
+    name_pool: ['is_anagram']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope is_anagram>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (is_anagram)
+      [03] LOAD_NAME 0 (is_anagram)
+      [04] LOAD_CONST 1 ('anagram')
+      [05] LOAD_CONST 2 ('nagaram')
+      [06] CALL 2
+      [07] LOAD_CONST 3 (True)
+      [08] COMPARE_OP is
+      [09] ASSERT_TRUE
+      [10] LOAD_NAME 0 (is_anagram)
+      [11] LOAD_CONST 4 ('rat')
+      [12] LOAD_CONST 5 ('car')
+      [13] CALL 2
+      [14] LOAD_CONST 6 (False)
+      [15] COMPARE_OP is
+      [16] ASSERT_TRUE
+      [17] RETURN_CONST None
+    unsupported: []
+    - scope: function is_anagram
+      fully_supported: True
+      const_pool: []
+      name_pool: ['sorted']
+      local_pool: ['a', 'b']
+      instructions:
+        [00] LOAD_NAME 0 (sorted)
+        [01] LOAD_FAST 0 (a)
+        [02] CALL 1
+        [03] LOAD_NAME 0 (sorted)
+        [04] LOAD_FAST 1 (b)
+        [05] CALL 1
+        [06] COMPARE_OP ==
+        [07] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object is_anagram at 0x1031e8c30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_anagram.py", line 1>)
+  1           LOAD_CONST               0 (<code object is_anagram at 0x100ea9530, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_anagram.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (is_anagram)
 
@@ -39,7 +100,7 @@ structure:
               RAISE_VARARGS            1
       L2:     RETURN_CONST             7 (None)
 
-Disassembly of <code object is_anagram at 0x1031e8c30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_anagram.py", line 1>:
+Disassembly of <code object is_anagram at 0x100ea9530, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_anagram.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_GLOBAL              1 (sorted + NULL)

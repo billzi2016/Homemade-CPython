@@ -8,6 +8,53 @@ structure:
   - Assert: next(items) == 10
   - Assert: next(items) == 20
   - Assert: next(items) == 30
+ir:
+  - AssignIR: items = iter([10, 20, 30])
+  - AssertIR: next(items) == 10
+  - AssertIR: next(items) == 20
+  - AssertIR: next(items) == 30
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['iter', 'items', 'next']
+    cellvars: []
+    freevars: []
+    consts: ['(10, 20, 30)', '10', '20', '30', 'None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['10', '20', '30']
+    name_pool: ['iter', 'items', 'next']
+    local_pool: []
+    instructions:
+      [00] LOAD_NAME 0 (iter)
+      [01] LOAD_CONST 0 (10)
+      [02] LOAD_CONST 1 (20)
+      [03] LOAD_CONST 2 (30)
+      [04] BUILD_LIST 3
+      [05] CALL 1
+      [06] STORE_NAME 1 (items)
+      [07] LOAD_NAME 2 (next)
+      [08] LOAD_NAME 1 (items)
+      [09] CALL 1
+      [10] LOAD_CONST 0 (10)
+      [11] COMPARE_OP ==
+      [12] ASSERT_TRUE
+      [13] LOAD_NAME 2 (next)
+      [14] LOAD_NAME 1 (items)
+      [15] CALL 1
+      [16] LOAD_CONST 1 (20)
+      [17] COMPARE_OP ==
+      [18] ASSERT_TRUE
+      [19] LOAD_NAME 2 (next)
+      [20] LOAD_NAME 1 (items)
+      [21] CALL 1
+      [22] LOAD_CONST 2 (30)
+      [23] COMPARE_OP ==
+      [24] ASSERT_TRUE
+      [25] RETURN_CONST None
+    unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0

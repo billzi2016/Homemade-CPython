@@ -22,17 +22,177 @@ structure:
     - Return: result
   - Assign: answer = sorted((sorted(item) for item in combination_sum([2, 3, 6, 7], 7)))
   - Assert: answer == [[2, 2, 3], [7]]
+ir:
+  - FunctionIR: combination_sum(candidates, target)
+    - AssignIR: result = []
+    - AssignIR: candidates = sorted(candidates)
+    - FunctionIR: backtrack(start, remain, path)
+      - IfIR: remain == 0
+        - ExprIR: result.append(path[:])
+        - ReturnIR: None
+      - ForIR: index in range(start, len(candidates))
+        - AssignIR: value = candidates[index]
+        - IfIR: value > remain
+          - BreakIR: break
+        - ExprIR: path.append(value)
+        - ExprIR: backtrack(index, remain - value, path)
+        - ExprIR: path.pop()
+    - ExprIR: backtrack(0, target, [])
+    - ReturnIR: result
+  - AssignIR: answer = sorted((sorted(item) for item in combination_sum([2, 3, 6, 7], 7)))
+  - AssertIR: answer == [[2, 2, 3], [7]]
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['combination_sum', 'sorted', 'answer']
+    cellvars: []
+    freevars: []
+    consts: ['<code combination_sum>', '<code <genexpr>>', '(2, 3, 6, 7)', '7', '(2, 2, 3)', 'None']
+    - scope: function combination_sum
+      args: argcount=2, posonly=0, kwonly=0
+      varnames: ['candidates', 'target']
+      names: ['sorted']
+      cellvars: ['candidates', 'backtrack', 'result']
+      freevars: []
+      consts: ['None', '<code backtrack>', '0']
+      - scope: function backtrack
+        args: argcount=3, posonly=0, kwonly=0
+        varnames: ['start', 'remain', 'path', 'index', 'value']
+        names: ['append', 'range', 'len', 'pop']
+        cellvars: []
+        freevars: ['backtrack', 'candidates', 'result']
+        consts: ['None', '0']
+    - scope: genexpr <genexpr>
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['.0', 'item']
+      names: ['sorted']
+      cellvars: []
+      freevars: []
+      consts: ['None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: False
+    const_pool: ['<scope combination_sum>', '2', '3', '7']
+    name_pool: ['combination_sum', 'sorted', 'answer']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope combination_sum>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (combination_sum)
+      [03] LOAD_NAME 1 (sorted)
+      [04] LOAD_NAME 2 (answer)
+      [05] LOAD_CONST 1 (2)
+      [06] LOAD_CONST 1 (2)
+      [07] LOAD_CONST 2 (3)
+      [08] BUILD_LIST 3
+      [09] LOAD_CONST 3 (7)
+      [10] BUILD_LIST 1
+      [11] BUILD_LIST 2
+      [12] COMPARE_OP ==
+      [13] ASSERT_TRUE
+      [14] RETURN_CONST None
+    unsupported:
+      - line 21: generator expression not yet supported in experimental compiler
+    - scope: function combination_sum
+      fully_supported: True
+      const_pool: ['<scope backtrack>', '0']
+      name_pool: ['sorted', 'backtrack']
+      local_pool: ['candidates', 'target', 'result']
+      instructions:
+        [00] BUILD_LIST 0
+        [01] STORE_FAST 2 (result)
+        [02] LOAD_NAME 0 (sorted)
+        [03] LOAD_FAST 0 (candidates)
+        [04] CALL 1
+        [05] STORE_FAST 0 (candidates)
+        [06] LOAD_CONST 0 (<scope backtrack>)
+        [07] MAKE_FUNCTION
+        [08] STORE_NAME 1 (backtrack)
+        [09] LOAD_NAME 1 (backtrack)
+        [10] LOAD_CONST 1 (0)
+        [11] LOAD_FAST 1 (target)
+        [12] BUILD_LIST 0
+        [13] CALL 3
+        [14] POP_TOP
+        [15] LOAD_FAST 2 (result)
+        [16] RETURN_VALUE
+      unsupported: []
+      - scope: function backtrack
+        fully_supported: True
+        const_pool: ['0']
+        name_pool: ['result', 'append', 'range', 'len', 'candidates', 'backtrack', 'pop']
+        local_pool: ['start', 'remain', 'path', 'index', 'value']
+        instructions:
+          [00] LOAD_FAST 1 (remain)
+          [01] LOAD_CONST 0 (0)
+          [02] COMPARE_OP ==
+          [03] POP_JUMP_IF_FALSE if_else_0
+          [04] LOAD_NAME 0 (result)
+          [05] LOAD_ATTR 1 (append)
+          [06] LOAD_FAST 2 (path)
+          [07] BUILD_SLICE 0
+          [08] BINARY_SUBSCR
+          [09] CALL 1
+          [10] POP_TOP
+          [11] RETURN_CONST None
+          [12] JUMP_FORWARD if_end_1
+          [13] LABEL if_else_0
+          [14] LABEL if_end_1
+          [15] LOAD_NAME 2 (range)
+          [16] LOAD_FAST 0 (start)
+          [17] LOAD_NAME 3 (len)
+          [18] LOAD_NAME 4 (candidates)
+          [19] CALL 1
+          [20] CALL 2
+          [21] GET_ITER
+          [22] LABEL for_loop_2
+          [23] FOR_ITER for_end_3
+          [24] STORE_FAST 3 (index)
+          [25] LOAD_NAME 4 (candidates)
+          [26] LOAD_FAST 3 (index)
+          [27] BINARY_SUBSCR
+          [28] STORE_FAST 4 (value)
+          [29] LOAD_FAST 4 (value)
+          [30] LOAD_FAST 1 (remain)
+          [31] COMPARE_OP >
+          [32] POP_JUMP_IF_FALSE if_else_4
+          [33] JUMP_FORWARD for_end_3
+          [34] JUMP_FORWARD if_end_5
+          [35] LABEL if_else_4
+          [36] LABEL if_end_5
+          [37] LOAD_FAST 2 (path)
+          [38] LOAD_ATTR 1 (append)
+          [39] LOAD_FAST 4 (value)
+          [40] CALL 1
+          [41] POP_TOP
+          [42] LOAD_NAME 5 (backtrack)
+          [43] LOAD_FAST 3 (index)
+          [44] LOAD_FAST 1 (remain)
+          [45] LOAD_FAST 4 (value)
+          [46] BINARY_OP SUBTRACT
+          [47] LOAD_FAST 2 (path)
+          [48] CALL 3
+          [49] POP_TOP
+          [50] LOAD_FAST 2 (path)
+          [51] LOAD_ATTR 6 (pop)
+          [52] CALL 0
+          [53] POP_TOP
+          [54] JUMP_BACKWARD for_loop_2
+          [55] LABEL for_end_3
+          [56] RETURN_CONST None
+        unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object combination_sum at 0x103183bd0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_combination_sum.py", line 1>)
+  1           LOAD_CONST               0 (<code object combination_sum at 0x100e47870, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_combination_sum.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (combination_sum)
 
  21           LOAD_NAME                1 (sorted)
               PUSH_NULL
-              LOAD_CONST               1 (<code object <genexpr> at 0x1031e9530, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_combination_sum.py", line 21>)
+              LOAD_CONST               1 (<code object <genexpr> at 0x100ea9e30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_combination_sum.py", line 21>)
               MAKE_FUNCTION
               LOAD_NAME                0 (combination_sum)
               PUSH_NULL
@@ -59,7 +219,7 @@ structure:
               RAISE_VARARGS            1
       L1:     RETURN_CONST             5 (None)
 
-Disassembly of <code object combination_sum at 0x103183bd0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_combination_sum.py", line 1>:
+Disassembly of <code object combination_sum at 0x100e47870, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_combination_sum.py", line 1>:
   --           MAKE_CELL                0 (candidates)
                MAKE_CELL                2 (backtrack)
                MAKE_CELL                3 (result)
@@ -78,7 +238,7 @@ Disassembly of <code object combination_sum at 0x103183bd0, file "/Users/bizi/De
                LOAD_FAST                0 (candidates)
                LOAD_FAST                3 (result)
                BUILD_TUPLE              3
-               LOAD_CONST               1 (<code object backtrack at 0x10310ac10, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_combination_sum.py", line 5>)
+               LOAD_CONST               1 (<code object backtrack at 0x100dcf120, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_combination_sum.py", line 5>)
                MAKE_FUNCTION
                SET_FUNCTION_ATTRIBUTE   8 (closure)
                STORE_DEREF              2 (backtrack)
@@ -94,7 +254,7 @@ Disassembly of <code object combination_sum at 0x103183bd0, file "/Users/bizi/De
   18           LOAD_DEREF               3 (result)
                RETURN_VALUE
 
-Disassembly of <code object backtrack at 0x10310ac10, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_combination_sum.py", line 5>:
+Disassembly of <code object backtrack at 0x100dcf120, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_combination_sum.py", line 5>:
   --           COPY_FREE_VARS           3
 
    5           RESUME                   0
@@ -162,7 +322,7 @@ Disassembly of <code object backtrack at 0x10310ac10, file "/Users/bizi/Desktop/
                POP_TOP
                RETURN_CONST             0 (None)
 
-Disassembly of <code object <genexpr> at 0x1031e9530, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_combination_sum.py", line 21>:
+Disassembly of <code object <genexpr> at 0x100ea9e30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_combination_sum.py", line 21>:
   21           RETURN_GENERATOR
                POP_TOP
        L1:     RESUME                   0

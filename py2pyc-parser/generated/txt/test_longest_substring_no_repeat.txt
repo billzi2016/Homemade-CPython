@@ -17,11 +17,128 @@ structure:
   - Assert: length_of_longest_substring('abcabcbb') == 3
   - Assert: length_of_longest_substring('bbbbb') == 1
   - Assert: length_of_longest_substring('pwwkew') == 3
+ir:
+  - FunctionIR: length_of_longest_substring(text)
+    - AssignIR: last_index = {}
+    - AssignIR: left = 0
+    - AssignIR: best = 0
+    - ForIR: (right, ch) in enumerate(text)
+      - IfIR: ch in last_index and last_index[ch] >= left
+        - AssignIR: left = last_index[ch] + 1
+      - AssignIR: last_index[ch] = right
+      - AssignIR: best = max(best, right - left + 1)
+    - ReturnIR: best
+  - AssertIR: length_of_longest_substring('abcabcbb') == 3
+  - AssertIR: length_of_longest_substring('bbbbb') == 1
+  - AssertIR: length_of_longest_substring('pwwkew') == 3
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['length_of_longest_substring']
+    cellvars: []
+    freevars: []
+    consts: ['<code length_of_longest_substring>', "'abcabcbb'", '3', "'bbbbb'", '1', "'pwwkew'", 'None']
+    - scope: function length_of_longest_substring
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['text', 'last_index', 'left', 'best', 'right', 'ch']
+      names: ['enumerate', 'max']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0', '1']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope length_of_longest_substring>', "'abcabcbb'", '3', "'bbbbb'", '1', "'pwwkew'"]
+    name_pool: ['length_of_longest_substring']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope length_of_longest_substring>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (length_of_longest_substring)
+      [03] LOAD_NAME 0 (length_of_longest_substring)
+      [04] LOAD_CONST 1 ('abcabcbb')
+      [05] CALL 1
+      [06] LOAD_CONST 2 (3)
+      [07] COMPARE_OP ==
+      [08] ASSERT_TRUE
+      [09] LOAD_NAME 0 (length_of_longest_substring)
+      [10] LOAD_CONST 3 ('bbbbb')
+      [11] CALL 1
+      [12] LOAD_CONST 4 (1)
+      [13] COMPARE_OP ==
+      [14] ASSERT_TRUE
+      [15] LOAD_NAME 0 (length_of_longest_substring)
+      [16] LOAD_CONST 5 ('pwwkew')
+      [17] CALL 1
+      [18] LOAD_CONST 2 (3)
+      [19] COMPARE_OP ==
+      [20] ASSERT_TRUE
+      [21] RETURN_CONST None
+    unsupported: []
+    - scope: function length_of_longest_substring
+      fully_supported: True
+      const_pool: ['0', '1']
+      name_pool: ['enumerate', 'max']
+      local_pool: ['text', 'last_index', 'left', 'best', 'right', 'ch']
+      instructions:
+        [00] BUILD_MAP 0
+        [01] STORE_FAST 1 (last_index)
+        [02] LOAD_CONST 0 (0)
+        [03] STORE_FAST 2 (left)
+        [04] LOAD_CONST 0 (0)
+        [05] STORE_FAST 3 (best)
+        [06] LOAD_NAME 0 (enumerate)
+        [07] LOAD_FAST 0 (text)
+        [08] CALL 1
+        [09] GET_ITER
+        [10] LABEL for_loop_0
+        [11] FOR_ITER for_end_1
+        [12] UNPACK_SEQUENCE 2
+        [13] STORE_FAST 4 (right)
+        [14] STORE_FAST 5 (ch)
+        [15] LOAD_FAST 5 (ch)
+        [16] LOAD_FAST 1 (last_index)
+        [17] COMPARE_OP in
+        [18] LOAD_FAST 1 (last_index)
+        [19] LOAD_FAST 5 (ch)
+        [20] BINARY_SUBSCR
+        [21] LOAD_FAST 2 (left)
+        [22] COMPARE_OP >=
+        [23] BOOL_OP AND
+        [24] POP_JUMP_IF_FALSE if_else_2
+        [25] LOAD_FAST 1 (last_index)
+        [26] LOAD_FAST 5 (ch)
+        [27] BINARY_SUBSCR
+        [28] LOAD_CONST 1 (1)
+        [29] BINARY_OP ADD
+        [30] STORE_FAST 2 (left)
+        [31] JUMP_FORWARD if_end_3
+        [32] LABEL if_else_2
+        [33] LABEL if_end_3
+        [34] LOAD_FAST 4 (right)
+        [35] LOAD_FAST 1 (last_index)
+        [36] LOAD_FAST 5 (ch)
+        [37] STORE_SUBSCR
+        [38] LOAD_NAME 1 (max)
+        [39] LOAD_FAST 3 (best)
+        [40] LOAD_FAST 4 (right)
+        [41] LOAD_FAST 2 (left)
+        [42] BINARY_OP SUBTRACT
+        [43] LOAD_CONST 1 (1)
+        [44] BINARY_OP ADD
+        [45] CALL 2
+        [46] STORE_FAST 3 (best)
+        [47] JUMP_BACKWARD for_loop_0
+        [48] LABEL for_end_1
+        [49] LOAD_FAST 3 (best)
+        [50] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object length_of_longest_substring at 0x103254df0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_longest_substring_no_repeat.py", line 1>)
+  1           LOAD_CONST               0 (<code object length_of_longest_substring at 0x100f294d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_longest_substring_no_repeat.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (length_of_longest_substring)
 
@@ -56,7 +173,7 @@ structure:
               RAISE_VARARGS            1
       L3:     RETURN_CONST             6 (None)
 
-Disassembly of <code object length_of_longest_substring at 0x103254df0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_longest_substring_no_repeat.py", line 1>:
+Disassembly of <code object length_of_longest_substring at 0x100f294d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_longest_substring_no_repeat.py", line 1>:
   1           RESUME                   0
 
   2           BUILD_MAP                0

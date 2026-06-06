@@ -16,11 +16,79 @@ structure:
       - Assign: raised = True
   - Assert: parse_positive(5) == 5
   - Assert: raised is True
+ir:
+  - FunctionIR: parse_positive(value)
+    - IfIR: value < 0
+      - RawIR[Raise]: raise ValueError('negative')
+    - ReturnIR: value
+  - TryIR: try
+    - TryBodyIR: try
+      - ExprIR: parse_positive(-1)
+      - AssignIR: raised = False
+    - ExceptHandlerIR: except ValueError
+      - AssignIR: raised = True
+  - AssertIR: parse_positive(5) == 5
+  - AssertIR: raised is True
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['parse_positive', 'raised', 'ValueError']
+    cellvars: []
+    freevars: []
+    consts: ['<code parse_positive>', '-1', 'False', 'True', '5', 'None']
+    - scope: function parse_positive
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['value']
+      names: ['ValueError']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0', "'negative'"]
+experimental_compile:
+  - scope: module <module>
+    fully_supported: False
+    const_pool: ['<scope parse_positive>', '5', 'True']
+    name_pool: ['parse_positive', 'raised']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope parse_positive>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (parse_positive)
+      [03] LOAD_NAME 0 (parse_positive)
+      [04] LOAD_CONST 1 (5)
+      [05] CALL 1
+      [06] LOAD_CONST 1 (5)
+      [07] COMPARE_OP ==
+      [08] ASSERT_TRUE
+      [09] LOAD_NAME 1 (raised)
+      [10] LOAD_CONST 2 (True)
+      [11] COMPARE_OP is
+      [12] ASSERT_TRUE
+      [13] RETURN_CONST None
+    unsupported:
+      - line 7: unsupported statement: Try
+    - scope: function parse_positive
+      fully_supported: False
+      const_pool: ['0']
+      name_pool: []
+      local_pool: ['value']
+      instructions:
+        [00] LOAD_FAST 0 (value)
+        [01] LOAD_CONST 0 (0)
+        [02] COMPARE_OP <
+        [03] POP_JUMP_IF_FALSE if_else_0
+        [04] JUMP_FORWARD if_end_1
+        [05] LABEL if_else_0
+        [06] LABEL if_end_1
+        [07] LOAD_FAST 0 (value)
+        [08] RETURN_VALUE
+      unsupported:
+        - line 3: unsupported statement: Raise
 
 ========== DISASSEMBLY ==========
    0           RESUME                   0
 
-   1           LOAD_CONST               0 (<code object parse_positive at 0x1031c35a0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_raise_and_catch.py", line 1>)
+   1           LOAD_CONST               0 (<code object parse_positive at 0x100e6f3c0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_raise_and_catch.py", line 1>)
                MAKE_FUNCTION
                STORE_NAME               0 (parse_positive)
 
@@ -75,7 +143,7 @@ ExceptionTable:
   L5 to L6 -> L8 [1] lasti
   L7 to L8 -> L8 [1] lasti
 
-Disassembly of <code object parse_positive at 0x1031c35a0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_raise_and_catch.py", line 1>:
+Disassembly of <code object parse_positive at 0x100e6f3c0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_raise_and_catch.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_FAST                0 (value)

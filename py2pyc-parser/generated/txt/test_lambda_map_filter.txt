@@ -9,6 +9,72 @@ structure:
   - Assign: odds = list(filter(lambda x: x % 2 == 1, nums))
   - Assert: doubled == [2, 4, 6, 8, 10]
   - Assert: odds == [1, 3, 5]
+ir:
+  - AssignIR: nums = [1, 2, 3, 4, 5]
+  - AssignIR: doubled = list(map(lambda x: x * 2, nums))
+  - AssignIR: odds = list(filter(lambda x: x % 2 == 1, nums))
+  - AssertIR: doubled == [2, 4, 6, 8, 10]
+  - AssertIR: odds == [1, 3, 5]
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['nums', 'list', 'map', 'doubled', 'filter', 'odds']
+    cellvars: []
+    freevars: []
+    consts: ['(1, 2, 3, 4, 5)', '<code <lambda>>', '<code <lambda>>', '(2, 4, 6, 8, 10)', '(1, 3, 5)', 'None']
+    - scope: lambda <lambda>
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['x']
+      names: []
+      cellvars: []
+      freevars: []
+      consts: ['None', '2']
+    - scope: lambda <lambda>
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['x']
+      names: []
+      cellvars: []
+      freevars: []
+      consts: ['None', '2', '1']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: False
+    const_pool: ['1', '2', '3', '4', '5', '6', '8', '10']
+    name_pool: ['nums', 'list', 'map', 'filter', 'doubled', 'odds']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (1)
+      [01] LOAD_CONST 1 (2)
+      [02] LOAD_CONST 2 (3)
+      [03] LOAD_CONST 3 (4)
+      [04] LOAD_CONST 4 (5)
+      [05] BUILD_LIST 5
+      [06] STORE_NAME 0 (nums)
+      [07] LOAD_NAME 1 (list)
+      [08] LOAD_NAME 2 (map)
+      [09] LOAD_NAME 1 (list)
+      [10] LOAD_NAME 3 (filter)
+      [11] LOAD_NAME 4 (doubled)
+      [12] LOAD_CONST 1 (2)
+      [13] LOAD_CONST 3 (4)
+      [14] LOAD_CONST 5 (6)
+      [15] LOAD_CONST 6 (8)
+      [16] LOAD_CONST 7 (10)
+      [17] BUILD_LIST 5
+      [18] COMPARE_OP ==
+      [19] ASSERT_TRUE
+      [20] LOAD_NAME 5 (odds)
+      [21] LOAD_CONST 0 (1)
+      [22] LOAD_CONST 2 (3)
+      [23] LOAD_CONST 4 (5)
+      [24] BUILD_LIST 3
+      [25] COMPARE_OP ==
+      [26] ASSERT_TRUE
+      [27] RETURN_CONST None
+    unsupported:
+      - line 2: lambda not yet supported in experimental compiler
+      - line 3: lambda not yet supported in experimental compiler
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
@@ -22,7 +88,7 @@ structure:
               PUSH_NULL
               LOAD_NAME                2 (map)
               PUSH_NULL
-              LOAD_CONST               1 (<code object <lambda> at 0x102fd0ff0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_lambda_map_filter.py", line 2>)
+              LOAD_CONST               1 (<code object <lambda> at 0x100ecf210, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_lambda_map_filter.py", line 2>)
               MAKE_FUNCTION
               LOAD_NAME                0 (nums)
               CALL                     2
@@ -33,7 +99,7 @@ structure:
               PUSH_NULL
               LOAD_NAME                4 (filter)
               PUSH_NULL
-              LOAD_CONST               2 (<code object <lambda> at 0x103208b90, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_lambda_map_filter.py", line 3>)
+              LOAD_CONST               2 (<code object <lambda> at 0x100ecf910, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_lambda_map_filter.py", line 3>)
               MAKE_FUNCTION
               LOAD_NAME                0 (nums)
               CALL                     2
@@ -59,14 +125,14 @@ structure:
               RAISE_VARARGS            1
       L2:     RETURN_CONST             5 (None)
 
-Disassembly of <code object <lambda> at 0x102fd0ff0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_lambda_map_filter.py", line 2>:
+Disassembly of <code object <lambda> at 0x100ecf210, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_lambda_map_filter.py", line 2>:
   2           RESUME                   0
               LOAD_FAST                0 (x)
               LOAD_CONST               1 (2)
               BINARY_OP                5 (*)
               RETURN_VALUE
 
-Disassembly of <code object <lambda> at 0x103208b90, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_lambda_map_filter.py", line 3>:
+Disassembly of <code object <lambda> at 0x100ecf910, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_lambda_map_filter.py", line 3>:
   3           RESUME                   0
               LOAD_FAST                0 (x)
               LOAD_CONST               1 (2)

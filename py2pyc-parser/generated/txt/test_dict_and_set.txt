@@ -12,6 +12,82 @@ structure:
   - Assert: data['a'] == 5
   - Assert: keys == {'a', 'b', 'c'}
   - Assert: values == {2, 3, 5}
+ir:
+  - AssignIR: data = {'a': 1, 'b': 2}
+  - AssignIR: data['c'] = 3
+  - AugAssignIR: data['a'] += 4
+  - AssignIR: keys = set(data.keys())
+  - AssignIR: values = set(data.values())
+  - AssertIR: data['a'] == 5
+  - AssertIR: keys == {'a', 'b', 'c'}
+  - AssertIR: values == {2, 3, 5}
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['data', 'set', 'keys', 'values']
+    cellvars: []
+    freevars: []
+    consts: ['1', '2', "('a', 'b')", '3', "'c'", "'a'", '4', '5', "frozenset({'c', 'a', 'b'})", 'frozenset({2, 3, 5})', 'None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ["'a'", '1', "'b'", '2', '3', "'c'", '4', '5']
+    name_pool: ['data', 'set', 'keys', 'values']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 ('a')
+      [01] LOAD_CONST 1 (1)
+      [02] LOAD_CONST 2 ('b')
+      [03] LOAD_CONST 3 (2)
+      [04] BUILD_MAP 2
+      [05] STORE_NAME 0 (data)
+      [06] LOAD_CONST 4 (3)
+      [07] LOAD_NAME 0 (data)
+      [08] LOAD_CONST 5 ('c')
+      [09] STORE_SUBSCR
+      [10] LOAD_NAME 0 (data)
+      [11] LOAD_CONST 0 ('a')
+      [12] BINARY_SUBSCR
+      [13] LOAD_CONST 6 (4)
+      [14] BINARY_OP ADD
+      [15] LOAD_NAME 0 (data)
+      [16] LOAD_CONST 0 ('a')
+      [17] STORE_SUBSCR
+      [18] LOAD_NAME 1 (set)
+      [19] LOAD_NAME 0 (data)
+      [20] LOAD_ATTR 2 (keys)
+      [21] CALL 0
+      [22] CALL 1
+      [23] STORE_NAME 2 (keys)
+      [24] LOAD_NAME 1 (set)
+      [25] LOAD_NAME 0 (data)
+      [26] LOAD_ATTR 3 (values)
+      [27] CALL 0
+      [28] CALL 1
+      [29] STORE_NAME 3 (values)
+      [30] LOAD_NAME 0 (data)
+      [31] LOAD_CONST 0 ('a')
+      [32] BINARY_SUBSCR
+      [33] LOAD_CONST 7 (5)
+      [34] COMPARE_OP ==
+      [35] ASSERT_TRUE
+      [36] LOAD_NAME 2 (keys)
+      [37] LOAD_CONST 0 ('a')
+      [38] LOAD_CONST 2 ('b')
+      [39] LOAD_CONST 5 ('c')
+      [40] BUILD_SET 3
+      [41] COMPARE_OP ==
+      [42] ASSERT_TRUE
+      [43] LOAD_NAME 3 (values)
+      [44] LOAD_CONST 3 (2)
+      [45] LOAD_CONST 4 (3)
+      [46] LOAD_CONST 7 (5)
+      [47] BUILD_SET 3
+      [48] COMPARE_OP ==
+      [49] ASSERT_TRUE
+      [50] RETURN_CONST None
+    unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
@@ -65,7 +141,7 @@ structure:
 
   9   L1:     LOAD_NAME                2 (keys)
               BUILD_SET                0
-              LOAD_CONST               8 (frozenset({'b', 'a', 'c'}))
+              LOAD_CONST               8 (frozenset({'c', 'a', 'b'}))
               SET_UPDATE               1
               COMPARE_OP              88 (bool(==))
               POP_JUMP_IF_TRUE         2 (to L2)

@@ -13,11 +13,118 @@ structure:
   - Assign: result = group_anagrams(['eat', 'tea', 'tan', 'ate', 'nat', 'bat'])
   - Assign: normalized = sorted((sorted(group) for group in result))
   - Assert: normalized == [['ate', 'eat', 'tea'], ['bat'], ['nat', 'tan']]
+ir:
+  - FunctionIR: group_anagrams(words)
+    - AssignIR: groups = {}
+    - ForIR: word in words
+      - AssignIR: key = ''.join(sorted(word))
+      - ExprIR: groups.setdefault(key, []).append(word)
+    - ReturnIR: list(groups.values())
+  - AssignIR: result = group_anagrams(['eat', 'tea', 'tan', 'ate', 'nat', 'bat'])
+  - AssignIR: normalized = sorted((sorted(group) for group in result))
+  - AssertIR: normalized == [['ate', 'eat', 'tea'], ['bat'], ['nat', 'tan']]
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['group_anagrams', 'result', 'sorted', 'normalized']
+    cellvars: []
+    freevars: []
+    consts: ['<code group_anagrams>', "('eat', 'tea', 'tan', 'ate', 'nat', 'bat')", '<code <genexpr>>', "('ate', 'eat', 'tea')", "'bat'", "'nat'", "'tan'", 'None']
+    - scope: function group_anagrams
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['words', 'groups', 'word', 'key']
+      names: ['join', 'sorted', 'setdefault', 'append', 'list', 'values']
+      cellvars: []
+      freevars: []
+      consts: ['None', "''"]
+    - scope: genexpr <genexpr>
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['.0', 'group']
+      names: ['sorted']
+      cellvars: []
+      freevars: []
+      consts: ['None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: False
+    const_pool: ['<scope group_anagrams>', "'eat'", "'tea'", "'tan'", "'ate'", "'nat'", "'bat'"]
+    name_pool: ['group_anagrams', 'result', 'sorted', 'normalized']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope group_anagrams>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (group_anagrams)
+      [03] LOAD_NAME 0 (group_anagrams)
+      [04] LOAD_CONST 1 ('eat')
+      [05] LOAD_CONST 2 ('tea')
+      [06] LOAD_CONST 3 ('tan')
+      [07] LOAD_CONST 4 ('ate')
+      [08] LOAD_CONST 5 ('nat')
+      [09] LOAD_CONST 6 ('bat')
+      [10] BUILD_LIST 6
+      [11] CALL 1
+      [12] STORE_NAME 1 (result)
+      [13] LOAD_NAME 2 (sorted)
+      [14] LOAD_NAME 3 (normalized)
+      [15] LOAD_CONST 4 ('ate')
+      [16] LOAD_CONST 1 ('eat')
+      [17] LOAD_CONST 2 ('tea')
+      [18] BUILD_LIST 3
+      [19] LOAD_CONST 6 ('bat')
+      [20] BUILD_LIST 1
+      [21] LOAD_CONST 5 ('nat')
+      [22] LOAD_CONST 3 ('tan')
+      [23] BUILD_LIST 2
+      [24] BUILD_LIST 3
+      [25] COMPARE_OP ==
+      [26] ASSERT_TRUE
+      [27] RETURN_CONST None
+    unsupported:
+      - line 10: generator expression not yet supported in experimental compiler
+    - scope: function group_anagrams
+      fully_supported: True
+      const_pool: ["''"]
+      name_pool: ['join', 'sorted', 'setdefault', 'append', 'list', 'values']
+      local_pool: ['words', 'groups', 'word', 'key']
+      instructions:
+        [00] BUILD_MAP 0
+        [01] STORE_FAST 1 (groups)
+        [02] LOAD_FAST 0 (words)
+        [03] GET_ITER
+        [04] LABEL for_loop_0
+        [05] FOR_ITER for_end_1
+        [06] STORE_FAST 2 (word)
+        [07] LOAD_CONST 0 ('')
+        [08] LOAD_ATTR 0 (join)
+        [09] LOAD_NAME 1 (sorted)
+        [10] LOAD_FAST 2 (word)
+        [11] CALL 1
+        [12] CALL 1
+        [13] STORE_FAST 3 (key)
+        [14] LOAD_FAST 1 (groups)
+        [15] LOAD_ATTR 2 (setdefault)
+        [16] LOAD_FAST 3 (key)
+        [17] BUILD_LIST 0
+        [18] CALL 2
+        [19] LOAD_ATTR 3 (append)
+        [20] LOAD_FAST 2 (word)
+        [21] CALL 1
+        [22] POP_TOP
+        [23] JUMP_BACKWARD for_loop_0
+        [24] LABEL for_end_1
+        [25] LOAD_NAME 4 (list)
+        [26] LOAD_FAST 1 (groups)
+        [27] LOAD_ATTR 5 (values)
+        [28] CALL 0
+        [29] CALL 1
+        [30] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object group_anagrams at 0x1031f73c0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_group_anagrams.py", line 1>)
+  1           LOAD_CONST               0 (<code object group_anagrams at 0x100f15ac0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_group_anagrams.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (group_anagrams)
 
@@ -31,7 +138,7 @@ structure:
 
  10           LOAD_NAME                2 (sorted)
               PUSH_NULL
-              LOAD_CONST               2 (<code object <genexpr> at 0x1031e9630, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_group_anagrams.py", line 10>)
+              LOAD_CONST               2 (<code object <genexpr> at 0x100ea9f30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_group_anagrams.py", line 10>)
               MAKE_FUNCTION
               LOAD_NAME                1 (result)
               GET_ITER
@@ -55,7 +162,7 @@ structure:
               RAISE_VARARGS            1
       L1:     RETURN_CONST             7 (None)
 
-Disassembly of <code object group_anagrams at 0x1031f73c0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_group_anagrams.py", line 1>:
+Disassembly of <code object group_anagrams at 0x100f15ac0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_group_anagrams.py", line 1>:
   1           RESUME                   0
 
   2           BUILD_MAP                0
@@ -95,7 +202,7 @@ Disassembly of <code object group_anagrams at 0x1031f73c0, file "/Users/bizi/Des
               CALL                     1
               RETURN_VALUE
 
-Disassembly of <code object <genexpr> at 0x1031e9630, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_group_anagrams.py", line 10>:
+Disassembly of <code object <genexpr> at 0x100ea9f30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_group_anagrams.py", line 10>:
   10           RETURN_GENERATOR
                POP_TOP
        L1:     RESUME                   0

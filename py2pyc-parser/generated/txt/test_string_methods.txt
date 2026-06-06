@@ -9,6 +9,57 @@ structure:
   - Assert: text.upper() == '  HELLO WORLD  '
   - Assert: 'world' in text
   - Assert: text.replace('world', 'python').strip() == 'hello python'
+ir:
+  - AssignIR: text = '  hello world  '
+  - AssertIR: text.strip() == 'hello world'
+  - AssertIR: text.upper() == '  HELLO WORLD  '
+  - AssertIR: 'world' in text
+  - AssertIR: text.replace('world', 'python').strip() == 'hello python'
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['text', 'strip', 'upper', 'replace']
+    cellvars: []
+    freevars: []
+    consts: ["'  hello world  '", "'hello world'", "'  HELLO WORLD  '", "'world'", "'python'", "'hello python'", 'None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ["'  hello world  '", "'hello world'", "'  HELLO WORLD  '", "'world'", "'python'", "'hello python'"]
+    name_pool: ['text', 'strip', 'upper', 'replace']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 ('  hello world  ')
+      [01] STORE_NAME 0 (text)
+      [02] LOAD_NAME 0 (text)
+      [03] LOAD_ATTR 1 (strip)
+      [04] CALL 0
+      [05] LOAD_CONST 1 ('hello world')
+      [06] COMPARE_OP ==
+      [07] ASSERT_TRUE
+      [08] LOAD_NAME 0 (text)
+      [09] LOAD_ATTR 2 (upper)
+      [10] CALL 0
+      [11] LOAD_CONST 2 ('  HELLO WORLD  ')
+      [12] COMPARE_OP ==
+      [13] ASSERT_TRUE
+      [14] LOAD_CONST 3 ('world')
+      [15] LOAD_NAME 0 (text)
+      [16] COMPARE_OP in
+      [17] ASSERT_TRUE
+      [18] LOAD_NAME 0 (text)
+      [19] LOAD_ATTR 3 (replace)
+      [20] LOAD_CONST 3 ('world')
+      [21] LOAD_CONST 4 ('python')
+      [22] CALL 2
+      [23] LOAD_ATTR 1 (strip)
+      [24] CALL 0
+      [25] LOAD_CONST 5 ('hello python')
+      [26] COMPARE_OP ==
+      [27] ASSERT_TRUE
+      [28] RETURN_CONST None
+    unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0

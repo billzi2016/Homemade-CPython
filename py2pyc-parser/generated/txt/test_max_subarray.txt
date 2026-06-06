@@ -13,11 +13,113 @@ structure:
     - Return: best
   - Assert: max_subarray([-2, 1, -3, 4, -1, 2, 1, -5, 4]) == 6
   - Assert: max_subarray([1]) == 1
+ir:
+  - FunctionIR: max_subarray(nums)
+    - AssignIR: best = nums[0]
+    - AssignIR: current = nums[0]
+    - ForIR: value in nums[1:]
+      - AssignIR: current = max(value, current + value)
+      - AssignIR: best = max(best, current)
+    - ReturnIR: best
+  - AssertIR: max_subarray([-2, 1, -3, 4, -1, 2, 1, -5, 4]) == 6
+  - AssertIR: max_subarray([1]) == 1
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['max_subarray']
+    cellvars: []
+    freevars: []
+    consts: ['<code max_subarray>', '(-2, 1, -3, 4, -1, 2, 1, -5, 4)', '6', '1', 'None']
+    - scope: function max_subarray
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['nums', 'best', 'current', 'value']
+      names: ['max']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0', '1']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope max_subarray>', '2', '1', '3', '4', '5', '6']
+    name_pool: ['max_subarray']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope max_subarray>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (max_subarray)
+      [03] LOAD_NAME 0 (max_subarray)
+      [04] LOAD_CONST 1 (2)
+      [05] UNARY_NEGATIVE
+      [06] LOAD_CONST 2 (1)
+      [07] LOAD_CONST 3 (3)
+      [08] UNARY_NEGATIVE
+      [09] LOAD_CONST 4 (4)
+      [10] LOAD_CONST 2 (1)
+      [11] UNARY_NEGATIVE
+      [12] LOAD_CONST 1 (2)
+      [13] LOAD_CONST 2 (1)
+      [14] LOAD_CONST 5 (5)
+      [15] UNARY_NEGATIVE
+      [16] LOAD_CONST 4 (4)
+      [17] BUILD_LIST 9
+      [18] CALL 1
+      [19] LOAD_CONST 6 (6)
+      [20] COMPARE_OP ==
+      [21] ASSERT_TRUE
+      [22] LOAD_NAME 0 (max_subarray)
+      [23] LOAD_CONST 2 (1)
+      [24] BUILD_LIST 1
+      [25] CALL 1
+      [26] LOAD_CONST 2 (1)
+      [27] COMPARE_OP ==
+      [28] ASSERT_TRUE
+      [29] RETURN_CONST None
+    unsupported: []
+    - scope: function max_subarray
+      fully_supported: True
+      const_pool: ['0', '1']
+      name_pool: ['max']
+      local_pool: ['nums', 'best', 'current', 'value']
+      instructions:
+        [00] LOAD_FAST 0 (nums)
+        [01] LOAD_CONST 0 (0)
+        [02] BINARY_SUBSCR
+        [03] STORE_FAST 1 (best)
+        [04] LOAD_FAST 0 (nums)
+        [05] LOAD_CONST 0 (0)
+        [06] BINARY_SUBSCR
+        [07] STORE_FAST 2 (current)
+        [08] LOAD_FAST 0 (nums)
+        [09] LOAD_CONST 1 (1)
+        [10] BUILD_SLICE 1
+        [11] BINARY_SUBSCR
+        [12] GET_ITER
+        [13] LABEL for_loop_0
+        [14] FOR_ITER for_end_1
+        [15] STORE_FAST 3 (value)
+        [16] LOAD_NAME 0 (max)
+        [17] LOAD_FAST 3 (value)
+        [18] LOAD_FAST 2 (current)
+        [19] LOAD_FAST 3 (value)
+        [20] BINARY_OP ADD
+        [21] CALL 2
+        [22] STORE_FAST 2 (current)
+        [23] LOAD_NAME 0 (max)
+        [24] LOAD_FAST 1 (best)
+        [25] LOAD_FAST 2 (current)
+        [26] CALL 2
+        [27] STORE_FAST 1 (best)
+        [28] JUMP_BACKWARD for_loop_0
+        [29] LABEL for_end_1
+        [30] LOAD_FAST 1 (best)
+        [31] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object max_subarray at 0x1031d1de0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_max_subarray.py", line 1>)
+  1           LOAD_CONST               0 (<code object max_subarray at 0x100eb23d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_max_subarray.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (max_subarray)
 
@@ -45,7 +147,7 @@ structure:
               RAISE_VARARGS            1
       L2:     RETURN_CONST             4 (None)
 
-Disassembly of <code object max_subarray at 0x1031d1de0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_max_subarray.py", line 1>:
+Disassembly of <code object max_subarray at 0x100eb23d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_max_subarray.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_FAST                0 (nums)

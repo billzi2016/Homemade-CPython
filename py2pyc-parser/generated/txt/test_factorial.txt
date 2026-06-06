@@ -12,11 +12,95 @@ structure:
   - Assert: factorial(1) == 1
   - Assert: factorial(5) == 120
   - Assert: factorial(7) == 5040
+ir:
+  - FunctionIR: factorial(n)
+    - IfIR: n == 0
+      - ReturnIR: 1
+    - ReturnIR: n * factorial(n - 1)
+  - AssertIR: factorial(0) == 1
+  - AssertIR: factorial(1) == 1
+  - AssertIR: factorial(5) == 120
+  - AssertIR: factorial(7) == 5040
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['factorial']
+    cellvars: []
+    freevars: []
+    consts: ['<code factorial>', '0', '1', '5', '120', '7', '5040', 'None']
+    - scope: function factorial
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['n']
+      names: ['factorial']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0', '1']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope factorial>', '0', '1', '5', '120', '7', '5040']
+    name_pool: ['factorial']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope factorial>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (factorial)
+      [03] LOAD_NAME 0 (factorial)
+      [04] LOAD_CONST 1 (0)
+      [05] CALL 1
+      [06] LOAD_CONST 2 (1)
+      [07] COMPARE_OP ==
+      [08] ASSERT_TRUE
+      [09] LOAD_NAME 0 (factorial)
+      [10] LOAD_CONST 2 (1)
+      [11] CALL 1
+      [12] LOAD_CONST 2 (1)
+      [13] COMPARE_OP ==
+      [14] ASSERT_TRUE
+      [15] LOAD_NAME 0 (factorial)
+      [16] LOAD_CONST 3 (5)
+      [17] CALL 1
+      [18] LOAD_CONST 4 (120)
+      [19] COMPARE_OP ==
+      [20] ASSERT_TRUE
+      [21] LOAD_NAME 0 (factorial)
+      [22] LOAD_CONST 5 (7)
+      [23] CALL 1
+      [24] LOAD_CONST 6 (5040)
+      [25] COMPARE_OP ==
+      [26] ASSERT_TRUE
+      [27] RETURN_CONST None
+    unsupported: []
+    - scope: function factorial
+      fully_supported: True
+      const_pool: ['0', '1']
+      name_pool: ['factorial']
+      local_pool: ['n']
+      instructions:
+        [00] LOAD_FAST 0 (n)
+        [01] LOAD_CONST 0 (0)
+        [02] COMPARE_OP ==
+        [03] POP_JUMP_IF_FALSE if_else_0
+        [04] LOAD_CONST 1 (1)
+        [05] RETURN_VALUE
+        [06] JUMP_FORWARD if_end_1
+        [07] LABEL if_else_0
+        [08] LABEL if_end_1
+        [09] LOAD_FAST 0 (n)
+        [10] LOAD_NAME 0 (factorial)
+        [11] LOAD_FAST 0 (n)
+        [12] LOAD_CONST 1 (1)
+        [13] BINARY_OP SUBTRACT
+        [14] CALL 1
+        [15] BINARY_OP MULTIPLY
+        [16] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object factorial at 0x1031e9630, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_factorial.py", line 1>)
+  1           LOAD_CONST               0 (<code object factorial at 0x100ea9f30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_factorial.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (factorial)
 
@@ -61,7 +145,7 @@ structure:
               RAISE_VARARGS            1
       L4:     RETURN_CONST             7 (None)
 
-Disassembly of <code object factorial at 0x1031e9630, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_factorial.py", line 1>:
+Disassembly of <code object factorial at 0x100ea9f30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_factorial.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_FAST                0 (n)

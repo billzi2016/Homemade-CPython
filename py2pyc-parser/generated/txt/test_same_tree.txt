@@ -20,19 +20,174 @@ structure:
   - Assign: tree3 = Node(1, Node(2), Node(4))
   - Assert: is_same_tree(tree1, tree2) is True
   - Assert: is_same_tree(tree1, tree3) is False
+ir:
+  - ClassIR: Node
+    - FunctionIR: __init__(self, value, left, right)
+      - AssignIR: self.value = value
+      - AssignIR: self.left = left
+      - AssignIR: self.right = right
+  - FunctionIR: is_same_tree(a, b)
+    - IfIR: a is None and b is None
+      - ReturnIR: True
+    - IfIR: a is None or b is None
+      - ReturnIR: False
+    - ReturnIR: a.value == b.value and is_same_tree(a.left, b.left) and is_same_tree(a.right, b.right)
+  - AssignIR: tree1 = Node(1, Node(2), Node(3))
+  - AssignIR: tree2 = Node(1, Node(2), Node(3))
+  - AssignIR: tree3 = Node(1, Node(2), Node(4))
+  - AssertIR: is_same_tree(tree1, tree2) is True
+  - AssertIR: is_same_tree(tree1, tree3) is False
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['Node', 'is_same_tree', 'tree1', 'tree2', 'tree3']
+    cellvars: []
+    freevars: []
+    consts: ['<code Node>', "'Node'", '<code is_same_tree>', '1', '2', '3', '4', 'True', 'False', 'None']
+    - scope: function Node
+      args: argcount=0, posonly=0, kwonly=0
+      varnames: []
+      names: ['__name__', '__module__', '__qualname__', '__firstlineno__', '__init__', '__static_attributes__']
+      cellvars: []
+      freevars: []
+      consts: ["'Node'", '1', 'None', '<code __init__>', "('left', 'right', 'value')", '(None, None)']
+      - scope: function __init__
+        args: argcount=4, posonly=0, kwonly=0
+        varnames: ['self', 'value', 'left', 'right']
+        names: ['value', 'left', 'right']
+        cellvars: []
+        freevars: []
+        consts: ['None']
+    - scope: function is_same_tree
+      args: argcount=2, posonly=0, kwonly=0
+      varnames: ['a', 'b']
+      names: ['value', 'is_same_tree', 'left', 'right']
+      cellvars: []
+      freevars: []
+      consts: ['None', 'True', 'False']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: False
+    const_pool: ['<scope is_same_tree>', '1', '2', '3', '4', 'True', 'False']
+    name_pool: ['is_same_tree', 'Node', 'tree1', 'tree2', 'tree3']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope is_same_tree>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (is_same_tree)
+      [03] LOAD_NAME 1 (Node)
+      [04] LOAD_CONST 1 (1)
+      [05] LOAD_NAME 1 (Node)
+      [06] LOAD_CONST 2 (2)
+      [07] CALL 1
+      [08] LOAD_NAME 1 (Node)
+      [09] LOAD_CONST 3 (3)
+      [10] CALL 1
+      [11] CALL 3
+      [12] STORE_NAME 2 (tree1)
+      [13] LOAD_NAME 1 (Node)
+      [14] LOAD_CONST 1 (1)
+      [15] LOAD_NAME 1 (Node)
+      [16] LOAD_CONST 2 (2)
+      [17] CALL 1
+      [18] LOAD_NAME 1 (Node)
+      [19] LOAD_CONST 3 (3)
+      [20] CALL 1
+      [21] CALL 3
+      [22] STORE_NAME 3 (tree2)
+      [23] LOAD_NAME 1 (Node)
+      [24] LOAD_CONST 1 (1)
+      [25] LOAD_NAME 1 (Node)
+      [26] LOAD_CONST 2 (2)
+      [27] CALL 1
+      [28] LOAD_NAME 1 (Node)
+      [29] LOAD_CONST 4 (4)
+      [30] CALL 1
+      [31] CALL 3
+      [32] STORE_NAME 4 (tree3)
+      [33] LOAD_NAME 0 (is_same_tree)
+      [34] LOAD_NAME 2 (tree1)
+      [35] LOAD_NAME 3 (tree2)
+      [36] CALL 2
+      [37] LOAD_CONST 5 (True)
+      [38] COMPARE_OP is
+      [39] ASSERT_TRUE
+      [40] LOAD_NAME 0 (is_same_tree)
+      [41] LOAD_NAME 2 (tree1)
+      [42] LOAD_NAME 4 (tree3)
+      [43] CALL 2
+      [44] LOAD_CONST 6 (False)
+      [45] COMPARE_OP is
+      [46] ASSERT_TRUE
+      [47] RETURN_CONST None
+    unsupported:
+      - line 1: unsupported statement: ClassDef
+    - scope: function is_same_tree
+      fully_supported: True
+      const_pool: ['None', 'True', 'False']
+      name_pool: ['value', 'is_same_tree', 'left', 'right']
+      local_pool: ['a', 'b']
+      instructions:
+        [00] LOAD_FAST 0 (a)
+        [01] LOAD_CONST 0 (None)
+        [02] COMPARE_OP is
+        [03] LOAD_FAST 1 (b)
+        [04] LOAD_CONST 0 (None)
+        [05] COMPARE_OP is
+        [06] BOOL_OP AND
+        [07] POP_JUMP_IF_FALSE if_else_0
+        [08] LOAD_CONST 1 (True)
+        [09] RETURN_VALUE
+        [10] JUMP_FORWARD if_end_1
+        [11] LABEL if_else_0
+        [12] LABEL if_end_1
+        [13] LOAD_FAST 0 (a)
+        [14] LOAD_CONST 0 (None)
+        [15] COMPARE_OP is
+        [16] LOAD_FAST 1 (b)
+        [17] LOAD_CONST 0 (None)
+        [18] COMPARE_OP is
+        [19] BOOL_OP OR
+        [20] POP_JUMP_IF_FALSE if_else_2
+        [21] LOAD_CONST 2 (False)
+        [22] RETURN_VALUE
+        [23] JUMP_FORWARD if_end_3
+        [24] LABEL if_else_2
+        [25] LABEL if_end_3
+        [26] LOAD_FAST 0 (a)
+        [27] LOAD_ATTR 0 (value)
+        [28] LOAD_FAST 1 (b)
+        [29] LOAD_ATTR 0 (value)
+        [30] COMPARE_OP ==
+        [31] LOAD_NAME 1 (is_same_tree)
+        [32] LOAD_FAST 0 (a)
+        [33] LOAD_ATTR 2 (left)
+        [34] LOAD_FAST 1 (b)
+        [35] LOAD_ATTR 2 (left)
+        [36] CALL 2
+        [37] LOAD_NAME 1 (is_same_tree)
+        [38] LOAD_FAST 0 (a)
+        [39] LOAD_ATTR 3 (right)
+        [40] LOAD_FAST 1 (b)
+        [41] LOAD_ATTR 3 (right)
+        [42] CALL 2
+        [43] BOOL_OP AND
+        [44] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
   1           LOAD_BUILD_CLASS
               PUSH_NULL
-              LOAD_CONST               0 (<code object Node at 0x1031c3a50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_same_tree.py", line 1>)
+              LOAD_CONST               0 (<code object Node at 0x100e6f3c0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_same_tree.py", line 1>)
               MAKE_FUNCTION
               LOAD_CONST               1 ('Node')
               CALL                     2
               STORE_NAME               0 (Node)
 
-  8           LOAD_CONST               2 (<code object is_same_tree at 0x1031264f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_same_tree.py", line 8>)
+  8           LOAD_CONST               2 (<code object is_same_tree at 0x100dea870, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_same_tree.py", line 8>)
               MAKE_FUNCTION
               STORE_NAME               1 (is_same_tree)
 
@@ -101,7 +256,7 @@ structure:
               RAISE_VARARGS            1
       L2:     RETURN_CONST             9 (None)
 
-Disassembly of <code object Node at 0x1031c3a50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_same_tree.py", line 1>:
+Disassembly of <code object Node at 0x100e6f3c0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_same_tree.py", line 1>:
   1           RESUME                   0
               LOAD_NAME                0 (__name__)
               STORE_NAME               1 (__module__)
@@ -111,7 +266,7 @@ Disassembly of <code object Node at 0x1031c3a50, file "/Users/bizi/Desktop/GitHu
               STORE_NAME               3 (__firstlineno__)
 
   2           LOAD_CONST               5 ((None, None))
-              LOAD_CONST               3 (<code object __init__ at 0x102f3ec40, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_same_tree.py", line 2>)
+              LOAD_CONST               3 (<code object __init__ at 0x100e6fa50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_same_tree.py", line 2>)
               MAKE_FUNCTION
               SET_FUNCTION_ATTRIBUTE   1 (defaults)
               STORE_NAME               4 (__init__)
@@ -119,7 +274,7 @@ Disassembly of <code object Node at 0x1031c3a50, file "/Users/bizi/Desktop/GitHu
               STORE_NAME               5 (__static_attributes__)
               RETURN_CONST             2 (None)
 
-Disassembly of <code object __init__ at 0x102f3ec40, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_same_tree.py", line 2>:
+Disassembly of <code object __init__ at 0x100e6fa50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_same_tree.py", line 2>:
   2           RESUME                   0
 
   3           LOAD_FAST_LOAD_FAST     16 (value, self)
@@ -132,7 +287,7 @@ Disassembly of <code object __init__ at 0x102f3ec40, file "/Users/bizi/Desktop/G
               STORE_ATTR               2 (right)
               RETURN_CONST             0 (None)
 
-Disassembly of <code object is_same_tree at 0x1031264f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_same_tree.py", line 8>:
+Disassembly of <code object is_same_tree at 0x100dea870, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_same_tree.py", line 8>:
   8           RESUME                   0
 
   9           LOAD_FAST                0 (a)

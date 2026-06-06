@@ -19,11 +19,144 @@ structure:
     - Return: True
   - Assert: is_valid_anagram('listen', 'silent') is True
   - Assert: is_valid_anagram('hello', 'bello') is False
+ir:
+  - FunctionIR: is_valid_anagram(a, b)
+    - IfIR: len(a) != len(b)
+      - ReturnIR: False
+    - AssignIR: counter = {}
+    - ForIR: ch in a
+      - AssignIR: counter[ch] = counter.get(ch, 0) + 1
+    - ForIR: ch in b
+      - IfIR: ch not in counter
+        - ReturnIR: False
+      - AugAssignIR: counter[ch] -= 1
+      - IfIR: counter[ch] < 0
+        - ReturnIR: False
+    - ReturnIR: True
+  - AssertIR: is_valid_anagram('listen', 'silent') is True
+  - AssertIR: is_valid_anagram('hello', 'bello') is False
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['is_valid_anagram']
+    cellvars: []
+    freevars: []
+    consts: ['<code is_valid_anagram>', "'listen'", "'silent'", 'True', "'hello'", "'bello'", 'False', 'None']
+    - scope: function is_valid_anagram
+      args: argcount=2, posonly=0, kwonly=0
+      varnames: ['a', 'b', 'counter', 'ch']
+      names: ['len', 'get']
+      cellvars: []
+      freevars: []
+      consts: ['None', 'False', '0', '1', 'True']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope is_valid_anagram>', "'listen'", "'silent'", 'True', "'hello'", "'bello'", 'False']
+    name_pool: ['is_valid_anagram']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope is_valid_anagram>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (is_valid_anagram)
+      [03] LOAD_NAME 0 (is_valid_anagram)
+      [04] LOAD_CONST 1 ('listen')
+      [05] LOAD_CONST 2 ('silent')
+      [06] CALL 2
+      [07] LOAD_CONST 3 (True)
+      [08] COMPARE_OP is
+      [09] ASSERT_TRUE
+      [10] LOAD_NAME 0 (is_valid_anagram)
+      [11] LOAD_CONST 4 ('hello')
+      [12] LOAD_CONST 5 ('bello')
+      [13] CALL 2
+      [14] LOAD_CONST 6 (False)
+      [15] COMPARE_OP is
+      [16] ASSERT_TRUE
+      [17] RETURN_CONST None
+    unsupported: []
+    - scope: function is_valid_anagram
+      fully_supported: True
+      const_pool: ['False', '0', '1', 'True']
+      name_pool: ['len', 'get']
+      local_pool: ['a', 'b', 'counter', 'ch']
+      instructions:
+        [00] LOAD_NAME 0 (len)
+        [01] LOAD_FAST 0 (a)
+        [02] CALL 1
+        [03] LOAD_NAME 0 (len)
+        [04] LOAD_FAST 1 (b)
+        [05] CALL 1
+        [06] COMPARE_OP !=
+        [07] POP_JUMP_IF_FALSE if_else_0
+        [08] LOAD_CONST 0 (False)
+        [09] RETURN_VALUE
+        [10] JUMP_FORWARD if_end_1
+        [11] LABEL if_else_0
+        [12] LABEL if_end_1
+        [13] BUILD_MAP 0
+        [14] STORE_FAST 2 (counter)
+        [15] LOAD_FAST 0 (a)
+        [16] GET_ITER
+        [17] LABEL for_loop_2
+        [18] FOR_ITER for_end_3
+        [19] STORE_FAST 3 (ch)
+        [20] LOAD_FAST 2 (counter)
+        [21] LOAD_ATTR 1 (get)
+        [22] LOAD_FAST 3 (ch)
+        [23] LOAD_CONST 1 (0)
+        [24] CALL 2
+        [25] LOAD_CONST 2 (1)
+        [26] BINARY_OP ADD
+        [27] LOAD_FAST 2 (counter)
+        [28] LOAD_FAST 3 (ch)
+        [29] STORE_SUBSCR
+        [30] JUMP_BACKWARD for_loop_2
+        [31] LABEL for_end_3
+        [32] LOAD_FAST 1 (b)
+        [33] GET_ITER
+        [34] LABEL for_loop_4
+        [35] FOR_ITER for_end_5
+        [36] STORE_FAST 3 (ch)
+        [37] LOAD_FAST 3 (ch)
+        [38] LOAD_FAST 2 (counter)
+        [39] COMPARE_OP not in
+        [40] POP_JUMP_IF_FALSE if_else_6
+        [41] LOAD_CONST 0 (False)
+        [42] RETURN_VALUE
+        [43] JUMP_FORWARD if_end_7
+        [44] LABEL if_else_6
+        [45] LABEL if_end_7
+        [46] LOAD_FAST 2 (counter)
+        [47] LOAD_FAST 3 (ch)
+        [48] BINARY_SUBSCR
+        [49] LOAD_CONST 2 (1)
+        [50] BINARY_OP SUBTRACT
+        [51] LOAD_FAST 2 (counter)
+        [52] LOAD_FAST 3 (ch)
+        [53] STORE_SUBSCR
+        [54] LOAD_FAST 2 (counter)
+        [55] LOAD_FAST 3 (ch)
+        [56] BINARY_SUBSCR
+        [57] LOAD_CONST 1 (0)
+        [58] COMPARE_OP <
+        [59] POP_JUMP_IF_FALSE if_else_8
+        [60] LOAD_CONST 0 (False)
+        [61] RETURN_VALUE
+        [62] JUMP_FORWARD if_end_9
+        [63] LABEL if_else_8
+        [64] LABEL if_end_9
+        [65] JUMP_BACKWARD for_loop_4
+        [66] LABEL for_end_5
+        [67] LOAD_CONST 3 (True)
+        [68] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object is_valid_anagram at 0x1031f6d80, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_valid_anagram_dict.py", line 1>)
+  1           LOAD_CONST               0 (<code object is_valid_anagram at 0x100f14800, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_valid_anagram_dict.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (is_valid_anagram)
 
@@ -50,7 +183,7 @@ structure:
               RAISE_VARARGS            1
       L2:     RETURN_CONST             7 (None)
 
-Disassembly of <code object is_valid_anagram at 0x1031f6d80, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_valid_anagram_dict.py", line 1>:
+Disassembly of <code object is_valid_anagram at 0x100f14800, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_valid_anagram_dict.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_GLOBAL              1 (len + NULL)

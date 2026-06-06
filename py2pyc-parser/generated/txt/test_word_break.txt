@@ -16,11 +16,144 @@ structure:
     - Return: dp[-1]
   - Assert: word_break('leetcode', ['leet', 'code']) is True
   - Assert: word_break('catsandog', ['cats', 'dog', 'sand', 'and', 'cat']) is False
+ir:
+  - FunctionIR: word_break(text, words)
+    - AssignIR: word_set = set(words)
+    - AssignIR: dp = [False] * (len(text) + 1)
+    - AssignIR: dp[0] = True
+    - ForIR: end in range(1, len(text) + 1)
+      - ForIR: start in range(end)
+        - IfIR: dp[start] and text[start:end] in word_set
+          - AssignIR: dp[end] = True
+          - BreakIR: break
+    - ReturnIR: dp[-1]
+  - AssertIR: word_break('leetcode', ['leet', 'code']) is True
+  - AssertIR: word_break('catsandog', ['cats', 'dog', 'sand', 'and', 'cat']) is False
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['word_break']
+    cellvars: []
+    freevars: []
+    consts: ['<code word_break>', "'leetcode'", "'leet'", "'code'", 'True', "'catsandog'", "('cats', 'dog', 'sand', 'and', 'cat')", 'False', 'None']
+    - scope: function word_break
+      args: argcount=2, posonly=0, kwonly=0
+      varnames: ['text', 'words', 'word_set', 'dp', 'end', 'start']
+      names: ['set', 'len', 'range']
+      cellvars: []
+      freevars: []
+      consts: ['None', 'False', '1', 'True', '0', '-1']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope word_break>', "'leetcode'", "'leet'", "'code'", 'True', "'catsandog'", "'cats'", "'dog'", "'sand'", "'and'", "'cat'", 'False']
+    name_pool: ['word_break']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope word_break>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (word_break)
+      [03] LOAD_NAME 0 (word_break)
+      [04] LOAD_CONST 1 ('leetcode')
+      [05] LOAD_CONST 2 ('leet')
+      [06] LOAD_CONST 3 ('code')
+      [07] BUILD_LIST 2
+      [08] CALL 2
+      [09] LOAD_CONST 4 (True)
+      [10] COMPARE_OP is
+      [11] ASSERT_TRUE
+      [12] LOAD_NAME 0 (word_break)
+      [13] LOAD_CONST 5 ('catsandog')
+      [14] LOAD_CONST 6 ('cats')
+      [15] LOAD_CONST 7 ('dog')
+      [16] LOAD_CONST 8 ('sand')
+      [17] LOAD_CONST 9 ('and')
+      [18] LOAD_CONST 10 ('cat')
+      [19] BUILD_LIST 5
+      [20] CALL 2
+      [21] LOAD_CONST 11 (False)
+      [22] COMPARE_OP is
+      [23] ASSERT_TRUE
+      [24] RETURN_CONST None
+    unsupported: []
+    - scope: function word_break
+      fully_supported: True
+      const_pool: ['False', '1', 'True', '0']
+      name_pool: ['set', 'len', 'range']
+      local_pool: ['text', 'words', 'word_set', 'dp', 'end', 'start']
+      instructions:
+        [00] LOAD_NAME 0 (set)
+        [01] LOAD_FAST 1 (words)
+        [02] CALL 1
+        [03] STORE_FAST 2 (word_set)
+        [04] LOAD_CONST 0 (False)
+        [05] BUILD_LIST 1
+        [06] LOAD_NAME 1 (len)
+        [07] LOAD_FAST 0 (text)
+        [08] CALL 1
+        [09] LOAD_CONST 1 (1)
+        [10] BINARY_OP ADD
+        [11] BINARY_OP MULTIPLY
+        [12] STORE_FAST 3 (dp)
+        [13] LOAD_CONST 2 (True)
+        [14] LOAD_FAST 3 (dp)
+        [15] LOAD_CONST 3 (0)
+        [16] STORE_SUBSCR
+        [17] LOAD_NAME 2 (range)
+        [18] LOAD_CONST 1 (1)
+        [19] LOAD_NAME 1 (len)
+        [20] LOAD_FAST 0 (text)
+        [21] CALL 1
+        [22] LOAD_CONST 1 (1)
+        [23] BINARY_OP ADD
+        [24] CALL 2
+        [25] GET_ITER
+        [26] LABEL for_loop_0
+        [27] FOR_ITER for_end_1
+        [28] STORE_FAST 4 (end)
+        [29] LOAD_NAME 2 (range)
+        [30] LOAD_FAST 4 (end)
+        [31] CALL 1
+        [32] GET_ITER
+        [33] LABEL for_loop_2
+        [34] FOR_ITER for_end_3
+        [35] STORE_FAST 5 (start)
+        [36] LOAD_FAST 3 (dp)
+        [37] LOAD_FAST 5 (start)
+        [38] BINARY_SUBSCR
+        [39] LOAD_FAST 0 (text)
+        [40] LOAD_FAST 5 (start)
+        [41] LOAD_FAST 4 (end)
+        [42] BUILD_SLICE 2
+        [43] BINARY_SUBSCR
+        [44] LOAD_FAST 2 (word_set)
+        [45] COMPARE_OP in
+        [46] BOOL_OP AND
+        [47] POP_JUMP_IF_FALSE if_else_4
+        [48] LOAD_CONST 2 (True)
+        [49] LOAD_FAST 3 (dp)
+        [50] LOAD_FAST 4 (end)
+        [51] STORE_SUBSCR
+        [52] JUMP_FORWARD for_end_3
+        [53] JUMP_FORWARD if_end_5
+        [54] LABEL if_else_4
+        [55] LABEL if_end_5
+        [56] JUMP_BACKWARD for_loop_2
+        [57] LABEL for_end_3
+        [58] JUMP_BACKWARD for_loop_0
+        [59] LABEL for_end_1
+        [60] LOAD_FAST 3 (dp)
+        [61] LOAD_CONST 1 (1)
+        [62] UNARY_NEGATIVE
+        [63] BINARY_SUBSCR
+        [64] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object word_break at 0x10310ac10, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_word_break.py", line 1>)
+  1           LOAD_CONST               0 (<code object word_break at 0x100dcfcf0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_word_break.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (word_break)
 
@@ -51,7 +184,7 @@ structure:
               RAISE_VARARGS            1
       L2:     RETURN_CONST             8 (None)
 
-Disassembly of <code object word_break at 0x10310ac10, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_word_break.py", line 1>:
+Disassembly of <code object word_break at 0x100dcfcf0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_word_break.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_GLOBAL              1 (set + NULL)

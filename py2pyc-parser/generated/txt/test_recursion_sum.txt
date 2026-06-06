@@ -10,11 +10,87 @@ structure:
     - Return: nums[0] + recursive_sum(nums[1:])
   - Assert: recursive_sum([]) == 0
   - Assert: recursive_sum([1, 2, 3, 4]) == 10
+ir:
+  - FunctionIR: recursive_sum(nums)
+    - IfIR: not nums
+      - ReturnIR: 0
+    - ReturnIR: nums[0] + recursive_sum(nums[1:])
+  - AssertIR: recursive_sum([]) == 0
+  - AssertIR: recursive_sum([1, 2, 3, 4]) == 10
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['recursive_sum']
+    cellvars: []
+    freevars: []
+    consts: ['<code recursive_sum>', '0', '(1, 2, 3, 4)', '10', 'None']
+    - scope: function recursive_sum
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['nums']
+      names: ['recursive_sum']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0', '1']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope recursive_sum>', '0', '1', '2', '3', '4', '10']
+    name_pool: ['recursive_sum']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope recursive_sum>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (recursive_sum)
+      [03] LOAD_NAME 0 (recursive_sum)
+      [04] BUILD_LIST 0
+      [05] CALL 1
+      [06] LOAD_CONST 1 (0)
+      [07] COMPARE_OP ==
+      [08] ASSERT_TRUE
+      [09] LOAD_NAME 0 (recursive_sum)
+      [10] LOAD_CONST 2 (1)
+      [11] LOAD_CONST 3 (2)
+      [12] LOAD_CONST 4 (3)
+      [13] LOAD_CONST 5 (4)
+      [14] BUILD_LIST 4
+      [15] CALL 1
+      [16] LOAD_CONST 6 (10)
+      [17] COMPARE_OP ==
+      [18] ASSERT_TRUE
+      [19] RETURN_CONST None
+    unsupported: []
+    - scope: function recursive_sum
+      fully_supported: True
+      const_pool: ['0', '1']
+      name_pool: ['recursive_sum']
+      local_pool: ['nums']
+      instructions:
+        [00] LOAD_FAST 0 (nums)
+        [01] UNARY_NOT
+        [02] POP_JUMP_IF_FALSE if_else_0
+        [03] LOAD_CONST 0 (0)
+        [04] RETURN_VALUE
+        [05] JUMP_FORWARD if_end_1
+        [06] LABEL if_else_0
+        [07] LABEL if_end_1
+        [08] LOAD_FAST 0 (nums)
+        [09] LOAD_CONST 0 (0)
+        [10] BINARY_SUBSCR
+        [11] LOAD_NAME 0 (recursive_sum)
+        [12] LOAD_FAST 0 (nums)
+        [13] LOAD_CONST 1 (1)
+        [14] BUILD_SLICE 1
+        [15] BINARY_SUBSCR
+        [16] CALL 1
+        [17] BINARY_OP ADD
+        [18] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object recursive_sum at 0x1031b9f00, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_recursion_sum.py", line 1>)
+  1           LOAD_CONST               0 (<code object recursive_sum at 0x100e5e560, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_recursion_sum.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (recursive_sum)
 
@@ -41,7 +117,7 @@ structure:
               RAISE_VARARGS            1
       L2:     RETURN_CONST             4 (None)
 
-Disassembly of <code object recursive_sum at 0x1031b9f00, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_recursion_sum.py", line 1>:
+Disassembly of <code object recursive_sum at 0x100e5e560, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_recursion_sum.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_FAST                0 (nums)

@@ -13,11 +13,66 @@ structure:
       - Finally: finally
         - Expr: result.append('finally')
   - Assert: run_order() == ['try', 'finally']
+ir:
+  - FunctionIR: run_order()
+    - AssignIR: result = []
+    - TryIR: try
+      - TryBodyIR: try
+        - ExprIR: result.append('try')
+        - ReturnIR: result
+      - FinallyIR: finally
+        - ExprIR: result.append('finally')
+  - AssertIR: run_order() == ['try', 'finally']
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['run_order']
+    cellvars: []
+    freevars: []
+    consts: ['<code run_order>', "'try'", "'finally'", 'None']
+    - scope: function run_order
+      args: argcount=0, posonly=0, kwonly=0
+      varnames: ['result']
+      names: ['append']
+      cellvars: []
+      freevars: []
+      consts: ['None', "'try'", "'finally'"]
+experimental_compile:
+  - scope: module <module>
+    fully_supported: False
+    const_pool: ['<scope run_order>', "'try'", "'finally'"]
+    name_pool: ['run_order']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope run_order>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (run_order)
+      [03] LOAD_NAME 0 (run_order)
+      [04] CALL 0
+      [05] LOAD_CONST 1 ('try')
+      [06] LOAD_CONST 2 ('finally')
+      [07] BUILD_LIST 2
+      [08] COMPARE_OP ==
+      [09] ASSERT_TRUE
+      [10] RETURN_CONST None
+    unsupported: []
+    - scope: function run_order
+      fully_supported: False
+      const_pool: []
+      name_pool: []
+      local_pool: ['result']
+      instructions:
+        [00] BUILD_LIST 0
+        [01] STORE_FAST 0 (result)
+        [02] RETURN_CONST None
+      unsupported:
+        - line 3: unsupported statement: Try
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object run_order at 0x103248960, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_try_finally.py", line 1>)
+  1           LOAD_CONST               0 (<code object run_order at 0x100f134b0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_try_finally.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (run_order)
 
@@ -33,7 +88,7 @@ structure:
               RAISE_VARARGS            1
       L1:     RETURN_CONST             3 (None)
 
-Disassembly of <code object run_order at 0x103248960, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_try_finally.py", line 1>:
+Disassembly of <code object run_order at 0x100f134b0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_try_finally.py", line 1>:
    1           RESUME                   0
 
    2           BUILD_LIST               0

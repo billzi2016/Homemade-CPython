@@ -12,12 +12,95 @@ structure:
   - Assert: append_value(1) == [1]
   - Assert: append_value(2) == [2]
   - Assert: append_value(3, [10]) == [10, 3]
+ir:
+  - FunctionIR: append_value(value, items)
+    - IfIR: items is None
+      - AssignIR: items = []
+    - ExprIR: items.append(value)
+    - ReturnIR: items
+  - AssertIR: append_value(1) == [1]
+  - AssertIR: append_value(2) == [2]
+  - AssertIR: append_value(3, [10]) == [10, 3]
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['append_value']
+    cellvars: []
+    freevars: []
+    consts: ['None', '<code append_value>', '1', '2', '3', '10', '(None,)']
+    - scope: function append_value
+      args: argcount=2, posonly=0, kwonly=0
+      varnames: ['value', 'items']
+      names: ['append']
+      cellvars: []
+      freevars: []
+      consts: ['None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope append_value>', '1', '2', '3', '10']
+    name_pool: ['append_value']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope append_value>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (append_value)
+      [03] LOAD_NAME 0 (append_value)
+      [04] LOAD_CONST 1 (1)
+      [05] CALL 1
+      [06] LOAD_CONST 1 (1)
+      [07] BUILD_LIST 1
+      [08] COMPARE_OP ==
+      [09] ASSERT_TRUE
+      [10] LOAD_NAME 0 (append_value)
+      [11] LOAD_CONST 2 (2)
+      [12] CALL 1
+      [13] LOAD_CONST 2 (2)
+      [14] BUILD_LIST 1
+      [15] COMPARE_OP ==
+      [16] ASSERT_TRUE
+      [17] LOAD_NAME 0 (append_value)
+      [18] LOAD_CONST 3 (3)
+      [19] LOAD_CONST 4 (10)
+      [20] BUILD_LIST 1
+      [21] CALL 2
+      [22] LOAD_CONST 4 (10)
+      [23] LOAD_CONST 3 (3)
+      [24] BUILD_LIST 2
+      [25] COMPARE_OP ==
+      [26] ASSERT_TRUE
+      [27] RETURN_CONST None
+    unsupported: []
+    - scope: function append_value
+      fully_supported: True
+      const_pool: ['None']
+      name_pool: ['append']
+      local_pool: ['value', 'items']
+      instructions:
+        [00] LOAD_FAST 1 (items)
+        [01] LOAD_CONST 0 (None)
+        [02] COMPARE_OP is
+        [03] POP_JUMP_IF_FALSE if_else_0
+        [04] BUILD_LIST 0
+        [05] STORE_FAST 1 (items)
+        [06] JUMP_FORWARD if_end_1
+        [07] LABEL if_else_0
+        [08] LABEL if_end_1
+        [09] LOAD_FAST 1 (items)
+        [10] LOAD_ATTR 0 (append)
+        [11] LOAD_FAST 0 (value)
+        [12] CALL 1
+        [13] POP_TOP
+        [14] LOAD_FAST 1 (items)
+        [15] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
   1           LOAD_CONST               6 ((None,))
-              LOAD_CONST               1 (<code object append_value at 0x1031e9630, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_default_argument.py", line 1>)
+              LOAD_CONST               1 (<code object append_value at 0x100ea9f30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_default_argument.py", line 1>)
               MAKE_FUNCTION
               SET_FUNCTION_ATTRIBUTE   1 (defaults)
               STORE_NAME               0 (append_value)
@@ -59,7 +142,7 @@ structure:
               RAISE_VARARGS            1
       L3:     RETURN_CONST             0 (None)
 
-Disassembly of <code object append_value at 0x1031e9630, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_default_argument.py", line 1>:
+Disassembly of <code object append_value at 0x100ea9f30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_default_argument.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_FAST                1 (items)

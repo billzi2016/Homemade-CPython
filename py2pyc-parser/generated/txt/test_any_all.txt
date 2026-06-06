@@ -10,6 +10,70 @@ structure:
   - Assert: any((x % 2 == 1 for x in nums)) is False
   - Assert: any(mixed) is True
   - Assert: all(mixed) is False
+ir:
+  - AssignIR: nums = [2, 4, 6]
+  - AssignIR: mixed = [0, 1, 2]
+  - AssertIR: all((x % 2 == 0 for x in nums)) is True
+  - AssertIR: any((x % 2 == 1 for x in nums)) is False
+  - AssertIR: any(mixed) is True
+  - AssertIR: all(mixed) is False
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['nums', 'mixed', 'all', 'any']
+    cellvars: []
+    freevars: []
+    consts: ['(2, 4, 6)', '(0, 1, 2)', '<code <genexpr>>', 'True', '<code <genexpr>>', 'False', 'None']
+    - scope: genexpr <genexpr>
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['.0', 'x']
+      names: []
+      cellvars: []
+      freevars: []
+      consts: ['2', '0', 'None']
+    - scope: genexpr <genexpr>
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['.0', 'x']
+      names: []
+      cellvars: []
+      freevars: []
+      consts: ['2', '1', 'None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: False
+    const_pool: ['2', '4', '6', '0', '1', 'True', 'False']
+    name_pool: ['nums', 'mixed', 'all', 'any']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (2)
+      [01] LOAD_CONST 1 (4)
+      [02] LOAD_CONST 2 (6)
+      [03] BUILD_LIST 3
+      [04] STORE_NAME 0 (nums)
+      [05] LOAD_CONST 3 (0)
+      [06] LOAD_CONST 4 (1)
+      [07] LOAD_CONST 0 (2)
+      [08] BUILD_LIST 3
+      [09] STORE_NAME 1 (mixed)
+      [10] LOAD_NAME 2 (all)
+      [11] LOAD_NAME 3 (any)
+      [12] LOAD_NAME 3 (any)
+      [13] LOAD_NAME 1 (mixed)
+      [14] CALL 1
+      [15] LOAD_CONST 5 (True)
+      [16] COMPARE_OP is
+      [17] ASSERT_TRUE
+      [18] LOAD_NAME 2 (all)
+      [19] LOAD_NAME 1 (mixed)
+      [20] CALL 1
+      [21] LOAD_CONST 6 (False)
+      [22] COMPARE_OP is
+      [23] ASSERT_TRUE
+      [24] RETURN_CONST None
+    unsupported:
+      - line 4: generator expression not yet supported in experimental compiler
+      - line 5: generator expression not yet supported in experimental compiler
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
@@ -26,7 +90,7 @@ structure:
 
   4           LOAD_NAME                2 (all)
               PUSH_NULL
-              LOAD_CONST               2 (<code object <genexpr> at 0x1031e9530, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_any_all.py", line 4>)
+              LOAD_CONST               2 (<code object <genexpr> at 0x100ea9e30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_any_all.py", line 4>)
               MAKE_FUNCTION
               LOAD_NAME                0 (nums)
               GET_ITER
@@ -40,7 +104,7 @@ structure:
 
   5   L1:     LOAD_NAME                3 (any)
               PUSH_NULL
-              LOAD_CONST               4 (<code object <genexpr> at 0x1031e9630, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_any_all.py", line 5>)
+              LOAD_CONST               4 (<code object <genexpr> at 0x100ea9f30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_any_all.py", line 5>)
               MAKE_FUNCTION
               LOAD_NAME                0 (nums)
               GET_ITER
@@ -73,7 +137,7 @@ structure:
               RAISE_VARARGS            1
       L4:     RETURN_CONST             6 (None)
 
-Disassembly of <code object <genexpr> at 0x1031e9530, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_any_all.py", line 4>:
+Disassembly of <code object <genexpr> at 0x100ea9e30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_any_all.py", line 4>:
    4           RETURN_GENERATOR
                POP_TOP
        L1:     RESUME                   0
@@ -98,7 +162,7 @@ Disassembly of <code object <genexpr> at 0x1031e9530, file "/Users/bizi/Desktop/
 ExceptionTable:
   L1 to L4 -> L4 [0] lasti
 
-Disassembly of <code object <genexpr> at 0x1031e9630, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_any_all.py", line 5>:
+Disassembly of <code object <genexpr> at 0x100ea9f30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_any_all.py", line 5>:
    5           RETURN_GENERATOR
                POP_TOP
        L1:     RESUME                   0

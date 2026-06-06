@@ -11,11 +11,101 @@ structure:
     - Assign: ranked = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
     - Return: [value for value, _ in ranked[:k]]
   - Assert: top_k_frequent([1, 1, 1, 2, 2, 3], 2) == [1, 2]
+ir:
+  - FunctionIR: top_k_frequent(nums, k)
+    - AssignIR: counts = {}
+    - ForIR: value in nums
+      - AssignIR: counts[value] = counts.get(value, 0) + 1
+    - AssignIR: ranked = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
+    - ReturnIR: [value for value, _ in ranked[:k]]
+  - AssertIR: top_k_frequent([1, 1, 1, 2, 2, 3], 2) == [1, 2]
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['top_k_frequent']
+    cellvars: []
+    freevars: []
+    consts: ['<code top_k_frequent>', '(1, 1, 1, 2, 2, 3)', '2', '1', 'None']
+    - scope: function top_k_frequent
+      args: argcount=2, posonly=0, kwonly=0
+      varnames: ['nums', 'k', 'counts', 'value', 'ranked', '_']
+      names: ['get', 'sorted', 'items']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0', '1', '<code <lambda>>', "('key',)"]
+      - scope: lambda <lambda>
+        args: argcount=1, posonly=0, kwonly=0
+        varnames: ['item']
+        names: []
+        cellvars: []
+        freevars: []
+        consts: ['None', '1', '0']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: False
+    const_pool: ['<scope top_k_frequent>', '1', '2', '3']
+    name_pool: ['top_k_frequent']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope top_k_frequent>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (top_k_frequent)
+      [03] LOAD_NAME 0 (top_k_frequent)
+      [04] LOAD_CONST 1 (1)
+      [05] LOAD_CONST 1 (1)
+      [06] LOAD_CONST 1 (1)
+      [07] LOAD_CONST 2 (2)
+      [08] LOAD_CONST 2 (2)
+      [09] LOAD_CONST 3 (3)
+      [10] BUILD_LIST 6
+      [11] LOAD_CONST 2 (2)
+      [12] CALL 2
+      [13] LOAD_CONST 1 (1)
+      [14] LOAD_CONST 2 (2)
+      [15] BUILD_LIST 2
+      [16] COMPARE_OP ==
+      [17] ASSERT_TRUE
+      [18] RETURN_CONST None
+    unsupported: []
+    - scope: function top_k_frequent
+      fully_supported: False
+      const_pool: ['0', '1']
+      name_pool: ['get', 'sorted', 'items']
+      local_pool: ['nums', 'k', 'counts', 'value']
+      instructions:
+        [00] BUILD_MAP 0
+        [01] STORE_FAST 2 (counts)
+        [02] LOAD_FAST 0 (nums)
+        [03] GET_ITER
+        [04] LABEL for_loop_0
+        [05] FOR_ITER for_end_1
+        [06] STORE_FAST 3 (value)
+        [07] LOAD_FAST 2 (counts)
+        [08] LOAD_ATTR 0 (get)
+        [09] LOAD_FAST 3 (value)
+        [10] LOAD_CONST 0 (0)
+        [11] CALL 2
+        [12] LOAD_CONST 1 (1)
+        [13] BINARY_OP ADD
+        [14] LOAD_FAST 2 (counts)
+        [15] LOAD_FAST 3 (value)
+        [16] STORE_SUBSCR
+        [17] JUMP_BACKWARD for_loop_0
+        [18] LABEL for_end_1
+        [19] LOAD_NAME 1 (sorted)
+        [20] LOAD_FAST 2 (counts)
+        [21] LOAD_ATTR 2 (items)
+        [22] CALL 0
+        [23] RETURN_CONST None
+      unsupported:
+        - line 5: lambda not yet supported in experimental compiler
+        - line 6: list comprehension not yet supported in experimental compiler
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object top_k_frequent at 0x103196130, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_top_k_frequent.py", line 1>)
+  1           LOAD_CONST               0 (<code object top_k_frequent at 0x100e36430, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_top_k_frequent.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (top_k_frequent)
 
@@ -35,7 +125,7 @@ structure:
               RAISE_VARARGS            1
       L1:     RETURN_CONST             4 (None)
 
-Disassembly of <code object top_k_frequent at 0x103196130, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_top_k_frequent.py", line 1>:
+Disassembly of <code object top_k_frequent at 0x100e36430, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_top_k_frequent.py", line 1>:
    1           RESUME                   0
 
    2           BUILD_MAP                0
@@ -64,7 +154,7 @@ Disassembly of <code object top_k_frequent at 0x103196130, file "/Users/bizi/Des
                LOAD_FAST                2 (counts)
                LOAD_ATTR                5 (items + NULL|self)
                CALL                     0
-               LOAD_CONST               3 (<code object <lambda> at 0x102fd0ff0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_top_k_frequent.py", line 5>)
+               LOAD_CONST               3 (<code object <lambda> at 0x100ece6b0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_top_k_frequent.py", line 5>)
                MAKE_FUNCTION
                LOAD_CONST               4 (('key',))
                CALL_KW                  2
@@ -104,7 +194,7 @@ Disassembly of <code object top_k_frequent at 0x103196130, file "/Users/bizi/Des
 ExceptionTable:
   L3 to L6 -> L7 [3]
 
-Disassembly of <code object <lambda> at 0x102fd0ff0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_top_k_frequent.py", line 5>:
+Disassembly of <code object <lambda> at 0x100ece6b0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_top_k_frequent.py", line 5>:
   5           RESUME                   0
               LOAD_FAST                0 (item)
               LOAD_CONST               1 (1)

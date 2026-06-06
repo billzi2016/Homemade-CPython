@@ -8,6 +8,52 @@ structure:
   - Assert: sum(nums) == 18
   - Assert: min(nums) == 1
   - Assert: max(nums) == 9
+ir:
+  - AssignIR: nums = [5, 1, 9, 3]
+  - AssertIR: sum(nums) == 18
+  - AssertIR: min(nums) == 1
+  - AssertIR: max(nums) == 9
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['nums', 'sum', 'min', 'max']
+    cellvars: []
+    freevars: []
+    consts: ['(5, 1, 9, 3)', '18', '1', '9', 'None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['5', '1', '9', '3', '18']
+    name_pool: ['nums', 'sum', 'min', 'max']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (5)
+      [01] LOAD_CONST 1 (1)
+      [02] LOAD_CONST 2 (9)
+      [03] LOAD_CONST 3 (3)
+      [04] BUILD_LIST 4
+      [05] STORE_NAME 0 (nums)
+      [06] LOAD_NAME 1 (sum)
+      [07] LOAD_NAME 0 (nums)
+      [08] CALL 1
+      [09] LOAD_CONST 4 (18)
+      [10] COMPARE_OP ==
+      [11] ASSERT_TRUE
+      [12] LOAD_NAME 2 (min)
+      [13] LOAD_NAME 0 (nums)
+      [14] CALL 1
+      [15] LOAD_CONST 1 (1)
+      [16] COMPARE_OP ==
+      [17] ASSERT_TRUE
+      [18] LOAD_NAME 3 (max)
+      [19] LOAD_NAME 0 (nums)
+      [20] CALL 1
+      [21] LOAD_CONST 2 (9)
+      [22] COMPARE_OP ==
+      [23] ASSERT_TRUE
+      [24] RETURN_CONST None
+    unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0

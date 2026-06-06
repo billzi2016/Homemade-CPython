@@ -10,6 +10,64 @@ structure:
   - Assert: squares == [0, 1, 4, 9, 16, 25]
   - Assert: evens == {0, 2, 4, 6, 8}
   - Assert: mapping == {0: 0, 1: 1, 2: 4, 3: 9}
+ir:
+  - AssignIR: squares = [x * x for x in range(6)]
+  - AssignIR: evens = {x for x in range(10) if x % 2 == 0}
+  - AssignIR: mapping = {x: x * x for x in range(4)}
+  - AssertIR: squares == [0, 1, 4, 9, 16, 25]
+  - AssertIR: evens == {0, 2, 4, 6, 8}
+  - AssertIR: mapping == {0: 0, 1: 1, 2: 4, 3: 9}
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: ['x']
+    names: ['range', 'squares', 'evens', 'mapping']
+    cellvars: []
+    freevars: []
+    consts: ['6', '10', '2', '0', '4', '(0, 1, 4, 9, 16, 25)', 'frozenset({0, 2, 4, 6, 8})', '1', '9', '(0, 1, 2, 3)', 'None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: False
+    const_pool: ['0', '1', '4', '9', '16', '25', '2', '6', '8', '3']
+    name_pool: ['squares', 'evens', 'mapping']
+    local_pool: []
+    instructions:
+      [00] LOAD_NAME 0 (squares)
+      [01] LOAD_CONST 0 (0)
+      [02] LOAD_CONST 1 (1)
+      [03] LOAD_CONST 2 (4)
+      [04] LOAD_CONST 3 (9)
+      [05] LOAD_CONST 4 (16)
+      [06] LOAD_CONST 5 (25)
+      [07] BUILD_LIST 6
+      [08] COMPARE_OP ==
+      [09] ASSERT_TRUE
+      [10] LOAD_NAME 1 (evens)
+      [11] LOAD_CONST 0 (0)
+      [12] LOAD_CONST 6 (2)
+      [13] LOAD_CONST 2 (4)
+      [14] LOAD_CONST 7 (6)
+      [15] LOAD_CONST 8 (8)
+      [16] BUILD_SET 5
+      [17] COMPARE_OP ==
+      [18] ASSERT_TRUE
+      [19] LOAD_NAME 2 (mapping)
+      [20] LOAD_CONST 0 (0)
+      [21] LOAD_CONST 0 (0)
+      [22] LOAD_CONST 1 (1)
+      [23] LOAD_CONST 1 (1)
+      [24] LOAD_CONST 6 (2)
+      [25] LOAD_CONST 2 (4)
+      [26] LOAD_CONST 9 (3)
+      [27] LOAD_CONST 3 (9)
+      [28] BUILD_MAP 4
+      [29] COMPARE_OP ==
+      [30] ASSERT_TRUE
+      [31] RETURN_CONST None
+    unsupported:
+      - line 1: list comprehension not yet supported in experimental compiler
+      - line 2: set comprehension not yet supported in experimental compiler
+      - line 3: dict comprehension not yet supported in experimental compiler
 
 ========== DISASSEMBLY ==========
    0            RESUME                   0

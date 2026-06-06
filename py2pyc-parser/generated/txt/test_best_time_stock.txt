@@ -15,11 +15,114 @@ structure:
     - Return: best_profit
   - Assert: max_profit([7, 1, 5, 3, 6, 4]) == 5
   - Assert: max_profit([7, 6, 4, 3, 1]) == 0
+ir:
+  - FunctionIR: max_profit(prices)
+    - AssignIR: best_buy = prices[0]
+    - AssignIR: best_profit = 0
+    - ForIR: price in prices[1:]
+      - IfIR: price < best_buy
+        - AssignIR: best_buy = price
+        - ElseIR: else
+          - AssignIR: best_profit = max(best_profit, price - best_buy)
+    - ReturnIR: best_profit
+  - AssertIR: max_profit([7, 1, 5, 3, 6, 4]) == 5
+  - AssertIR: max_profit([7, 6, 4, 3, 1]) == 0
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['max_profit']
+    cellvars: []
+    freevars: []
+    consts: ['<code max_profit>', '(7, 1, 5, 3, 6, 4)', '5', '(7, 6, 4, 3, 1)', '0', 'None']
+    - scope: function max_profit
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['prices', 'best_buy', 'best_profit', 'price']
+      names: ['max']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0', '1']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope max_profit>', '7', '1', '5', '3', '6', '4', '0']
+    name_pool: ['max_profit']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope max_profit>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (max_profit)
+      [03] LOAD_NAME 0 (max_profit)
+      [04] LOAD_CONST 1 (7)
+      [05] LOAD_CONST 2 (1)
+      [06] LOAD_CONST 3 (5)
+      [07] LOAD_CONST 4 (3)
+      [08] LOAD_CONST 5 (6)
+      [09] LOAD_CONST 6 (4)
+      [10] BUILD_LIST 6
+      [11] CALL 1
+      [12] LOAD_CONST 3 (5)
+      [13] COMPARE_OP ==
+      [14] ASSERT_TRUE
+      [15] LOAD_NAME 0 (max_profit)
+      [16] LOAD_CONST 1 (7)
+      [17] LOAD_CONST 5 (6)
+      [18] LOAD_CONST 6 (4)
+      [19] LOAD_CONST 4 (3)
+      [20] LOAD_CONST 2 (1)
+      [21] BUILD_LIST 5
+      [22] CALL 1
+      [23] LOAD_CONST 7 (0)
+      [24] COMPARE_OP ==
+      [25] ASSERT_TRUE
+      [26] RETURN_CONST None
+    unsupported: []
+    - scope: function max_profit
+      fully_supported: True
+      const_pool: ['0', '1']
+      name_pool: ['max']
+      local_pool: ['prices', 'best_buy', 'best_profit', 'price']
+      instructions:
+        [00] LOAD_FAST 0 (prices)
+        [01] LOAD_CONST 0 (0)
+        [02] BINARY_SUBSCR
+        [03] STORE_FAST 1 (best_buy)
+        [04] LOAD_CONST 0 (0)
+        [05] STORE_FAST 2 (best_profit)
+        [06] LOAD_FAST 0 (prices)
+        [07] LOAD_CONST 1 (1)
+        [08] BUILD_SLICE 1
+        [09] BINARY_SUBSCR
+        [10] GET_ITER
+        [11] LABEL for_loop_0
+        [12] FOR_ITER for_end_1
+        [13] STORE_FAST 3 (price)
+        [14] LOAD_FAST 3 (price)
+        [15] LOAD_FAST 1 (best_buy)
+        [16] COMPARE_OP <
+        [17] POP_JUMP_IF_FALSE if_else_2
+        [18] LOAD_FAST 3 (price)
+        [19] STORE_FAST 1 (best_buy)
+        [20] JUMP_FORWARD if_end_3
+        [21] LABEL if_else_2
+        [22] LOAD_NAME 0 (max)
+        [23] LOAD_FAST 2 (best_profit)
+        [24] LOAD_FAST 3 (price)
+        [25] LOAD_FAST 1 (best_buy)
+        [26] BINARY_OP SUBTRACT
+        [27] CALL 2
+        [28] STORE_FAST 2 (best_profit)
+        [29] LABEL if_end_3
+        [30] JUMP_BACKWARD for_loop_0
+        [31] LABEL for_end_1
+        [32] LOAD_FAST 2 (best_profit)
+        [33] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object max_profit at 0x1031d1cb0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_best_time_stock.py", line 1>)
+  1           LOAD_CONST               0 (<code object max_profit at 0x100eb23d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_best_time_stock.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (max_profit)
 
@@ -48,7 +151,7 @@ structure:
               RAISE_VARARGS            1
       L2:     RETURN_CONST             5 (None)
 
-Disassembly of <code object max_profit at 0x1031d1cb0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_best_time_stock.py", line 1>:
+Disassembly of <code object max_profit at 0x100eb23d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_best_time_stock.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_FAST                0 (prices)

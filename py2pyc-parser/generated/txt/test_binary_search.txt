@@ -19,11 +19,150 @@ structure:
   - Assert: binary_search([1, 3, 5, 7, 9], 1) == 0
   - Assert: binary_search([1, 3, 5, 7, 9], 7) == 3
   - Assert: binary_search([1, 3, 5, 7, 9], 2) == -1
+ir:
+  - FunctionIR: binary_search(nums, target)
+    - AssignIR: left = 0
+    - AssignIR: right = len(nums) - 1
+    - WhileIR: left <= right
+      - AssignIR: mid = (left + right) // 2
+      - IfIR: nums[mid] == target
+        - ReturnIR: mid
+      - IfIR: nums[mid] < target
+        - AssignIR: left = mid + 1
+        - ElseIR: else
+          - AssignIR: right = mid - 1
+    - ReturnIR: -1
+  - AssertIR: binary_search([1, 3, 5, 7, 9], 1) == 0
+  - AssertIR: binary_search([1, 3, 5, 7, 9], 7) == 3
+  - AssertIR: binary_search([1, 3, 5, 7, 9], 2) == -1
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['binary_search']
+    cellvars: []
+    freevars: []
+    consts: ['<code binary_search>', '(1, 3, 5, 7, 9)', '1', '0', '7', '3', '2', '-1', 'None']
+    - scope: function binary_search
+      args: argcount=2, posonly=0, kwonly=0
+      varnames: ['nums', 'target', 'left', 'right', 'mid']
+      names: ['len']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0', '1', '2', '-1']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope binary_search>', '1', '3', '5', '7', '9', '0', '2']
+    name_pool: ['binary_search']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope binary_search>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (binary_search)
+      [03] LOAD_NAME 0 (binary_search)
+      [04] LOAD_CONST 1 (1)
+      [05] LOAD_CONST 2 (3)
+      [06] LOAD_CONST 3 (5)
+      [07] LOAD_CONST 4 (7)
+      [08] LOAD_CONST 5 (9)
+      [09] BUILD_LIST 5
+      [10] LOAD_CONST 1 (1)
+      [11] CALL 2
+      [12] LOAD_CONST 6 (0)
+      [13] COMPARE_OP ==
+      [14] ASSERT_TRUE
+      [15] LOAD_NAME 0 (binary_search)
+      [16] LOAD_CONST 1 (1)
+      [17] LOAD_CONST 2 (3)
+      [18] LOAD_CONST 3 (5)
+      [19] LOAD_CONST 4 (7)
+      [20] LOAD_CONST 5 (9)
+      [21] BUILD_LIST 5
+      [22] LOAD_CONST 4 (7)
+      [23] CALL 2
+      [24] LOAD_CONST 2 (3)
+      [25] COMPARE_OP ==
+      [26] ASSERT_TRUE
+      [27] LOAD_NAME 0 (binary_search)
+      [28] LOAD_CONST 1 (1)
+      [29] LOAD_CONST 2 (3)
+      [30] LOAD_CONST 3 (5)
+      [31] LOAD_CONST 4 (7)
+      [32] LOAD_CONST 5 (9)
+      [33] BUILD_LIST 5
+      [34] LOAD_CONST 7 (2)
+      [35] CALL 2
+      [36] LOAD_CONST 1 (1)
+      [37] UNARY_NEGATIVE
+      [38] COMPARE_OP ==
+      [39] ASSERT_TRUE
+      [40] RETURN_CONST None
+    unsupported: []
+    - scope: function binary_search
+      fully_supported: True
+      const_pool: ['0', '1', '2']
+      name_pool: ['len']
+      local_pool: ['nums', 'target', 'left', 'right', 'mid']
+      instructions:
+        [00] LOAD_CONST 0 (0)
+        [01] STORE_FAST 2 (left)
+        [02] LOAD_NAME 0 (len)
+        [03] LOAD_FAST 0 (nums)
+        [04] CALL 1
+        [05] LOAD_CONST 1 (1)
+        [06] BINARY_OP SUBTRACT
+        [07] STORE_FAST 3 (right)
+        [08] LABEL while_start_0
+        [09] LOAD_FAST 2 (left)
+        [10] LOAD_FAST 3 (right)
+        [11] COMPARE_OP <=
+        [12] POP_JUMP_IF_FALSE while_end_1
+        [13] LOAD_FAST 2 (left)
+        [14] LOAD_FAST 3 (right)
+        [15] BINARY_OP ADD
+        [16] LOAD_CONST 2 (2)
+        [17] BINARY_OP FLOOR_DIVIDE
+        [18] STORE_FAST 4 (mid)
+        [19] LOAD_FAST 0 (nums)
+        [20] LOAD_FAST 4 (mid)
+        [21] BINARY_SUBSCR
+        [22] LOAD_FAST 1 (target)
+        [23] COMPARE_OP ==
+        [24] POP_JUMP_IF_FALSE if_else_2
+        [25] LOAD_FAST 4 (mid)
+        [26] RETURN_VALUE
+        [27] JUMP_FORWARD if_end_3
+        [28] LABEL if_else_2
+        [29] LABEL if_end_3
+        [30] LOAD_FAST 0 (nums)
+        [31] LOAD_FAST 4 (mid)
+        [32] BINARY_SUBSCR
+        [33] LOAD_FAST 1 (target)
+        [34] COMPARE_OP <
+        [35] POP_JUMP_IF_FALSE if_else_4
+        [36] LOAD_FAST 4 (mid)
+        [37] LOAD_CONST 1 (1)
+        [38] BINARY_OP ADD
+        [39] STORE_FAST 2 (left)
+        [40] JUMP_FORWARD if_end_5
+        [41] LABEL if_else_4
+        [42] LOAD_FAST 4 (mid)
+        [43] LOAD_CONST 1 (1)
+        [44] BINARY_OP SUBTRACT
+        [45] STORE_FAST 3 (right)
+        [46] LABEL if_end_5
+        [47] JUMP_BACKWARD while_start_0
+        [48] LABEL while_end_1
+        [49] LOAD_CONST 1 (1)
+        [50] UNARY_NEGATIVE
+        [51] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object binary_search at 0x103249920, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_binary_search.py", line 1>)
+  1           LOAD_CONST               0 (<code object binary_search at 0x100f130c0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_binary_search.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (binary_search)
 
@@ -67,7 +206,7 @@ structure:
               RAISE_VARARGS            1
       L3:     RETURN_CONST             8 (None)
 
-Disassembly of <code object binary_search at 0x103249920, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_binary_search.py", line 1>:
+Disassembly of <code object binary_search at 0x100f130c0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_binary_search.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_CONST               1 (0)

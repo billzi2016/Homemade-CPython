@@ -25,23 +25,174 @@ structure:
     - Return: result
   - Assign: head = ListNode(1, ListNode(2, ListNode(3)))
   - Assert: to_list(reverse_list(head)) == [3, 2, 1]
+ir:
+  - ClassIR: ListNode
+    - FunctionIR: __init__(self, value, next_node)
+      - AssignIR: self.value = value
+      - AssignIR: self.next = next_node
+  - FunctionIR: reverse_list(head)
+    - AssignIR: prev = None
+    - AssignIR: current = head
+    - WhileIR: current is not None
+      - AssignIR: next_node = current.next
+      - AssignIR: current.next = prev
+      - AssignIR: prev = current
+      - AssignIR: current = next_node
+    - ReturnIR: prev
+  - FunctionIR: to_list(head)
+    - AssignIR: result = []
+    - WhileIR: head is not None
+      - ExprIR: result.append(head.value)
+      - AssignIR: head = head.next
+    - ReturnIR: result
+  - AssignIR: head = ListNode(1, ListNode(2, ListNode(3)))
+  - AssertIR: to_list(reverse_list(head)) == [3, 2, 1]
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['ListNode', 'reverse_list', 'to_list', 'head']
+    cellvars: []
+    freevars: []
+    consts: ['<code ListNode>', "'ListNode'", '<code reverse_list>', '<code to_list>', '1', '2', '3', '(3, 2, 1)', 'None']
+    - scope: function ListNode
+      args: argcount=0, posonly=0, kwonly=0
+      varnames: []
+      names: ['__name__', '__module__', '__qualname__', '__firstlineno__', '__init__', '__static_attributes__']
+      cellvars: []
+      freevars: []
+      consts: ["'ListNode'", '1', 'None', '<code __init__>', "('next', 'value')", '(None,)']
+      - scope: function __init__
+        args: argcount=3, posonly=0, kwonly=0
+        varnames: ['self', 'value', 'next_node']
+        names: ['value', 'next']
+        cellvars: []
+        freevars: []
+        consts: ['None']
+    - scope: function reverse_list
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['head', 'prev', 'current', 'next_node']
+      names: ['next']
+      cellvars: []
+      freevars: []
+      consts: ['None']
+    - scope: function to_list
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['head', 'result']
+      names: ['append', 'value', 'next']
+      cellvars: []
+      freevars: []
+      consts: ['None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: False
+    const_pool: ['<scope reverse_list>', '<scope to_list>', '1', '2', '3']
+    name_pool: ['reverse_list', 'to_list', 'ListNode', 'head']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope reverse_list>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (reverse_list)
+      [03] LOAD_CONST 1 (<scope to_list>)
+      [04] MAKE_FUNCTION
+      [05] STORE_NAME 1 (to_list)
+      [06] LOAD_NAME 2 (ListNode)
+      [07] LOAD_CONST 2 (1)
+      [08] LOAD_NAME 2 (ListNode)
+      [09] LOAD_CONST 3 (2)
+      [10] LOAD_NAME 2 (ListNode)
+      [11] LOAD_CONST 4 (3)
+      [12] CALL 1
+      [13] CALL 2
+      [14] CALL 2
+      [15] STORE_NAME 3 (head)
+      [16] LOAD_NAME 1 (to_list)
+      [17] LOAD_NAME 0 (reverse_list)
+      [18] LOAD_NAME 3 (head)
+      [19] CALL 1
+      [20] CALL 1
+      [21] LOAD_CONST 4 (3)
+      [22] LOAD_CONST 3 (2)
+      [23] LOAD_CONST 2 (1)
+      [24] BUILD_LIST 3
+      [25] COMPARE_OP ==
+      [26] ASSERT_TRUE
+      [27] RETURN_CONST None
+    unsupported:
+      - line 1: unsupported statement: ClassDef
+    - scope: function reverse_list
+      fully_supported: False
+      const_pool: ['None']
+      name_pool: ['next']
+      local_pool: ['head', 'prev', 'current', 'next_node']
+      instructions:
+        [00] LOAD_CONST 0 (None)
+        [01] STORE_FAST 1 (prev)
+        [02] LOAD_FAST 0 (head)
+        [03] STORE_FAST 2 (current)
+        [04] LABEL while_start_0
+        [05] LOAD_FAST 2 (current)
+        [06] LOAD_CONST 0 (None)
+        [07] COMPARE_OP is not
+        [08] POP_JUMP_IF_FALSE while_end_1
+        [09] LOAD_FAST 2 (current)
+        [10] LOAD_ATTR 0 (next)
+        [11] STORE_FAST 3 (next_node)
+        [12] LOAD_FAST 1 (prev)
+        [13] LOAD_FAST 2 (current)
+        [14] STORE_FAST 1 (prev)
+        [15] LOAD_FAST 3 (next_node)
+        [16] STORE_FAST 2 (current)
+        [17] JUMP_BACKWARD while_start_0
+        [18] LABEL while_end_1
+        [19] LOAD_FAST 1 (prev)
+        [20] RETURN_VALUE
+      unsupported:
+        - line 12: unsupported assignment target: Attribute
+    - scope: function to_list
+      fully_supported: True
+      const_pool: ['None']
+      name_pool: ['append', 'value', 'next']
+      local_pool: ['head', 'result']
+      instructions:
+        [00] BUILD_LIST 0
+        [01] STORE_FAST 1 (result)
+        [02] LABEL while_start_0
+        [03] LOAD_FAST 0 (head)
+        [04] LOAD_CONST 0 (None)
+        [05] COMPARE_OP is not
+        [06] POP_JUMP_IF_FALSE while_end_1
+        [07] LOAD_FAST 1 (result)
+        [08] LOAD_ATTR 0 (append)
+        [09] LOAD_FAST 0 (head)
+        [10] LOAD_ATTR 1 (value)
+        [11] CALL 1
+        [12] POP_TOP
+        [13] LOAD_FAST 0 (head)
+        [14] LOAD_ATTR 2 (next)
+        [15] STORE_FAST 0 (head)
+        [16] JUMP_BACKWARD while_start_0
+        [17] LABEL while_end_1
+        [18] LOAD_FAST 1 (result)
+        [19] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
   1           LOAD_BUILD_CLASS
               PUSH_NULL
-              LOAD_CONST               0 (<code object ListNode at 0x1031c3a50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py", line 1>)
+              LOAD_CONST               0 (<code object ListNode at 0x100f5cc60, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py", line 1>)
               MAKE_FUNCTION
               LOAD_CONST               1 ('ListNode')
               CALL                     2
               STORE_NAME               0 (ListNode)
 
-  7           LOAD_CONST               2 (<code object reverse_list at 0x103183ab0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py", line 7>)
+  7           LOAD_CONST               2 (<code object reverse_list at 0x1012c8150, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py", line 7>)
               MAKE_FUNCTION
               STORE_NAME               1 (reverse_list)
 
- 18           LOAD_CONST               3 (<code object to_list at 0x1031d1f10, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py", line 18>)
+ 18           LOAD_CONST               3 (<code object to_list at 0x100eb2500, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py", line 18>)
               MAKE_FUNCTION
               STORE_NAME               2 (to_list)
 
@@ -75,7 +226,7 @@ structure:
               RAISE_VARARGS            1
       L1:     RETURN_CONST             8 (None)
 
-Disassembly of <code object ListNode at 0x1031c3a50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py", line 1>:
+Disassembly of <code object ListNode at 0x100f5cc60, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py", line 1>:
   1           RESUME                   0
               LOAD_NAME                0 (__name__)
               STORE_NAME               1 (__module__)
@@ -85,7 +236,7 @@ Disassembly of <code object ListNode at 0x1031c3a50, file "/Users/bizi/Desktop/G
               STORE_NAME               3 (__firstlineno__)
 
   2           LOAD_CONST               5 ((None,))
-              LOAD_CONST               3 (<code object __init__ at 0x1031c2e20, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py", line 2>)
+              LOAD_CONST               3 (<code object __init__ at 0x100f5cb70, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py", line 2>)
               MAKE_FUNCTION
               SET_FUNCTION_ATTRIBUTE   1 (defaults)
               STORE_NAME               4 (__init__)
@@ -93,7 +244,7 @@ Disassembly of <code object ListNode at 0x1031c3a50, file "/Users/bizi/Desktop/G
               STORE_NAME               5 (__static_attributes__)
               RETURN_CONST             2 (None)
 
-Disassembly of <code object __init__ at 0x1031c2e20, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py", line 2>:
+Disassembly of <code object __init__ at 0x100f5cb70, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py", line 2>:
   2           RESUME                   0
 
   3           LOAD_FAST_LOAD_FAST     16 (value, self)
@@ -103,7 +254,7 @@ Disassembly of <code object __init__ at 0x1031c2e20, file "/Users/bizi/Desktop/G
               STORE_ATTR               1 (next)
               RETURN_CONST             0 (None)
 
-Disassembly of <code object reverse_list at 0x103183ab0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py", line 7>:
+Disassembly of <code object reverse_list at 0x1012c8150, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py", line 7>:
   7           RESUME                   0
 
   8           LOAD_CONST               0 (None)
@@ -135,7 +286,7 @@ Disassembly of <code object reverse_list at 0x103183ab0, file "/Users/bizi/Deskt
  15   L2:     LOAD_FAST                1 (prev)
               RETURN_VALUE
 
-Disassembly of <code object to_list at 0x1031d1f10, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py", line 18>:
+Disassembly of <code object to_list at 0x100eb2500, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_reverse_linked_list.py", line 18>:
  18           RESUME                   0
 
  19           BUILD_LIST               0

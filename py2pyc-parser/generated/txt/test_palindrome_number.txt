@@ -12,11 +12,94 @@ structure:
   - Assert: is_palindrome(121) is True
   - Assert: is_palindrome(-121) is False
   - Assert: is_palindrome(10) is False
+ir:
+  - FunctionIR: is_palindrome(x)
+    - IfIR: x < 0
+      - ReturnIR: False
+    - AssignIR: text = str(x)
+    - ReturnIR: text == text[::-1]
+  - AssertIR: is_palindrome(121) is True
+  - AssertIR: is_palindrome(-121) is False
+  - AssertIR: is_palindrome(10) is False
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['is_palindrome']
+    cellvars: []
+    freevars: []
+    consts: ['<code is_palindrome>', '121', 'True', '-121', 'False', '10', 'None']
+    - scope: function is_palindrome
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['x', 'text']
+      names: ['str']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0', 'False', '-1']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope is_palindrome>', '121', 'True', 'False', '10']
+    name_pool: ['is_palindrome']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope is_palindrome>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (is_palindrome)
+      [03] LOAD_NAME 0 (is_palindrome)
+      [04] LOAD_CONST 1 (121)
+      [05] CALL 1
+      [06] LOAD_CONST 2 (True)
+      [07] COMPARE_OP is
+      [08] ASSERT_TRUE
+      [09] LOAD_NAME 0 (is_palindrome)
+      [10] LOAD_CONST 1 (121)
+      [11] UNARY_NEGATIVE
+      [12] CALL 1
+      [13] LOAD_CONST 3 (False)
+      [14] COMPARE_OP is
+      [15] ASSERT_TRUE
+      [16] LOAD_NAME 0 (is_palindrome)
+      [17] LOAD_CONST 4 (10)
+      [18] CALL 1
+      [19] LOAD_CONST 3 (False)
+      [20] COMPARE_OP is
+      [21] ASSERT_TRUE
+      [22] RETURN_CONST None
+    unsupported: []
+    - scope: function is_palindrome
+      fully_supported: True
+      const_pool: ['0', 'False', '1']
+      name_pool: ['str']
+      local_pool: ['x', 'text']
+      instructions:
+        [00] LOAD_FAST 0 (x)
+        [01] LOAD_CONST 0 (0)
+        [02] COMPARE_OP <
+        [03] POP_JUMP_IF_FALSE if_else_0
+        [04] LOAD_CONST 1 (False)
+        [05] RETURN_VALUE
+        [06] JUMP_FORWARD if_end_1
+        [07] LABEL if_else_0
+        [08] LABEL if_end_1
+        [09] LOAD_NAME 0 (str)
+        [10] LOAD_FAST 0 (x)
+        [11] CALL 1
+        [12] STORE_FAST 1 (text)
+        [13] LOAD_FAST 1 (text)
+        [14] LOAD_FAST 1 (text)
+        [15] LOAD_CONST 2 (1)
+        [16] UNARY_NEGATIVE
+        [17] BUILD_SLICE 1
+        [18] BINARY_SUBSCR
+        [19] COMPARE_OP ==
+        [20] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object is_palindrome at 0x1031b9df0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_palindrome_number.py", line 1>)
+  1           LOAD_CONST               0 (<code object is_palindrome at 0x100e5e120, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_palindrome_number.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (is_palindrome)
 
@@ -51,7 +134,7 @@ structure:
               RAISE_VARARGS            1
       L3:     RETURN_CONST             6 (None)
 
-Disassembly of <code object is_palindrome at 0x1031b9df0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_palindrome_number.py", line 1>:
+Disassembly of <code object is_palindrome at 0x100e5e120, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_palindrome_number.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_FAST                0 (x)

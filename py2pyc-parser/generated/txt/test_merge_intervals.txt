@@ -15,11 +15,139 @@ structure:
           - Expr: merged.append([start, end])
     - Return: merged
   - Assert: merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]
+ir:
+  - FunctionIR: merge_intervals(intervals)
+    - AssignIR: items = sorted(intervals)
+    - AssignIR: merged = [items[0][:]]
+    - ForIR: (start, end) in items[1:]
+      - AssignIR: last = merged[-1]
+      - IfIR: start <= last[1]
+        - AssignIR: last[1] = max(last[1], end)
+        - ElseIR: else
+          - ExprIR: merged.append([start, end])
+    - ReturnIR: merged
+  - AssertIR: merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['merge_intervals']
+    cellvars: []
+    freevars: []
+    consts: ['<code merge_intervals>', '1', '3', '2', '6', '8', '10', '15', '18', 'None']
+    - scope: function merge_intervals
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['intervals', 'items', 'merged', 'start', 'end', 'last']
+      names: ['sorted', 'max', 'append']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0', '1', '-1']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope merge_intervals>', '1', '3', '2', '6', '8', '10', '15', '18']
+    name_pool: ['merge_intervals']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope merge_intervals>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (merge_intervals)
+      [03] LOAD_NAME 0 (merge_intervals)
+      [04] LOAD_CONST 1 (1)
+      [05] LOAD_CONST 2 (3)
+      [06] BUILD_LIST 2
+      [07] LOAD_CONST 3 (2)
+      [08] LOAD_CONST 4 (6)
+      [09] BUILD_LIST 2
+      [10] LOAD_CONST 5 (8)
+      [11] LOAD_CONST 6 (10)
+      [12] BUILD_LIST 2
+      [13] LOAD_CONST 7 (15)
+      [14] LOAD_CONST 8 (18)
+      [15] BUILD_LIST 2
+      [16] BUILD_LIST 4
+      [17] CALL 1
+      [18] LOAD_CONST 1 (1)
+      [19] LOAD_CONST 4 (6)
+      [20] BUILD_LIST 2
+      [21] LOAD_CONST 5 (8)
+      [22] LOAD_CONST 6 (10)
+      [23] BUILD_LIST 2
+      [24] LOAD_CONST 7 (15)
+      [25] LOAD_CONST 8 (18)
+      [26] BUILD_LIST 2
+      [27] BUILD_LIST 3
+      [28] COMPARE_OP ==
+      [29] ASSERT_TRUE
+      [30] RETURN_CONST None
+    unsupported: []
+    - scope: function merge_intervals
+      fully_supported: True
+      const_pool: ['0', '1']
+      name_pool: ['sorted', 'max', 'append']
+      local_pool: ['intervals', 'items', 'merged', 'start', 'end', 'last']
+      instructions:
+        [00] LOAD_NAME 0 (sorted)
+        [01] LOAD_FAST 0 (intervals)
+        [02] CALL 1
+        [03] STORE_FAST 1 (items)
+        [04] LOAD_FAST 1 (items)
+        [05] LOAD_CONST 0 (0)
+        [06] BINARY_SUBSCR
+        [07] BUILD_SLICE 0
+        [08] BINARY_SUBSCR
+        [09] BUILD_LIST 1
+        [10] STORE_FAST 2 (merged)
+        [11] LOAD_FAST 1 (items)
+        [12] LOAD_CONST 1 (1)
+        [13] BUILD_SLICE 1
+        [14] BINARY_SUBSCR
+        [15] GET_ITER
+        [16] LABEL for_loop_0
+        [17] FOR_ITER for_end_1
+        [18] UNPACK_SEQUENCE 2
+        [19] STORE_FAST 3 (start)
+        [20] STORE_FAST 4 (end)
+        [21] LOAD_FAST 2 (merged)
+        [22] LOAD_CONST 1 (1)
+        [23] UNARY_NEGATIVE
+        [24] BINARY_SUBSCR
+        [25] STORE_FAST 5 (last)
+        [26] LOAD_FAST 3 (start)
+        [27] LOAD_FAST 5 (last)
+        [28] LOAD_CONST 1 (1)
+        [29] BINARY_SUBSCR
+        [30] COMPARE_OP <=
+        [31] POP_JUMP_IF_FALSE if_else_2
+        [32] LOAD_NAME 1 (max)
+        [33] LOAD_FAST 5 (last)
+        [34] LOAD_CONST 1 (1)
+        [35] BINARY_SUBSCR
+        [36] LOAD_FAST 4 (end)
+        [37] CALL 2
+        [38] LOAD_FAST 5 (last)
+        [39] LOAD_CONST 1 (1)
+        [40] STORE_SUBSCR
+        [41] JUMP_FORWARD if_end_3
+        [42] LABEL if_else_2
+        [43] LOAD_FAST 2 (merged)
+        [44] LOAD_ATTR 2 (append)
+        [45] LOAD_FAST 3 (start)
+        [46] LOAD_FAST 4 (end)
+        [47] BUILD_LIST 2
+        [48] CALL 1
+        [49] POP_TOP
+        [50] LABEL if_end_3
+        [51] JUMP_BACKWARD for_loop_0
+        [52] LABEL for_end_1
+        [53] LOAD_FAST 2 (merged)
+        [54] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object merge_intervals at 0x103196430, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_intervals.py", line 1>)
+  1           LOAD_CONST               0 (<code object merge_intervals at 0x100e36430, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_intervals.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (merge_intervals)
 
@@ -55,7 +183,7 @@ structure:
               RAISE_VARARGS            1
       L1:     RETURN_CONST             9 (None)
 
-Disassembly of <code object merge_intervals at 0x103196430, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_intervals.py", line 1>:
+Disassembly of <code object merge_intervals at 0x100e36430, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_intervals.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_GLOBAL              1 (sorted + NULL)

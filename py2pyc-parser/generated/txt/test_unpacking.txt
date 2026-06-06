@@ -14,6 +14,86 @@ structure:
   - Assert: rest == [3, 4]
   - Assert: (x, y) == (5, 6)
   - Assert: merged == [1, 2, 3, 4, 5, 6]
+ir:
+  - AssignIR: nums = [1, 2, 3, 4]
+  - AssignIR: (a, b, *rest) = nums
+  - AssignIR: pair = (5, 6)
+  - AssignIR: (x, y) = pair
+  - AssignIR: merged = [*nums, *pair]
+  - AssertIR: a == 1
+  - AssertIR: b == 2
+  - AssertIR: rest == [3, 4]
+  - AssertIR: (x, y) == (5, 6)
+  - AssertIR: merged == [1, 2, 3, 4, 5, 6]
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['nums', 'a', 'b', 'rest', 'pair', 'x', 'y', 'merged']
+    cellvars: []
+    freevars: []
+    consts: ['(1, 2, 3, 4)', '(5, 6)', '1', '2', '3', '4', '(1, 2, 3, 4, 5, 6)', 'None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: False
+    const_pool: ['1', '2', '3', '4', '5', '6']
+    name_pool: ['nums', 'a', 'b', 'pair', 'x', 'y', 'rest', 'merged']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (1)
+      [01] LOAD_CONST 1 (2)
+      [02] LOAD_CONST 2 (3)
+      [03] LOAD_CONST 3 (4)
+      [04] BUILD_LIST 4
+      [05] STORE_NAME 0 (nums)
+      [06] LOAD_NAME 0 (nums)
+      [07] UNPACK_SEQUENCE 3
+      [08] STORE_NAME 1 (a)
+      [09] STORE_NAME 2 (b)
+      [10] LOAD_CONST 4 (5)
+      [11] LOAD_CONST 5 (6)
+      [12] BUILD_TUPLE 2
+      [13] STORE_NAME 3 (pair)
+      [14] LOAD_NAME 3 (pair)
+      [15] UNPACK_SEQUENCE 2
+      [16] STORE_NAME 4 (x)
+      [17] STORE_NAME 5 (y)
+      [18] LOAD_NAME 1 (a)
+      [19] LOAD_CONST 0 (1)
+      [20] COMPARE_OP ==
+      [21] ASSERT_TRUE
+      [22] LOAD_NAME 2 (b)
+      [23] LOAD_CONST 1 (2)
+      [24] COMPARE_OP ==
+      [25] ASSERT_TRUE
+      [26] LOAD_NAME 6 (rest)
+      [27] LOAD_CONST 2 (3)
+      [28] LOAD_CONST 3 (4)
+      [29] BUILD_LIST 2
+      [30] COMPARE_OP ==
+      [31] ASSERT_TRUE
+      [32] LOAD_NAME 4 (x)
+      [33] LOAD_NAME 5 (y)
+      [34] BUILD_TUPLE 2
+      [35] LOAD_CONST 4 (5)
+      [36] LOAD_CONST 5 (6)
+      [37] BUILD_TUPLE 2
+      [38] COMPARE_OP ==
+      [39] ASSERT_TRUE
+      [40] LOAD_NAME 7 (merged)
+      [41] LOAD_CONST 0 (1)
+      [42] LOAD_CONST 1 (2)
+      [43] LOAD_CONST 2 (3)
+      [44] LOAD_CONST 3 (4)
+      [45] LOAD_CONST 4 (5)
+      [46] LOAD_CONST 5 (6)
+      [47] BUILD_LIST 6
+      [48] COMPARE_OP ==
+      [49] ASSERT_TRUE
+      [50] RETURN_CONST None
+    unsupported:
+      - line 2: unsupported assignment target: Starred
+      - line 7: unsupported expression: Starred
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0

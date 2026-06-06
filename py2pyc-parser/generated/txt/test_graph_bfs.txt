@@ -18,11 +18,141 @@ structure:
     - Return: order
   - Assign: graph = {'A': ['B', 'C'], 'B': ['D'], 'C': ['E'], 'D': [], 'E': []}
   - Assert: bfs(graph, 'A') == ['A', 'B', 'C', 'D', 'E']
+ir:
+  - FunctionIR: bfs(graph, start)
+    - AssignIR: seen = {start}
+    - AssignIR: queue = [start]
+    - AssignIR: order = []
+    - WhileIR: queue
+      - AssignIR: node = queue.pop(0)
+      - ExprIR: order.append(node)
+      - ForIR: neighbor in graph.get(node, [])
+        - IfIR: neighbor not in seen
+          - ExprIR: seen.add(neighbor)
+          - ExprIR: queue.append(neighbor)
+    - ReturnIR: order
+  - AssignIR: graph = {'A': ['B', 'C'], 'B': ['D'], 'C': ['E'], 'D': [], 'E': []}
+  - AssertIR: bfs(graph, 'A') == ['A', 'B', 'C', 'D', 'E']
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['bfs', 'graph']
+    cellvars: []
+    freevars: []
+    consts: ['<code bfs>', "'B'", "'C'", "'D'", "'E'", "('A', 'B', 'C', 'D', 'E')", "'A'", 'None']
+    - scope: function bfs
+      args: argcount=2, posonly=0, kwonly=0
+      varnames: ['graph', 'start', 'seen', 'queue', 'order', 'node', 'neighbor']
+      names: ['pop', 'append', 'get', 'add']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope bfs>', "'A'", "'B'", "'C'", "'D'", "'E'"]
+    name_pool: ['bfs', 'graph']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope bfs>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (bfs)
+      [03] LOAD_CONST 1 ('A')
+      [04] LOAD_CONST 2 ('B')
+      [05] LOAD_CONST 3 ('C')
+      [06] BUILD_LIST 2
+      [07] LOAD_CONST 2 ('B')
+      [08] LOAD_CONST 4 ('D')
+      [09] BUILD_LIST 1
+      [10] LOAD_CONST 3 ('C')
+      [11] LOAD_CONST 5 ('E')
+      [12] BUILD_LIST 1
+      [13] LOAD_CONST 4 ('D')
+      [14] BUILD_LIST 0
+      [15] LOAD_CONST 5 ('E')
+      [16] BUILD_LIST 0
+      [17] BUILD_MAP 5
+      [18] STORE_NAME 1 (graph)
+      [19] LOAD_NAME 0 (bfs)
+      [20] LOAD_NAME 1 (graph)
+      [21] LOAD_CONST 1 ('A')
+      [22] CALL 2
+      [23] LOAD_CONST 1 ('A')
+      [24] LOAD_CONST 2 ('B')
+      [25] LOAD_CONST 3 ('C')
+      [26] LOAD_CONST 4 ('D')
+      [27] LOAD_CONST 5 ('E')
+      [28] BUILD_LIST 5
+      [29] COMPARE_OP ==
+      [30] ASSERT_TRUE
+      [31] RETURN_CONST None
+    unsupported: []
+    - scope: function bfs
+      fully_supported: True
+      const_pool: ['0']
+      name_pool: ['pop', 'append', 'get', 'add']
+      local_pool: ['graph', 'start', 'seen', 'queue', 'order', 'node', 'neighbor']
+      instructions:
+        [00] LOAD_FAST 1 (start)
+        [01] BUILD_SET 1
+        [02] STORE_FAST 2 (seen)
+        [03] LOAD_FAST 1 (start)
+        [04] BUILD_LIST 1
+        [05] STORE_FAST 3 (queue)
+        [06] BUILD_LIST 0
+        [07] STORE_FAST 4 (order)
+        [08] LABEL while_start_0
+        [09] LOAD_FAST 3 (queue)
+        [10] POP_JUMP_IF_FALSE while_end_1
+        [11] LOAD_FAST 3 (queue)
+        [12] LOAD_ATTR 0 (pop)
+        [13] LOAD_CONST 0 (0)
+        [14] CALL 1
+        [15] STORE_FAST 5 (node)
+        [16] LOAD_FAST 4 (order)
+        [17] LOAD_ATTR 1 (append)
+        [18] LOAD_FAST 5 (node)
+        [19] CALL 1
+        [20] POP_TOP
+        [21] LOAD_FAST 0 (graph)
+        [22] LOAD_ATTR 2 (get)
+        [23] LOAD_FAST 5 (node)
+        [24] BUILD_LIST 0
+        [25] CALL 2
+        [26] GET_ITER
+        [27] LABEL for_loop_2
+        [28] FOR_ITER for_end_3
+        [29] STORE_FAST 6 (neighbor)
+        [30] LOAD_FAST 6 (neighbor)
+        [31] LOAD_FAST 2 (seen)
+        [32] COMPARE_OP not in
+        [33] POP_JUMP_IF_FALSE if_else_4
+        [34] LOAD_FAST 2 (seen)
+        [35] LOAD_ATTR 3 (add)
+        [36] LOAD_FAST 6 (neighbor)
+        [37] CALL 1
+        [38] POP_TOP
+        [39] LOAD_FAST 3 (queue)
+        [40] LOAD_ATTR 1 (append)
+        [41] LOAD_FAST 6 (neighbor)
+        [42] CALL 1
+        [43] POP_TOP
+        [44] JUMP_FORWARD if_end_5
+        [45] LABEL if_else_4
+        [46] LABEL if_end_5
+        [47] JUMP_BACKWARD for_loop_2
+        [48] LABEL for_end_3
+        [49] JUMP_BACKWARD while_start_0
+        [50] LABEL while_end_1
+        [51] LOAD_FAST 4 (order)
+        [52] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object bfs at 0x10311a810, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_graph_bfs.py", line 1>)
+  1           LOAD_CONST               0 (<code object bfs at 0x100ddf2f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_graph_bfs.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (bfs)
 
@@ -58,7 +188,7 @@ structure:
               RAISE_VARARGS            1
       L1:     RETURN_CONST             7 (None)
 
-Disassembly of <code object bfs at 0x10311a810, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_graph_bfs.py", line 1>:
+Disassembly of <code object bfs at 0x100ddf2f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_graph_bfs.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_FAST                1 (start)

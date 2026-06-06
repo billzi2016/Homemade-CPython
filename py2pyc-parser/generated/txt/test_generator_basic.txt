@@ -10,11 +10,78 @@ structure:
       - AugAssign: n -= 1
   - Assign: gen = countdown(3)
   - Assert: list(gen) == [3, 2, 1]
+ir:
+  - FunctionIR: countdown(n)
+    - WhileIR: n > 0
+      - ExprIR: (yield n)
+      - AugAssignIR: n -= 1
+  - AssignIR: gen = countdown(3)
+  - AssertIR: list(gen) == [3, 2, 1]
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['countdown', 'gen', 'list']
+    cellvars: []
+    freevars: []
+    consts: ['<code countdown>', '3', '(3, 2, 1)', 'None']
+    - scope: function countdown
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['n']
+      names: []
+      cellvars: []
+      freevars: []
+      consts: ['None', '0', '1']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: False
+    const_pool: ['<scope countdown>', '3', '2', '1']
+    name_pool: ['countdown', 'gen', 'list']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope countdown>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (countdown)
+      [03] LOAD_NAME 0 (countdown)
+      [04] LOAD_CONST 1 (3)
+      [05] CALL 1
+      [06] STORE_NAME 1 (gen)
+      [07] LOAD_NAME 2 (list)
+      [08] LOAD_NAME 1 (gen)
+      [09] CALL 1
+      [10] LOAD_CONST 1 (3)
+      [11] LOAD_CONST 2 (2)
+      [12] LOAD_CONST 3 (1)
+      [13] BUILD_LIST 3
+      [14] COMPARE_OP ==
+      [15] ASSERT_TRUE
+      [16] RETURN_CONST None
+    unsupported: []
+    - scope: function countdown
+      fully_supported: False
+      const_pool: ['0', '1']
+      name_pool: []
+      local_pool: ['n']
+      instructions:
+        [00] LABEL while_start_0
+        [01] LOAD_FAST 0 (n)
+        [02] LOAD_CONST 0 (0)
+        [03] COMPARE_OP >
+        [04] POP_JUMP_IF_FALSE while_end_1
+        [05] LOAD_FAST 0 (n)
+        [06] LOAD_CONST 1 (1)
+        [07] BINARY_OP SUBTRACT
+        [08] STORE_FAST 0 (n)
+        [09] JUMP_BACKWARD while_start_0
+        [10] LABEL while_end_1
+        [11] RETURN_CONST None
+      unsupported:
+        - line 3: unsupported expression: Yield
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object countdown at 0x1031ba010, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_generator_basic.py", line 1>)
+  1           LOAD_CONST               0 (<code object countdown at 0x100e5e450, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_generator_basic.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (countdown)
 
@@ -37,7 +104,7 @@ structure:
               RAISE_VARARGS            1
       L1:     RETURN_CONST             3 (None)
 
-Disassembly of <code object countdown at 0x1031ba010, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_generator_basic.py", line 1>:
+Disassembly of <code object countdown at 0x100e5e450, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_generator_basic.py", line 1>:
    1           RETURN_GENERATOR
                POP_TOP
        L1:     RESUME                   0

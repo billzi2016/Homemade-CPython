@@ -16,11 +16,109 @@ structure:
         - Break: break
     - Return: result
   - Assert: collect_values(10) == [1, 3, 5]
+ir:
+  - FunctionIR: collect_values(limit)
+    - AssignIR: result = []
+    - AssignIR: number = 0
+    - WhileIR: number < limit
+      - AugAssignIR: number += 1
+      - IfIR: number % 2 == 0
+        - ContinueIR: continue
+      - ExprIR: result.append(number)
+      - IfIR: len(result) == 3
+        - BreakIR: break
+    - ReturnIR: result
+  - AssertIR: collect_values(10) == [1, 3, 5]
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['collect_values']
+    cellvars: []
+    freevars: []
+    consts: ['<code collect_values>', '10', '(1, 3, 5)', 'None']
+    - scope: function collect_values
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['limit', 'result', 'number']
+      names: ['append', 'len']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0', '1', '2', '3']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope collect_values>', '10', '1', '3', '5']
+    name_pool: ['collect_values']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope collect_values>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (collect_values)
+      [03] LOAD_NAME 0 (collect_values)
+      [04] LOAD_CONST 1 (10)
+      [05] CALL 1
+      [06] LOAD_CONST 2 (1)
+      [07] LOAD_CONST 3 (3)
+      [08] LOAD_CONST 4 (5)
+      [09] BUILD_LIST 3
+      [10] COMPARE_OP ==
+      [11] ASSERT_TRUE
+      [12] RETURN_CONST None
+    unsupported: []
+    - scope: function collect_values
+      fully_supported: True
+      const_pool: ['0', '1', '2', '3']
+      name_pool: ['append', 'len']
+      local_pool: ['limit', 'result', 'number']
+      instructions:
+        [00] BUILD_LIST 0
+        [01] STORE_FAST 1 (result)
+        [02] LOAD_CONST 0 (0)
+        [03] STORE_FAST 2 (number)
+        [04] LABEL while_start_0
+        [05] LOAD_FAST 2 (number)
+        [06] LOAD_FAST 0 (limit)
+        [07] COMPARE_OP <
+        [08] POP_JUMP_IF_FALSE while_end_1
+        [09] LOAD_FAST 2 (number)
+        [10] LOAD_CONST 1 (1)
+        [11] BINARY_OP ADD
+        [12] STORE_FAST 2 (number)
+        [13] LOAD_FAST 2 (number)
+        [14] LOAD_CONST 2 (2)
+        [15] BINARY_OP MODULO
+        [16] LOAD_CONST 0 (0)
+        [17] COMPARE_OP ==
+        [18] POP_JUMP_IF_FALSE if_else_2
+        [19] JUMP_BACKWARD while_start_0
+        [20] JUMP_FORWARD if_end_3
+        [21] LABEL if_else_2
+        [22] LABEL if_end_3
+        [23] LOAD_FAST 1 (result)
+        [24] LOAD_ATTR 0 (append)
+        [25] LOAD_FAST 2 (number)
+        [26] CALL 1
+        [27] POP_TOP
+        [28] LOAD_NAME 1 (len)
+        [29] LOAD_FAST 1 (result)
+        [30] CALL 1
+        [31] LOAD_CONST 3 (3)
+        [32] COMPARE_OP ==
+        [33] POP_JUMP_IF_FALSE if_else_4
+        [34] JUMP_FORWARD while_end_1
+        [35] JUMP_FORWARD if_end_5
+        [36] LABEL if_else_4
+        [37] LABEL if_end_5
+        [38] JUMP_BACKWARD while_start_0
+        [39] LABEL while_end_1
+        [40] LOAD_FAST 1 (result)
+        [41] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object collect_values at 0x103254df0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_for_while_break_continue.py", line 1>)
+  1           LOAD_CONST               0 (<code object collect_values at 0x100f294d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_for_while_break_continue.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (collect_values)
 
@@ -37,7 +135,7 @@ structure:
               RAISE_VARARGS            1
       L1:     RETURN_CONST             3 (None)
 
-Disassembly of <code object collect_values at 0x103254df0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_for_while_break_continue.py", line 1>:
+Disassembly of <code object collect_values at 0x100f294d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_for_while_break_continue.py", line 1>:
   1           RESUME                   0
 
   2           BUILD_LIST               0

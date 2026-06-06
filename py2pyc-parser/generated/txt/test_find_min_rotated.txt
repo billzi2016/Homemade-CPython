@@ -16,11 +16,121 @@ structure:
     - Return: nums[left]
   - Assert: find_min([3, 4, 5, 1, 2]) == 1
   - Assert: find_min([11, 13, 15, 17]) == 11
+ir:
+  - FunctionIR: find_min(nums)
+    - AssignIR: left = 0
+    - AssignIR: right = len(nums) - 1
+    - WhileIR: left < right
+      - AssignIR: mid = (left + right) // 2
+      - IfIR: nums[mid] > nums[right]
+        - AssignIR: left = mid + 1
+        - ElseIR: else
+          - AssignIR: right = mid
+    - ReturnIR: nums[left]
+  - AssertIR: find_min([3, 4, 5, 1, 2]) == 1
+  - AssertIR: find_min([11, 13, 15, 17]) == 11
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['find_min']
+    cellvars: []
+    freevars: []
+    consts: ['<code find_min>', '(3, 4, 5, 1, 2)', '1', '(11, 13, 15, 17)', '11', 'None']
+    - scope: function find_min
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['nums', 'left', 'right', 'mid']
+      names: ['len']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0', '1', '2']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope find_min>', '3', '4', '5', '1', '2', '11', '13', '15', '17']
+    name_pool: ['find_min']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope find_min>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (find_min)
+      [03] LOAD_NAME 0 (find_min)
+      [04] LOAD_CONST 1 (3)
+      [05] LOAD_CONST 2 (4)
+      [06] LOAD_CONST 3 (5)
+      [07] LOAD_CONST 4 (1)
+      [08] LOAD_CONST 5 (2)
+      [09] BUILD_LIST 5
+      [10] CALL 1
+      [11] LOAD_CONST 4 (1)
+      [12] COMPARE_OP ==
+      [13] ASSERT_TRUE
+      [14] LOAD_NAME 0 (find_min)
+      [15] LOAD_CONST 6 (11)
+      [16] LOAD_CONST 7 (13)
+      [17] LOAD_CONST 8 (15)
+      [18] LOAD_CONST 9 (17)
+      [19] BUILD_LIST 4
+      [20] CALL 1
+      [21] LOAD_CONST 6 (11)
+      [22] COMPARE_OP ==
+      [23] ASSERT_TRUE
+      [24] RETURN_CONST None
+    unsupported: []
+    - scope: function find_min
+      fully_supported: True
+      const_pool: ['0', '1', '2']
+      name_pool: ['len']
+      local_pool: ['nums', 'left', 'right', 'mid']
+      instructions:
+        [00] LOAD_CONST 0 (0)
+        [01] STORE_FAST 1 (left)
+        [02] LOAD_NAME 0 (len)
+        [03] LOAD_FAST 0 (nums)
+        [04] CALL 1
+        [05] LOAD_CONST 1 (1)
+        [06] BINARY_OP SUBTRACT
+        [07] STORE_FAST 2 (right)
+        [08] LABEL while_start_0
+        [09] LOAD_FAST 1 (left)
+        [10] LOAD_FAST 2 (right)
+        [11] COMPARE_OP <
+        [12] POP_JUMP_IF_FALSE while_end_1
+        [13] LOAD_FAST 1 (left)
+        [14] LOAD_FAST 2 (right)
+        [15] BINARY_OP ADD
+        [16] LOAD_CONST 2 (2)
+        [17] BINARY_OP FLOOR_DIVIDE
+        [18] STORE_FAST 3 (mid)
+        [19] LOAD_FAST 0 (nums)
+        [20] LOAD_FAST 3 (mid)
+        [21] BINARY_SUBSCR
+        [22] LOAD_FAST 0 (nums)
+        [23] LOAD_FAST 2 (right)
+        [24] BINARY_SUBSCR
+        [25] COMPARE_OP >
+        [26] POP_JUMP_IF_FALSE if_else_2
+        [27] LOAD_FAST 3 (mid)
+        [28] LOAD_CONST 1 (1)
+        [29] BINARY_OP ADD
+        [30] STORE_FAST 1 (left)
+        [31] JUMP_FORWARD if_end_3
+        [32] LABEL if_else_2
+        [33] LOAD_FAST 3 (mid)
+        [34] STORE_FAST 2 (right)
+        [35] LABEL if_end_3
+        [36] JUMP_BACKWARD while_start_0
+        [37] LABEL while_end_1
+        [38] LOAD_FAST 0 (nums)
+        [39] LOAD_FAST 1 (left)
+        [40] BINARY_SUBSCR
+        [41] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object find_min at 0x1031c9e30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_find_min_rotated.py", line 1>)
+  1           LOAD_CONST               0 (<code object find_min at 0x100e5abf0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_find_min_rotated.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (find_min)
 
@@ -49,7 +159,7 @@ structure:
               RAISE_VARARGS            1
       L2:     RETURN_CONST             5 (None)
 
-Disassembly of <code object find_min at 0x1031c9e30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_find_min_rotated.py", line 1>:
+Disassembly of <code object find_min at 0x100e5abf0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_find_min_rotated.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_CONST               1 (0)

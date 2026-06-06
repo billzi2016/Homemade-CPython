@@ -12,11 +12,108 @@ structure:
     - Return: min(prev1, prev2)
   - Assert: min_cost_climbing_stairs([10, 15, 20]) == 15
   - Assert: min_cost_climbing_stairs([1, 100, 1, 1, 1, 100, 1, 1, 100, 1]) == 6
+ir:
+  - FunctionIR: min_cost_climbing_stairs(cost)
+    - AssignIR: prev2 = 0
+    - AssignIR: prev1 = 0
+    - ForIR: value in reversed(cost)
+      - AssignIR: (prev2, prev1) = (prev1, min(prev1, prev2) + value)
+    - ReturnIR: min(prev1, prev2)
+  - AssertIR: min_cost_climbing_stairs([10, 15, 20]) == 15
+  - AssertIR: min_cost_climbing_stairs([1, 100, 1, 1, 1, 100, 1, 1, 100, 1]) == 6
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['min_cost_climbing_stairs']
+    cellvars: []
+    freevars: []
+    consts: ['<code min_cost_climbing_stairs>', '(10, 15, 20)', '15', '(1, 100, 1, 1, 1, 100, 1, 1, 100, 1)', '6', 'None']
+    - scope: function min_cost_climbing_stairs
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['cost', 'prev2', 'prev1', 'value']
+      names: ['reversed', 'min']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope min_cost_climbing_stairs>', '10', '15', '20', '1', '100', '6']
+    name_pool: ['min_cost_climbing_stairs']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope min_cost_climbing_stairs>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (min_cost_climbing_stairs)
+      [03] LOAD_NAME 0 (min_cost_climbing_stairs)
+      [04] LOAD_CONST 1 (10)
+      [05] LOAD_CONST 2 (15)
+      [06] LOAD_CONST 3 (20)
+      [07] BUILD_LIST 3
+      [08] CALL 1
+      [09] LOAD_CONST 2 (15)
+      [10] COMPARE_OP ==
+      [11] ASSERT_TRUE
+      [12] LOAD_NAME 0 (min_cost_climbing_stairs)
+      [13] LOAD_CONST 4 (1)
+      [14] LOAD_CONST 5 (100)
+      [15] LOAD_CONST 4 (1)
+      [16] LOAD_CONST 4 (1)
+      [17] LOAD_CONST 4 (1)
+      [18] LOAD_CONST 5 (100)
+      [19] LOAD_CONST 4 (1)
+      [20] LOAD_CONST 4 (1)
+      [21] LOAD_CONST 5 (100)
+      [22] LOAD_CONST 4 (1)
+      [23] BUILD_LIST 10
+      [24] CALL 1
+      [25] LOAD_CONST 6 (6)
+      [26] COMPARE_OP ==
+      [27] ASSERT_TRUE
+      [28] RETURN_CONST None
+    unsupported: []
+    - scope: function min_cost_climbing_stairs
+      fully_supported: True
+      const_pool: ['0']
+      name_pool: ['reversed', 'min']
+      local_pool: ['cost', 'prev2', 'prev1', 'value']
+      instructions:
+        [00] LOAD_CONST 0 (0)
+        [01] STORE_FAST 1 (prev2)
+        [02] LOAD_CONST 0 (0)
+        [03] STORE_FAST 2 (prev1)
+        [04] LOAD_NAME 0 (reversed)
+        [05] LOAD_FAST 0 (cost)
+        [06] CALL 1
+        [07] GET_ITER
+        [08] LABEL for_loop_0
+        [09] FOR_ITER for_end_1
+        [10] STORE_FAST 3 (value)
+        [11] LOAD_FAST 2 (prev1)
+        [12] LOAD_NAME 1 (min)
+        [13] LOAD_FAST 2 (prev1)
+        [14] LOAD_FAST 1 (prev2)
+        [15] CALL 2
+        [16] LOAD_FAST 3 (value)
+        [17] BINARY_OP ADD
+        [18] BUILD_TUPLE 2
+        [19] UNPACK_SEQUENCE 2
+        [20] STORE_FAST 1 (prev2)
+        [21] STORE_FAST 2 (prev1)
+        [22] JUMP_BACKWARD for_loop_0
+        [23] LABEL for_end_1
+        [24] LOAD_NAME 1 (min)
+        [25] LOAD_FAST 2 (prev1)
+        [26] LOAD_FAST 1 (prev2)
+        [27] CALL 2
+        [28] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object min_cost_climbing_stairs at 0x1031d1de0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_cost_climbing_stairs.py", line 1>)
+  1           LOAD_CONST               0 (<code object min_cost_climbing_stairs at 0x100eb23d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_cost_climbing_stairs.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (min_cost_climbing_stairs)
 
@@ -45,7 +142,7 @@ structure:
               RAISE_VARARGS            1
       L2:     RETURN_CONST             5 (None)
 
-Disassembly of <code object min_cost_climbing_stairs at 0x1031d1de0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_cost_climbing_stairs.py", line 1>:
+Disassembly of <code object min_cost_climbing_stairs at 0x100eb23d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_cost_climbing_stairs.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_CONST               1 (0)

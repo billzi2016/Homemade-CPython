@@ -22,11 +22,252 @@ structure:
     - Return: True
   - Assign: board = [['5', '3', '.', '.', '7', '.', '.', '.', '.'], ['6', '.', '.', '1', '9', '5', '.', '.', '.'], ['.', '9', '8', '.', '.', '.', '.', '6', '.'], ['8', '.', '.', '.', '6', '.', '.', '.', '3'], ['4', '.', '.', '8', '.', '3', '.', '.', '1'], ['7', '.', '.', '.', '2', '.', '.', '.', '6'], ['.', '6', '.', '.', '.', '.', '2', '8', '.'], ['.', '.', '.', '4', '1', '9', '.', '.', '5'], ['.', '.', '.', '.', '8', '.', '.', '7', '9']]
   - Assert: is_valid_sudoku(board) is True
+ir:
+  - FunctionIR: is_valid_sudoku(board)
+    - AssignIR: rows = [set() for _ in range(9)]
+    - AssignIR: cols = [set() for _ in range(9)]
+    - AssignIR: boxes = [set() for _ in range(9)]
+    - ForIR: row in range(9)
+      - ForIR: col in range(9)
+        - AssignIR: value = board[row][col]
+        - IfIR: value == '.'
+          - ContinueIR: continue
+        - AssignIR: box_index = row // 3 * 3 + col // 3
+        - IfIR: value in rows[row] or value in cols[col] or value in boxes[box_index]
+          - ReturnIR: False
+        - ExprIR: rows[row].add(value)
+        - ExprIR: cols[col].add(value)
+        - ExprIR: boxes[box_index].add(value)
+    - ReturnIR: True
+  - AssignIR: board = [['5', '3', '.', '.', '7', '.', '.', '.', '.'], ['6', '.', '.', '1', '9', '5', '.', '.', '.'], ['.', '9', '8', '.', '.', '.', '.', '6', '.'], ['8', '.', '.', '.', '6', '.', '.', '.', '3'], ['4', '.', '.', '8', '.', '3', '.', '.', '1'], ['7', '.', '.', '.', '2', '.', '.', '.', '6'], ['.', '6', '.', '.', '.', '.', '2', '8', '.'], ['.', '.', '.', '4', '1', '9', '.', '.', '5'], ['.', '.', '.', '.', '8', '.', '.', '7', '9']]
+  - AssertIR: is_valid_sudoku(board) is True
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['is_valid_sudoku', 'board']
+    cellvars: []
+    freevars: []
+    consts: ['<code is_valid_sudoku>', "('5', '3', '.', '.', '7', '.', '.', '.', '.')", "('6', '.', '.', '1', '9', '5', '.', '.', '.')", "('.', '9', '8', '.', '.', '.', '.', '6', '.')", "('8', '.', '.', '.', '6', '.', '.', '.', '3')", "('4', '.', '.', '8', '.', '3', '.', '.', '1')", "('7', '.', '.', '.', '2', '.', '.', '.', '6')", "('.', '6', '.', '.', '.', '.', '2', '8', '.')", "('.', '.', '.', '4', '1', '9', '.', '.', '5')", "('.', '.', '.', '.', '8', '.', '.', '7', '9')", 'True', 'None']
+    - scope: function is_valid_sudoku
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['board', '_', 'rows', 'cols', 'boxes', 'row', 'col', 'value', 'box_index']
+      names: ['range', 'set', 'add']
+      cellvars: []
+      freevars: []
+      consts: ['None', '9', "'.'", '3', 'False', 'True']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: False
+    const_pool: ['<scope is_valid_sudoku>', "'5'", "'3'", "'.'", "'7'", "'6'", "'1'", "'9'", "'8'", "'4'", "'2'", 'True']
+    name_pool: ['is_valid_sudoku', 'board']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope is_valid_sudoku>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (is_valid_sudoku)
+      [03] LOAD_CONST 1 ('5')
+      [04] LOAD_CONST 2 ('3')
+      [05] LOAD_CONST 3 ('.')
+      [06] LOAD_CONST 3 ('.')
+      [07] LOAD_CONST 4 ('7')
+      [08] LOAD_CONST 3 ('.')
+      [09] LOAD_CONST 3 ('.')
+      [10] LOAD_CONST 3 ('.')
+      [11] LOAD_CONST 3 ('.')
+      [12] BUILD_LIST 9
+      [13] LOAD_CONST 5 ('6')
+      [14] LOAD_CONST 3 ('.')
+      [15] LOAD_CONST 3 ('.')
+      [16] LOAD_CONST 6 ('1')
+      [17] LOAD_CONST 7 ('9')
+      [18] LOAD_CONST 1 ('5')
+      [19] LOAD_CONST 3 ('.')
+      [20] LOAD_CONST 3 ('.')
+      [21] LOAD_CONST 3 ('.')
+      [22] BUILD_LIST 9
+      [23] LOAD_CONST 3 ('.')
+      [24] LOAD_CONST 7 ('9')
+      [25] LOAD_CONST 8 ('8')
+      [26] LOAD_CONST 3 ('.')
+      [27] LOAD_CONST 3 ('.')
+      [28] LOAD_CONST 3 ('.')
+      [29] LOAD_CONST 3 ('.')
+      [30] LOAD_CONST 5 ('6')
+      [31] LOAD_CONST 3 ('.')
+      [32] BUILD_LIST 9
+      [33] LOAD_CONST 8 ('8')
+      [34] LOAD_CONST 3 ('.')
+      [35] LOAD_CONST 3 ('.')
+      [36] LOAD_CONST 3 ('.')
+      [37] LOAD_CONST 5 ('6')
+      [38] LOAD_CONST 3 ('.')
+      [39] LOAD_CONST 3 ('.')
+      [40] LOAD_CONST 3 ('.')
+      [41] LOAD_CONST 2 ('3')
+      [42] BUILD_LIST 9
+      [43] LOAD_CONST 9 ('4')
+      [44] LOAD_CONST 3 ('.')
+      [45] LOAD_CONST 3 ('.')
+      [46] LOAD_CONST 8 ('8')
+      [47] LOAD_CONST 3 ('.')
+      [48] LOAD_CONST 2 ('3')
+      [49] LOAD_CONST 3 ('.')
+      [50] LOAD_CONST 3 ('.')
+      [51] LOAD_CONST 6 ('1')
+      [52] BUILD_LIST 9
+      [53] LOAD_CONST 4 ('7')
+      [54] LOAD_CONST 3 ('.')
+      [55] LOAD_CONST 3 ('.')
+      [56] LOAD_CONST 3 ('.')
+      [57] LOAD_CONST 10 ('2')
+      [58] LOAD_CONST 3 ('.')
+      [59] LOAD_CONST 3 ('.')
+      [60] LOAD_CONST 3 ('.')
+      [61] LOAD_CONST 5 ('6')
+      [62] BUILD_LIST 9
+      [63] LOAD_CONST 3 ('.')
+      [64] LOAD_CONST 5 ('6')
+      [65] LOAD_CONST 3 ('.')
+      [66] LOAD_CONST 3 ('.')
+      [67] LOAD_CONST 3 ('.')
+      [68] LOAD_CONST 3 ('.')
+      [69] LOAD_CONST 10 ('2')
+      [70] LOAD_CONST 8 ('8')
+      [71] LOAD_CONST 3 ('.')
+      [72] BUILD_LIST 9
+      [73] LOAD_CONST 3 ('.')
+      [74] LOAD_CONST 3 ('.')
+      [75] LOAD_CONST 3 ('.')
+      [76] LOAD_CONST 9 ('4')
+      [77] LOAD_CONST 6 ('1')
+      [78] LOAD_CONST 7 ('9')
+      [79] LOAD_CONST 3 ('.')
+      [80] LOAD_CONST 3 ('.')
+      [81] LOAD_CONST 1 ('5')
+      [82] BUILD_LIST 9
+      [83] LOAD_CONST 3 ('.')
+      [84] LOAD_CONST 3 ('.')
+      [85] LOAD_CONST 3 ('.')
+      [86] LOAD_CONST 3 ('.')
+      [87] LOAD_CONST 8 ('8')
+      [88] LOAD_CONST 3 ('.')
+      [89] LOAD_CONST 3 ('.')
+      [90] LOAD_CONST 4 ('7')
+      [91] LOAD_CONST 7 ('9')
+      [92] BUILD_LIST 9
+      [93] BUILD_LIST 9
+      [94] STORE_NAME 1 (board)
+      [95] LOAD_NAME 0 (is_valid_sudoku)
+      [96] LOAD_NAME 1 (board)
+      [97] CALL 1
+      [98] LOAD_CONST 11 (True)
+      [99] COMPARE_OP is
+      [100] ASSERT_TRUE
+      [101] RETURN_CONST None
+    unsupported: []
+    - scope: function is_valid_sudoku
+      fully_supported: False
+      const_pool: ['9', "'.'", '3', 'False', 'True']
+      name_pool: ['range', 'rows', 'cols', 'boxes', 'add']
+      local_pool: ['board', 'row', 'col', 'value', 'box_index']
+      instructions:
+        [00] LOAD_NAME 0 (range)
+        [01] LOAD_CONST 0 (9)
+        [02] CALL 1
+        [03] GET_ITER
+        [04] LABEL for_loop_0
+        [05] FOR_ITER for_end_1
+        [06] STORE_FAST 1 (row)
+        [07] LOAD_NAME 0 (range)
+        [08] LOAD_CONST 0 (9)
+        [09] CALL 1
+        [10] GET_ITER
+        [11] LABEL for_loop_2
+        [12] FOR_ITER for_end_3
+        [13] STORE_FAST 2 (col)
+        [14] LOAD_FAST 0 (board)
+        [15] LOAD_FAST 1 (row)
+        [16] BINARY_SUBSCR
+        [17] LOAD_FAST 2 (col)
+        [18] BINARY_SUBSCR
+        [19] STORE_FAST 3 (value)
+        [20] LOAD_FAST 3 (value)
+        [21] LOAD_CONST 1 ('.')
+        [22] COMPARE_OP ==
+        [23] POP_JUMP_IF_FALSE if_else_4
+        [24] JUMP_BACKWARD for_loop_2
+        [25] JUMP_FORWARD if_end_5
+        [26] LABEL if_else_4
+        [27] LABEL if_end_5
+        [28] LOAD_FAST 1 (row)
+        [29] LOAD_CONST 2 (3)
+        [30] BINARY_OP FLOOR_DIVIDE
+        [31] LOAD_CONST 2 (3)
+        [32] BINARY_OP MULTIPLY
+        [33] LOAD_FAST 2 (col)
+        [34] LOAD_CONST 2 (3)
+        [35] BINARY_OP FLOOR_DIVIDE
+        [36] BINARY_OP ADD
+        [37] STORE_FAST 4 (box_index)
+        [38] LOAD_FAST 3 (value)
+        [39] LOAD_NAME 1 (rows)
+        [40] LOAD_FAST 1 (row)
+        [41] BINARY_SUBSCR
+        [42] COMPARE_OP in
+        [43] LOAD_FAST 3 (value)
+        [44] LOAD_NAME 2 (cols)
+        [45] LOAD_FAST 2 (col)
+        [46] BINARY_SUBSCR
+        [47] COMPARE_OP in
+        [48] LOAD_FAST 3 (value)
+        [49] LOAD_NAME 3 (boxes)
+        [50] LOAD_FAST 4 (box_index)
+        [51] BINARY_SUBSCR
+        [52] COMPARE_OP in
+        [53] BOOL_OP OR
+        [54] POP_JUMP_IF_FALSE if_else_6
+        [55] LOAD_CONST 3 (False)
+        [56] RETURN_VALUE
+        [57] JUMP_FORWARD if_end_7
+        [58] LABEL if_else_6
+        [59] LABEL if_end_7
+        [60] LOAD_NAME 1 (rows)
+        [61] LOAD_FAST 1 (row)
+        [62] BINARY_SUBSCR
+        [63] LOAD_ATTR 4 (add)
+        [64] LOAD_FAST 3 (value)
+        [65] CALL 1
+        [66] POP_TOP
+        [67] LOAD_NAME 2 (cols)
+        [68] LOAD_FAST 2 (col)
+        [69] BINARY_SUBSCR
+        [70] LOAD_ATTR 4 (add)
+        [71] LOAD_FAST 3 (value)
+        [72] CALL 1
+        [73] POP_TOP
+        [74] LOAD_NAME 3 (boxes)
+        [75] LOAD_FAST 4 (box_index)
+        [76] BINARY_SUBSCR
+        [77] LOAD_ATTR 4 (add)
+        [78] LOAD_FAST 3 (value)
+        [79] CALL 1
+        [80] POP_TOP
+        [81] JUMP_BACKWARD for_loop_2
+        [82] LABEL for_end_3
+        [83] JUMP_BACKWARD for_loop_0
+        [84] LABEL for_end_1
+        [85] LOAD_CONST 4 (True)
+        [86] RETURN_VALUE
+      unsupported:
+        - line 2: list comprehension not yet supported in experimental compiler
+        - line 3: list comprehension not yet supported in experimental compiler
+        - line 4: list comprehension not yet supported in experimental compiler
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object is_valid_sudoku at 0x15270a4f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_valid_sudoku.py", line 1>)
+  1           LOAD_CONST               0 (<code object is_valid_sudoku at 0x150f167d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_valid_sudoku.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (is_valid_sudoku)
 
@@ -80,7 +321,7 @@ structure:
               RAISE_VARARGS            1
       L1:     RETURN_CONST            11 (None)
 
-Disassembly of <code object is_valid_sudoku at 0x15270a4f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_valid_sudoku.py", line 1>:
+Disassembly of <code object is_valid_sudoku at 0x150f167d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_valid_sudoku.py", line 1>:
    1            RESUME                   0
 
    2            LOAD_GLOBAL              1 (range + NULL)

@@ -10,6 +10,79 @@ structure:
   - Assign: indexed = list(enumerate(letters))
   - Assert: pairs == [('a', 1), ('b', 2), ('c', 3)]
   - Assert: indexed == [(0, 'a'), (1, 'b'), (2, 'c')]
+ir:
+  - AssignIR: letters = ['a', 'b', 'c']
+  - AssignIR: nums = [1, 2, 3]
+  - AssignIR: pairs = list(zip(letters, nums))
+  - AssignIR: indexed = list(enumerate(letters))
+  - AssertIR: pairs == [('a', 1), ('b', 2), ('c', 3)]
+  - AssertIR: indexed == [(0, 'a'), (1, 'b'), (2, 'c')]
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['letters', 'nums', 'list', 'zip', 'pairs', 'enumerate', 'indexed']
+    cellvars: []
+    freevars: []
+    consts: ["('a', 'b', 'c')", '(1, 2, 3)', "(('a', 1), ('b', 2), ('c', 3))", "((0, 'a'), (1, 'b'), (2, 'c'))", 'None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ["'a'", "'b'", "'c'", '1', '2', '3', '0']
+    name_pool: ['letters', 'nums', 'list', 'zip', 'pairs', 'enumerate', 'indexed']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 ('a')
+      [01] LOAD_CONST 1 ('b')
+      [02] LOAD_CONST 2 ('c')
+      [03] BUILD_LIST 3
+      [04] STORE_NAME 0 (letters)
+      [05] LOAD_CONST 3 (1)
+      [06] LOAD_CONST 4 (2)
+      [07] LOAD_CONST 5 (3)
+      [08] BUILD_LIST 3
+      [09] STORE_NAME 1 (nums)
+      [10] LOAD_NAME 2 (list)
+      [11] LOAD_NAME 3 (zip)
+      [12] LOAD_NAME 0 (letters)
+      [13] LOAD_NAME 1 (nums)
+      [14] CALL 2
+      [15] CALL 1
+      [16] STORE_NAME 4 (pairs)
+      [17] LOAD_NAME 2 (list)
+      [18] LOAD_NAME 5 (enumerate)
+      [19] LOAD_NAME 0 (letters)
+      [20] CALL 1
+      [21] CALL 1
+      [22] STORE_NAME 6 (indexed)
+      [23] LOAD_NAME 4 (pairs)
+      [24] LOAD_CONST 0 ('a')
+      [25] LOAD_CONST 3 (1)
+      [26] BUILD_TUPLE 2
+      [27] LOAD_CONST 1 ('b')
+      [28] LOAD_CONST 4 (2)
+      [29] BUILD_TUPLE 2
+      [30] LOAD_CONST 2 ('c')
+      [31] LOAD_CONST 5 (3)
+      [32] BUILD_TUPLE 2
+      [33] BUILD_LIST 3
+      [34] COMPARE_OP ==
+      [35] ASSERT_TRUE
+      [36] LOAD_NAME 6 (indexed)
+      [37] LOAD_CONST 6 (0)
+      [38] LOAD_CONST 0 ('a')
+      [39] BUILD_TUPLE 2
+      [40] LOAD_CONST 3 (1)
+      [41] LOAD_CONST 1 ('b')
+      [42] BUILD_TUPLE 2
+      [43] LOAD_CONST 4 (2)
+      [44] LOAD_CONST 2 ('c')
+      [45] BUILD_TUPLE 2
+      [46] BUILD_LIST 3
+      [47] COMPARE_OP ==
+      [48] ASSERT_TRUE
+      [49] RETURN_CONST None
+    unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0

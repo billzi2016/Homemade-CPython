@@ -12,11 +12,99 @@ structure:
     - Return: prev1
   - Assert: rob([1, 2, 3, 1]) == 4
   - Assert: rob([2, 7, 9, 3, 1]) == 12
+ir:
+  - FunctionIR: rob(nums)
+    - AssignIR: prev2 = 0
+    - AssignIR: prev1 = 0
+    - ForIR: value in nums
+      - AssignIR: (prev2, prev1) = (prev1, max(prev1, prev2 + value))
+    - ReturnIR: prev1
+  - AssertIR: rob([1, 2, 3, 1]) == 4
+  - AssertIR: rob([2, 7, 9, 3, 1]) == 12
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['rob']
+    cellvars: []
+    freevars: []
+    consts: ['<code rob>', '(1, 2, 3, 1)', '4', '(2, 7, 9, 3, 1)', '12', 'None']
+    - scope: function rob
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['nums', 'prev2', 'prev1', 'value']
+      names: ['max']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope rob>', '1', '2', '3', '4', '7', '9', '12']
+    name_pool: ['rob']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope rob>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (rob)
+      [03] LOAD_NAME 0 (rob)
+      [04] LOAD_CONST 1 (1)
+      [05] LOAD_CONST 2 (2)
+      [06] LOAD_CONST 3 (3)
+      [07] LOAD_CONST 1 (1)
+      [08] BUILD_LIST 4
+      [09] CALL 1
+      [10] LOAD_CONST 4 (4)
+      [11] COMPARE_OP ==
+      [12] ASSERT_TRUE
+      [13] LOAD_NAME 0 (rob)
+      [14] LOAD_CONST 2 (2)
+      [15] LOAD_CONST 5 (7)
+      [16] LOAD_CONST 6 (9)
+      [17] LOAD_CONST 3 (3)
+      [18] LOAD_CONST 1 (1)
+      [19] BUILD_LIST 5
+      [20] CALL 1
+      [21] LOAD_CONST 7 (12)
+      [22] COMPARE_OP ==
+      [23] ASSERT_TRUE
+      [24] RETURN_CONST None
+    unsupported: []
+    - scope: function rob
+      fully_supported: True
+      const_pool: ['0']
+      name_pool: ['max']
+      local_pool: ['nums', 'prev2', 'prev1', 'value']
+      instructions:
+        [00] LOAD_CONST 0 (0)
+        [01] STORE_FAST 1 (prev2)
+        [02] LOAD_CONST 0 (0)
+        [03] STORE_FAST 2 (prev1)
+        [04] LOAD_FAST 0 (nums)
+        [05] GET_ITER
+        [06] LABEL for_loop_0
+        [07] FOR_ITER for_end_1
+        [08] STORE_FAST 3 (value)
+        [09] LOAD_FAST 2 (prev1)
+        [10] LOAD_NAME 0 (max)
+        [11] LOAD_FAST 2 (prev1)
+        [12] LOAD_FAST 1 (prev2)
+        [13] LOAD_FAST 3 (value)
+        [14] BINARY_OP ADD
+        [15] CALL 2
+        [16] BUILD_TUPLE 2
+        [17] UNPACK_SEQUENCE 2
+        [18] STORE_FAST 1 (prev2)
+        [19] STORE_FAST 2 (prev1)
+        [20] JUMP_BACKWARD for_loop_0
+        [21] LABEL for_end_1
+        [22] LOAD_FAST 2 (prev1)
+        [23] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object rob at 0x1031ba010, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_house_robber.py", line 1>)
+  1           LOAD_CONST               0 (<code object rob at 0x100e5e450, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_house_robber.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (rob)
 
@@ -45,7 +133,7 @@ structure:
               RAISE_VARARGS            1
       L2:     RETURN_CONST             5 (None)
 
-Disassembly of <code object rob at 0x1031ba010, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_house_robber.py", line 1>:
+Disassembly of <code object rob at 0x100e5e450, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_house_robber.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_CONST               1 (0)

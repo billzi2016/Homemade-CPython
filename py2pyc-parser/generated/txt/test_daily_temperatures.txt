@@ -14,11 +14,129 @@ structure:
       - Expr: stack.append(index)
     - Return: answer
   - Assert: daily_temperatures([73, 74, 75, 71, 69, 72, 76, 73]) == [1, 1, 4, 2, 1, 1, 0, 0]
+ir:
+  - FunctionIR: daily_temperatures(temps)
+    - AssignIR: answer = [0] * len(temps)
+    - AssignIR: stack = []
+    - ForIR: (index, value) in enumerate(temps)
+      - WhileIR: stack and temps[stack[-1]] < value
+        - AssignIR: prev = stack.pop()
+        - AssignIR: answer[prev] = index - prev
+      - ExprIR: stack.append(index)
+    - ReturnIR: answer
+  - AssertIR: daily_temperatures([73, 74, 75, 71, 69, 72, 76, 73]) == [1, 1, 4, 2, 1, 1, 0, 0]
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['daily_temperatures']
+    cellvars: []
+    freevars: []
+    consts: ['<code daily_temperatures>', '(73, 74, 75, 71, 69, 72, 76, 73)', '(1, 1, 4, 2, 1, 1, 0, 0)', 'None']
+    - scope: function daily_temperatures
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['temps', 'answer', 'stack', 'index', 'value', 'prev']
+      names: ['len', 'enumerate', 'pop', 'append']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0', '-1']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope daily_temperatures>', '73', '74', '75', '71', '69', '72', '76', '1', '4', '2', '0']
+    name_pool: ['daily_temperatures']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope daily_temperatures>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (daily_temperatures)
+      [03] LOAD_NAME 0 (daily_temperatures)
+      [04] LOAD_CONST 1 (73)
+      [05] LOAD_CONST 2 (74)
+      [06] LOAD_CONST 3 (75)
+      [07] LOAD_CONST 4 (71)
+      [08] LOAD_CONST 5 (69)
+      [09] LOAD_CONST 6 (72)
+      [10] LOAD_CONST 7 (76)
+      [11] LOAD_CONST 1 (73)
+      [12] BUILD_LIST 8
+      [13] CALL 1
+      [14] LOAD_CONST 8 (1)
+      [15] LOAD_CONST 8 (1)
+      [16] LOAD_CONST 9 (4)
+      [17] LOAD_CONST 10 (2)
+      [18] LOAD_CONST 8 (1)
+      [19] LOAD_CONST 8 (1)
+      [20] LOAD_CONST 11 (0)
+      [21] LOAD_CONST 11 (0)
+      [22] BUILD_LIST 8
+      [23] COMPARE_OP ==
+      [24] ASSERT_TRUE
+      [25] RETURN_CONST None
+    unsupported: []
+    - scope: function daily_temperatures
+      fully_supported: True
+      const_pool: ['0', '1']
+      name_pool: ['len', 'enumerate', 'pop', 'append']
+      local_pool: ['temps', 'answer', 'stack', 'index', 'value', 'prev']
+      instructions:
+        [00] LOAD_CONST 0 (0)
+        [01] BUILD_LIST 1
+        [02] LOAD_NAME 0 (len)
+        [03] LOAD_FAST 0 (temps)
+        [04] CALL 1
+        [05] BINARY_OP MULTIPLY
+        [06] STORE_FAST 1 (answer)
+        [07] BUILD_LIST 0
+        [08] STORE_FAST 2 (stack)
+        [09] LOAD_NAME 1 (enumerate)
+        [10] LOAD_FAST 0 (temps)
+        [11] CALL 1
+        [12] GET_ITER
+        [13] LABEL for_loop_0
+        [14] FOR_ITER for_end_1
+        [15] UNPACK_SEQUENCE 2
+        [16] STORE_FAST 3 (index)
+        [17] STORE_FAST 4 (value)
+        [18] LABEL while_start_2
+        [19] LOAD_FAST 2 (stack)
+        [20] LOAD_FAST 0 (temps)
+        [21] LOAD_FAST 2 (stack)
+        [22] LOAD_CONST 1 (1)
+        [23] UNARY_NEGATIVE
+        [24] BINARY_SUBSCR
+        [25] BINARY_SUBSCR
+        [26] LOAD_FAST 4 (value)
+        [27] COMPARE_OP <
+        [28] BOOL_OP AND
+        [29] POP_JUMP_IF_FALSE while_end_3
+        [30] LOAD_FAST 2 (stack)
+        [31] LOAD_ATTR 2 (pop)
+        [32] CALL 0
+        [33] STORE_FAST 5 (prev)
+        [34] LOAD_FAST 3 (index)
+        [35] LOAD_FAST 5 (prev)
+        [36] BINARY_OP SUBTRACT
+        [37] LOAD_FAST 1 (answer)
+        [38] LOAD_FAST 5 (prev)
+        [39] STORE_SUBSCR
+        [40] JUMP_BACKWARD while_start_2
+        [41] LABEL while_end_3
+        [42] LOAD_FAST 2 (stack)
+        [43] LOAD_ATTR 3 (append)
+        [44] LOAD_FAST 3 (index)
+        [45] CALL 1
+        [46] POP_TOP
+        [47] JUMP_BACKWARD for_loop_0
+        [48] LABEL for_end_1
+        [49] LOAD_FAST 1 (answer)
+        [50] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object daily_temperatures at 0x103125fb0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_daily_temperatures.py", line 1>)
+  1           LOAD_CONST               0 (<code object daily_temperatures at 0x100de9fb0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_daily_temperatures.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (daily_temperatures)
 
@@ -37,7 +155,7 @@ structure:
               RAISE_VARARGS            1
       L1:     RETURN_CONST             3 (None)
 
-Disassembly of <code object daily_temperatures at 0x103125fb0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_daily_temperatures.py", line 1>:
+Disassembly of <code object daily_temperatures at 0x100de9fb0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_daily_temperatures.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_CONST               1 (0)

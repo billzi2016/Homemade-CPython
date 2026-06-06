@@ -9,6 +9,52 @@ structure:
   - Assign: joined = '-'.join(parts)
   - Assert: parts == ['a', 'b', 'c']
   - Assert: joined == 'a-b-c'
+ir:
+  - AssignIR: text = 'a,b,c'
+  - AssignIR: parts = text.split(',')
+  - AssignIR: joined = '-'.join(parts)
+  - AssertIR: parts == ['a', 'b', 'c']
+  - AssertIR: joined == 'a-b-c'
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['text', 'split', 'parts', 'join', 'joined']
+    cellvars: []
+    freevars: []
+    consts: ["'a,b,c'", "','", "'-'", "('a', 'b', 'c')", "'a-b-c'", 'None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ["'a,b,c'", "','", "'-'", "'a'", "'b'", "'c'", "'a-b-c'"]
+    name_pool: ['text', 'split', 'parts', 'join', 'joined']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 ('a,b,c')
+      [01] STORE_NAME 0 (text)
+      [02] LOAD_NAME 0 (text)
+      [03] LOAD_ATTR 1 (split)
+      [04] LOAD_CONST 1 (',')
+      [05] CALL 1
+      [06] STORE_NAME 2 (parts)
+      [07] LOAD_CONST 2 ('-')
+      [08] LOAD_ATTR 3 (join)
+      [09] LOAD_NAME 2 (parts)
+      [10] CALL 1
+      [11] STORE_NAME 4 (joined)
+      [12] LOAD_NAME 2 (parts)
+      [13] LOAD_CONST 3 ('a')
+      [14] LOAD_CONST 4 ('b')
+      [15] LOAD_CONST 5 ('c')
+      [16] BUILD_LIST 3
+      [17] COMPARE_OP ==
+      [18] ASSERT_TRUE
+      [19] LOAD_NAME 4 (joined)
+      [20] LOAD_CONST 6 ('a-b-c')
+      [21] COMPARE_OP ==
+      [22] ASSERT_TRUE
+      [23] RETURN_CONST None
+    unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0

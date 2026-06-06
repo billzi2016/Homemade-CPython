@@ -30,23 +30,214 @@ structure:
   - Assign: left = ListNode(1, ListNode(2, ListNode(4)))
   - Assign: right = ListNode(1, ListNode(3, ListNode(4)))
   - Assert: to_list(merge_two_lists(left, right)) == [1, 1, 2, 3, 4, 4]
+ir:
+  - ClassIR: ListNode
+    - FunctionIR: __init__(self, value, next_node)
+      - AssignIR: self.value = value
+      - AssignIR: self.next = next_node
+  - FunctionIR: merge_two_lists(a, b)
+    - AssignIR: dummy = ListNode(0)
+    - AssignIR: tail = dummy
+    - WhileIR: a is not None and b is not None
+      - IfIR: a.value <= b.value
+        - AssignIR: tail.next = a
+        - AssignIR: a = a.next
+        - ElseIR: else
+          - AssignIR: tail.next = b
+          - AssignIR: b = b.next
+      - AssignIR: tail = tail.next
+    - AssignIR: tail.next = a if a is not None else b
+    - ReturnIR: dummy.next
+  - FunctionIR: to_list(head)
+    - AssignIR: result = []
+    - WhileIR: head is not None
+      - ExprIR: result.append(head.value)
+      - AssignIR: head = head.next
+    - ReturnIR: result
+  - AssignIR: left = ListNode(1, ListNode(2, ListNode(4)))
+  - AssignIR: right = ListNode(1, ListNode(3, ListNode(4)))
+  - AssertIR: to_list(merge_two_lists(left, right)) == [1, 1, 2, 3, 4, 4]
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['ListNode', 'merge_two_lists', 'to_list', 'left', 'right']
+    cellvars: []
+    freevars: []
+    consts: ['<code ListNode>', "'ListNode'", '<code merge_two_lists>', '<code to_list>', '1', '2', '4', '3', '(1, 1, 2, 3, 4, 4)', 'None']
+    - scope: function ListNode
+      args: argcount=0, posonly=0, kwonly=0
+      varnames: []
+      names: ['__name__', '__module__', '__qualname__', '__firstlineno__', '__init__', '__static_attributes__']
+      cellvars: []
+      freevars: []
+      consts: ["'ListNode'", '1', 'None', '<code __init__>', "('next', 'value')", '(None,)']
+      - scope: function __init__
+        args: argcount=3, posonly=0, kwonly=0
+        varnames: ['self', 'value', 'next_node']
+        names: ['value', 'next']
+        cellvars: []
+        freevars: []
+        consts: ['None']
+    - scope: function merge_two_lists
+      args: argcount=2, posonly=0, kwonly=0
+      varnames: ['a', 'b', 'dummy', 'tail']
+      names: ['ListNode', 'value', 'next']
+      cellvars: []
+      freevars: []
+      consts: ['None', '0']
+    - scope: function to_list
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['head', 'result']
+      names: ['append', 'value', 'next']
+      cellvars: []
+      freevars: []
+      consts: ['None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: False
+    const_pool: ['<scope merge_two_lists>', '<scope to_list>', '1', '2', '4', '3']
+    name_pool: ['merge_two_lists', 'to_list', 'ListNode', 'left', 'right']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope merge_two_lists>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (merge_two_lists)
+      [03] LOAD_CONST 1 (<scope to_list>)
+      [04] MAKE_FUNCTION
+      [05] STORE_NAME 1 (to_list)
+      [06] LOAD_NAME 2 (ListNode)
+      [07] LOAD_CONST 2 (1)
+      [08] LOAD_NAME 2 (ListNode)
+      [09] LOAD_CONST 3 (2)
+      [10] LOAD_NAME 2 (ListNode)
+      [11] LOAD_CONST 4 (4)
+      [12] CALL 1
+      [13] CALL 2
+      [14] CALL 2
+      [15] STORE_NAME 3 (left)
+      [16] LOAD_NAME 2 (ListNode)
+      [17] LOAD_CONST 2 (1)
+      [18] LOAD_NAME 2 (ListNode)
+      [19] LOAD_CONST 5 (3)
+      [20] LOAD_NAME 2 (ListNode)
+      [21] LOAD_CONST 4 (4)
+      [22] CALL 1
+      [23] CALL 2
+      [24] CALL 2
+      [25] STORE_NAME 4 (right)
+      [26] LOAD_NAME 1 (to_list)
+      [27] LOAD_NAME 0 (merge_two_lists)
+      [28] LOAD_NAME 3 (left)
+      [29] LOAD_NAME 4 (right)
+      [30] CALL 2
+      [31] CALL 1
+      [32] LOAD_CONST 2 (1)
+      [33] LOAD_CONST 2 (1)
+      [34] LOAD_CONST 3 (2)
+      [35] LOAD_CONST 5 (3)
+      [36] LOAD_CONST 4 (4)
+      [37] LOAD_CONST 4 (4)
+      [38] BUILD_LIST 6
+      [39] COMPARE_OP ==
+      [40] ASSERT_TRUE
+      [41] RETURN_CONST None
+    unsupported:
+      - line 1: unsupported statement: ClassDef
+    - scope: function merge_two_lists
+      fully_supported: False
+      const_pool: ['0', 'None']
+      name_pool: ['ListNode', 'value', 'next']
+      local_pool: ['a', 'b', 'dummy', 'tail']
+      instructions:
+        [00] LOAD_NAME 0 (ListNode)
+        [01] LOAD_CONST 0 (0)
+        [02] CALL 1
+        [03] STORE_FAST 2 (dummy)
+        [04] LOAD_FAST 2 (dummy)
+        [05] STORE_FAST 3 (tail)
+        [06] LABEL while_start_0
+        [07] LOAD_FAST 0 (a)
+        [08] LOAD_CONST 1 (None)
+        [09] COMPARE_OP is not
+        [10] LOAD_FAST 1 (b)
+        [11] LOAD_CONST 1 (None)
+        [12] COMPARE_OP is not
+        [13] BOOL_OP AND
+        [14] POP_JUMP_IF_FALSE while_end_1
+        [15] LOAD_FAST 0 (a)
+        [16] LOAD_ATTR 1 (value)
+        [17] LOAD_FAST 1 (b)
+        [18] LOAD_ATTR 1 (value)
+        [19] COMPARE_OP <=
+        [20] POP_JUMP_IF_FALSE if_else_2
+        [21] LOAD_FAST 0 (a)
+        [22] LOAD_FAST 0 (a)
+        [23] LOAD_ATTR 2 (next)
+        [24] STORE_FAST 0 (a)
+        [25] JUMP_FORWARD if_end_3
+        [26] LABEL if_else_2
+        [27] LOAD_FAST 1 (b)
+        [28] LOAD_FAST 1 (b)
+        [29] LOAD_ATTR 2 (next)
+        [30] STORE_FAST 1 (b)
+        [31] LABEL if_end_3
+        [32] LOAD_FAST 3 (tail)
+        [33] LOAD_ATTR 2 (next)
+        [34] STORE_FAST 3 (tail)
+        [35] JUMP_BACKWARD while_start_0
+        [36] LABEL while_end_1
+        [37] LOAD_FAST 2 (dummy)
+        [38] LOAD_ATTR 2 (next)
+        [39] RETURN_VALUE
+      unsupported:
+        - line 12: unsupported assignment target: Attribute
+        - line 15: unsupported assignment target: Attribute
+        - line 18: unsupported expression: IfExp
+    - scope: function to_list
+      fully_supported: True
+      const_pool: ['None']
+      name_pool: ['append', 'value', 'next']
+      local_pool: ['head', 'result']
+      instructions:
+        [00] BUILD_LIST 0
+        [01] STORE_FAST 1 (result)
+        [02] LABEL while_start_0
+        [03] LOAD_FAST 0 (head)
+        [04] LOAD_CONST 0 (None)
+        [05] COMPARE_OP is not
+        [06] POP_JUMP_IF_FALSE while_end_1
+        [07] LOAD_FAST 1 (result)
+        [08] LOAD_ATTR 0 (append)
+        [09] LOAD_FAST 0 (head)
+        [10] LOAD_ATTR 1 (value)
+        [11] CALL 1
+        [12] POP_TOP
+        [13] LOAD_FAST 0 (head)
+        [14] LOAD_ATTR 2 (next)
+        [15] STORE_FAST 0 (head)
+        [16] JUMP_BACKWARD while_start_0
+        [17] LABEL while_end_1
+        [18] LOAD_FAST 1 (result)
+        [19] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
   1           LOAD_BUILD_CLASS
               PUSH_NULL
-              LOAD_CONST               0 (<code object ListNode at 0x1031c35a0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_two_sorted_lists.py", line 1>)
+              LOAD_CONST               0 (<code object ListNode at 0x100e6fa50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_two_sorted_lists.py", line 1>)
               MAKE_FUNCTION
               LOAD_CONST               1 ('ListNode')
               CALL                     2
               STORE_NAME               0 (ListNode)
 
-  7           LOAD_CONST               2 (<code object merge_two_lists at 0x10311a810, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_two_sorted_lists.py", line 7>)
+  7           LOAD_CONST               2 (<code object merge_two_lists at 0x100ddf2f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_two_sorted_lists.py", line 7>)
               MAKE_FUNCTION
               STORE_NAME               1 (merge_two_lists)
 
- 22           LOAD_CONST               3 (<code object to_list at 0x1031d1cb0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_two_sorted_lists.py", line 22>)
+ 22           LOAD_CONST               3 (<code object to_list at 0x100eb22a0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_two_sorted_lists.py", line 22>)
               MAKE_FUNCTION
               STORE_NAME               2 (to_list)
 
@@ -95,7 +286,7 @@ structure:
               RAISE_VARARGS            1
       L1:     RETURN_CONST             9 (None)
 
-Disassembly of <code object ListNode at 0x1031c35a0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_two_sorted_lists.py", line 1>:
+Disassembly of <code object ListNode at 0x100e6fa50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_two_sorted_lists.py", line 1>:
   1           RESUME                   0
               LOAD_NAME                0 (__name__)
               STORE_NAME               1 (__module__)
@@ -105,7 +296,7 @@ Disassembly of <code object ListNode at 0x1031c35a0, file "/Users/bizi/Desktop/G
               STORE_NAME               3 (__firstlineno__)
 
   2           LOAD_CONST               5 ((None,))
-              LOAD_CONST               3 (<code object __init__ at 0x102f3ec40, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_two_sorted_lists.py", line 2>)
+              LOAD_CONST               3 (<code object __init__ at 0x100e6f3c0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_two_sorted_lists.py", line 2>)
               MAKE_FUNCTION
               SET_FUNCTION_ATTRIBUTE   1 (defaults)
               STORE_NAME               4 (__init__)
@@ -113,7 +304,7 @@ Disassembly of <code object ListNode at 0x1031c35a0, file "/Users/bizi/Desktop/G
               STORE_NAME               5 (__static_attributes__)
               RETURN_CONST             2 (None)
 
-Disassembly of <code object __init__ at 0x102f3ec40, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_two_sorted_lists.py", line 2>:
+Disassembly of <code object __init__ at 0x100e6f3c0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_two_sorted_lists.py", line 2>:
   2           RESUME                   0
 
   3           LOAD_FAST_LOAD_FAST     16 (value, self)
@@ -123,7 +314,7 @@ Disassembly of <code object __init__ at 0x102f3ec40, file "/Users/bizi/Desktop/G
               STORE_ATTR               1 (next)
               RETURN_CONST             0 (None)
 
-Disassembly of <code object merge_two_lists at 0x10311a810, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_two_sorted_lists.py", line 7>:
+Disassembly of <code object merge_two_lists at 0x100ddf2f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_two_sorted_lists.py", line 7>:
   7           RESUME                   0
 
   8           LOAD_GLOBAL              1 (ListNode + NULL)
@@ -183,7 +374,7 @@ Disassembly of <code object merge_two_lists at 0x10311a810, file "/Users/bizi/De
               LOAD_ATTR                4 (next)
               RETURN_VALUE
 
-Disassembly of <code object to_list at 0x1031d1cb0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_two_sorted_lists.py", line 22>:
+Disassembly of <code object to_list at 0x100eb22a0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_two_sorted_lists.py", line 22>:
  22           RESUME                   0
 
  23           BUILD_LIST               0

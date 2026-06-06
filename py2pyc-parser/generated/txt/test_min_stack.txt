@@ -29,13 +29,143 @@ structure:
   - Expr: stack.pop()
   - Assert: stack.top() == 0
   - Assert: stack.get_min() == -2
+ir:
+  - ClassIR: MinStack
+    - FunctionIR: __init__(self)
+      - AssignIR: self.stack = []
+      - AssignIR: self.min_stack = []
+    - FunctionIR: push(self, value)
+      - ExprIR: self.stack.append(value)
+      - IfIR: not self.min_stack or value <= self.min_stack[-1]
+        - ExprIR: self.min_stack.append(value)
+    - FunctionIR: pop(self)
+      - AssignIR: value = self.stack.pop()
+      - IfIR: value == self.min_stack[-1]
+        - ExprIR: self.min_stack.pop()
+      - ReturnIR: value
+    - FunctionIR: top(self)
+      - ReturnIR: self.stack[-1]
+    - FunctionIR: get_min(self)
+      - ReturnIR: self.min_stack[-1]
+  - AssignIR: stack = MinStack()
+  - ExprIR: stack.push(-2)
+  - ExprIR: stack.push(0)
+  - ExprIR: stack.push(-3)
+  - AssertIR: stack.get_min() == -3
+  - ExprIR: stack.pop()
+  - AssertIR: stack.top() == 0
+  - AssertIR: stack.get_min() == -2
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['MinStack', 'stack', 'push', 'get_min', 'pop', 'top']
+    cellvars: []
+    freevars: []
+    consts: ['<code MinStack>', "'MinStack'", '-2', '0', '-3', 'None']
+    - scope: function MinStack
+      args: argcount=0, posonly=0, kwonly=0
+      varnames: []
+      names: ['__name__', '__module__', '__qualname__', '__firstlineno__', '__init__', 'push', 'pop', 'top', 'get_min', '__static_attributes__']
+      cellvars: []
+      freevars: []
+      consts: ["'MinStack'", '1', '<code __init__>', '<code push>', '<code pop>', '<code top>', '<code get_min>', "('min_stack', 'stack')", 'None']
+      - scope: function __init__
+        args: argcount=1, posonly=0, kwonly=0
+        varnames: ['self']
+        names: ['stack', 'min_stack']
+        cellvars: []
+        freevars: []
+        consts: ['None']
+      - scope: function push
+        args: argcount=2, posonly=0, kwonly=0
+        varnames: ['self', 'value']
+        names: ['stack', 'append', 'min_stack']
+        cellvars: []
+        freevars: []
+        consts: ['None', '-1']
+      - scope: function pop
+        args: argcount=1, posonly=0, kwonly=0
+        varnames: ['self', 'value']
+        names: ['stack', 'pop', 'min_stack']
+        cellvars: []
+        freevars: []
+        consts: ['None', '-1']
+      - scope: function top
+        args: argcount=1, posonly=0, kwonly=0
+        varnames: ['self']
+        names: ['stack']
+        cellvars: []
+        freevars: []
+        consts: ['None', '-1']
+      - scope: function get_min
+        args: argcount=1, posonly=0, kwonly=0
+        varnames: ['self']
+        names: ['min_stack']
+        cellvars: []
+        freevars: []
+        consts: ['None', '-1']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: False
+    const_pool: ['2', '0', '3']
+    name_pool: ['MinStack', 'stack', 'push', 'get_min', 'pop', 'top']
+    local_pool: []
+    instructions:
+      [00] LOAD_NAME 0 (MinStack)
+      [01] CALL 0
+      [02] STORE_NAME 1 (stack)
+      [03] LOAD_NAME 1 (stack)
+      [04] LOAD_ATTR 2 (push)
+      [05] LOAD_CONST 0 (2)
+      [06] UNARY_NEGATIVE
+      [07] CALL 1
+      [08] POP_TOP
+      [09] LOAD_NAME 1 (stack)
+      [10] LOAD_ATTR 2 (push)
+      [11] LOAD_CONST 1 (0)
+      [12] CALL 1
+      [13] POP_TOP
+      [14] LOAD_NAME 1 (stack)
+      [15] LOAD_ATTR 2 (push)
+      [16] LOAD_CONST 2 (3)
+      [17] UNARY_NEGATIVE
+      [18] CALL 1
+      [19] POP_TOP
+      [20] LOAD_NAME 1 (stack)
+      [21] LOAD_ATTR 3 (get_min)
+      [22] CALL 0
+      [23] LOAD_CONST 2 (3)
+      [24] UNARY_NEGATIVE
+      [25] COMPARE_OP ==
+      [26] ASSERT_TRUE
+      [27] LOAD_NAME 1 (stack)
+      [28] LOAD_ATTR 4 (pop)
+      [29] CALL 0
+      [30] POP_TOP
+      [31] LOAD_NAME 1 (stack)
+      [32] LOAD_ATTR 5 (top)
+      [33] CALL 0
+      [34] LOAD_CONST 1 (0)
+      [35] COMPARE_OP ==
+      [36] ASSERT_TRUE
+      [37] LOAD_NAME 1 (stack)
+      [38] LOAD_ATTR 3 (get_min)
+      [39] CALL 0
+      [40] LOAD_CONST 0 (2)
+      [41] UNARY_NEGATIVE
+      [42] COMPARE_OP ==
+      [43] ASSERT_TRUE
+      [44] RETURN_CONST None
+    unsupported:
+      - line 1: unsupported statement: ClassDef
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
   1           LOAD_BUILD_CLASS
               PUSH_NULL
-              LOAD_CONST               0 (<code object MinStack at 0x1031e9530, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_stack.py", line 1>)
+              LOAD_CONST               0 (<code object MinStack at 0x100eaa230, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_stack.py", line 1>)
               MAKE_FUNCTION
               LOAD_CONST               1 ('MinStack')
               CALL                     2
@@ -97,7 +227,7 @@ structure:
               RAISE_VARARGS            1
       L3:     RETURN_CONST             5 (None)
 
-Disassembly of <code object MinStack at 0x1031e9530, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_stack.py", line 1>:
+Disassembly of <code object MinStack at 0x100eaa230, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_stack.py", line 1>:
   1           RESUME                   0
               LOAD_NAME                0 (__name__)
               STORE_NAME               1 (__module__)
@@ -106,30 +236,30 @@ Disassembly of <code object MinStack at 0x1031e9530, file "/Users/bizi/Desktop/G
               LOAD_CONST               1 (1)
               STORE_NAME               3 (__firstlineno__)
 
-  2           LOAD_CONST               2 (<code object __init__ at 0x102f3ec40, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_stack.py", line 2>)
+  2           LOAD_CONST               2 (<code object __init__ at 0x100e6fa50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_stack.py", line 2>)
               MAKE_FUNCTION
               STORE_NAME               4 (__init__)
 
-  6           LOAD_CONST               3 (<code object push at 0x103196130, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_stack.py", line 6>)
+  6           LOAD_CONST               3 (<code object push at 0x100e362b0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_stack.py", line 6>)
               MAKE_FUNCTION
               STORE_NAME               5 (push)
 
- 11           LOAD_CONST               4 (<code object pop at 0x103254df0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_stack.py", line 11>)
+ 11           LOAD_CONST               4 (<code object pop at 0x100f294d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_stack.py", line 11>)
               MAKE_FUNCTION
               STORE_NAME               6 (pop)
 
- 17           LOAD_CONST               5 (<code object top at 0x1031c35a0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_stack.py", line 17>)
+ 17           LOAD_CONST               5 (<code object top at 0x100e6f3c0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_stack.py", line 17>)
               MAKE_FUNCTION
               STORE_NAME               7 (top)
 
- 20           LOAD_CONST               6 (<code object get_min at 0x1031c2e20, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_stack.py", line 20>)
+ 20           LOAD_CONST               6 (<code object get_min at 0x100f5cb70, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_stack.py", line 20>)
               MAKE_FUNCTION
               STORE_NAME               8 (get_min)
               LOAD_CONST               7 (('min_stack', 'stack'))
               STORE_NAME               9 (__static_attributes__)
               RETURN_CONST             8 (None)
 
-Disassembly of <code object __init__ at 0x102f3ec40, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_stack.py", line 2>:
+Disassembly of <code object __init__ at 0x100e6fa50, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_stack.py", line 2>:
   2           RESUME                   0
 
   3           BUILD_LIST               0
@@ -141,7 +271,7 @@ Disassembly of <code object __init__ at 0x102f3ec40, file "/Users/bizi/Desktop/G
               STORE_ATTR               1 (min_stack)
               RETURN_CONST             0 (None)
 
-Disassembly of <code object push at 0x103196130, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_stack.py", line 6>:
+Disassembly of <code object push at 0x100e362b0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_stack.py", line 6>:
   6           RESUME                   0
 
   7           LOAD_FAST                0 (self)
@@ -172,7 +302,7 @@ Disassembly of <code object push at 0x103196130, file "/Users/bizi/Desktop/GitHu
 
   8   L2:     RETURN_CONST             0 (None)
 
-Disassembly of <code object pop at 0x103254df0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_stack.py", line 11>:
+Disassembly of <code object pop at 0x100f294d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_stack.py", line 11>:
  11           RESUME                   0
 
  12           LOAD_FAST                0 (self)
@@ -197,7 +327,7 @@ Disassembly of <code object pop at 0x103254df0, file "/Users/bizi/Desktop/GitHub
  15   L1:     LOAD_FAST                1 (value)
               RETURN_VALUE
 
-Disassembly of <code object top at 0x1031c35a0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_stack.py", line 17>:
+Disassembly of <code object top at 0x100e6f3c0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_stack.py", line 17>:
  17           RESUME                   0
 
  18           LOAD_FAST                0 (self)
@@ -206,7 +336,7 @@ Disassembly of <code object top at 0x1031c35a0, file "/Users/bizi/Desktop/GitHub
               BINARY_SUBSCR
               RETURN_VALUE
 
-Disassembly of <code object get_min at 0x1031c2e20, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_stack.py", line 20>:
+Disassembly of <code object get_min at 0x100f5cb70, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_min_stack.py", line 20>:
  20           RESUME                   0
 
  21           LOAD_FAST                0 (self)

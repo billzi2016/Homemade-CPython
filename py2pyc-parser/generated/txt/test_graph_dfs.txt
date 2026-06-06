@@ -18,11 +18,146 @@ structure:
     - Return: order
   - Assign: graph = {1: [2, 3], 2: [4], 3: [], 4: []}
   - Assert: dfs(graph, 1) == [1, 2, 4, 3]
+ir:
+  - FunctionIR: dfs(graph, start)
+    - AssignIR: seen = set()
+    - AssignIR: order = []
+    - FunctionIR: visit(node)
+      - IfIR: node in seen
+        - ReturnIR: None
+      - ExprIR: seen.add(node)
+      - ExprIR: order.append(node)
+      - ForIR: neighbor in graph.get(node, [])
+        - ExprIR: visit(neighbor)
+    - ExprIR: visit(start)
+    - ReturnIR: order
+  - AssignIR: graph = {1: [2, 3], 2: [4], 3: [], 4: []}
+  - AssertIR: dfs(graph, 1) == [1, 2, 4, 3]
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['dfs', 'graph']
+    cellvars: []
+    freevars: []
+    consts: ['<code dfs>', '2', '3', '4', '(1, 2, 3, 4)', '1', '(1, 2, 4, 3)', 'None']
+    - scope: function dfs
+      args: argcount=2, posonly=0, kwonly=0
+      varnames: ['graph', 'start']
+      names: ['set']
+      cellvars: ['graph', 'order', 'seen', 'visit']
+      freevars: []
+      consts: ['None', '<code visit>']
+      - scope: function visit
+        args: argcount=1, posonly=0, kwonly=0
+        varnames: ['node', 'neighbor']
+        names: ['add', 'append', 'get']
+        cellvars: []
+        freevars: ['graph', 'order', 'seen', 'visit']
+        consts: ['None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope dfs>', '1', '2', '3', '4']
+    name_pool: ['dfs', 'graph']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope dfs>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (dfs)
+      [03] LOAD_CONST 1 (1)
+      [04] LOAD_CONST 2 (2)
+      [05] LOAD_CONST 3 (3)
+      [06] BUILD_LIST 2
+      [07] LOAD_CONST 2 (2)
+      [08] LOAD_CONST 4 (4)
+      [09] BUILD_LIST 1
+      [10] LOAD_CONST 3 (3)
+      [11] BUILD_LIST 0
+      [12] LOAD_CONST 4 (4)
+      [13] BUILD_LIST 0
+      [14] BUILD_MAP 4
+      [15] STORE_NAME 1 (graph)
+      [16] LOAD_NAME 0 (dfs)
+      [17] LOAD_NAME 1 (graph)
+      [18] LOAD_CONST 1 (1)
+      [19] CALL 2
+      [20] LOAD_CONST 1 (1)
+      [21] LOAD_CONST 2 (2)
+      [22] LOAD_CONST 4 (4)
+      [23] LOAD_CONST 3 (3)
+      [24] BUILD_LIST 4
+      [25] COMPARE_OP ==
+      [26] ASSERT_TRUE
+      [27] RETURN_CONST None
+    unsupported: []
+    - scope: function dfs
+      fully_supported: True
+      const_pool: ['<scope visit>']
+      name_pool: ['set', 'visit']
+      local_pool: ['graph', 'start', 'seen', 'order']
+      instructions:
+        [00] LOAD_NAME 0 (set)
+        [01] CALL 0
+        [02] STORE_FAST 2 (seen)
+        [03] BUILD_LIST 0
+        [04] STORE_FAST 3 (order)
+        [05] LOAD_CONST 0 (<scope visit>)
+        [06] MAKE_FUNCTION
+        [07] STORE_NAME 1 (visit)
+        [08] LOAD_NAME 1 (visit)
+        [09] LOAD_FAST 1 (start)
+        [10] CALL 1
+        [11] POP_TOP
+        [12] LOAD_FAST 3 (order)
+        [13] RETURN_VALUE
+      unsupported: []
+      - scope: function visit
+        fully_supported: True
+        const_pool: []
+        name_pool: ['seen', 'add', 'order', 'append', 'graph', 'get', 'visit']
+        local_pool: ['node', 'neighbor']
+        instructions:
+          [00] LOAD_FAST 0 (node)
+          [01] LOAD_NAME 0 (seen)
+          [02] COMPARE_OP in
+          [03] POP_JUMP_IF_FALSE if_else_0
+          [04] RETURN_CONST None
+          [05] JUMP_FORWARD if_end_1
+          [06] LABEL if_else_0
+          [07] LABEL if_end_1
+          [08] LOAD_NAME 0 (seen)
+          [09] LOAD_ATTR 1 (add)
+          [10] LOAD_FAST 0 (node)
+          [11] CALL 1
+          [12] POP_TOP
+          [13] LOAD_NAME 2 (order)
+          [14] LOAD_ATTR 3 (append)
+          [15] LOAD_FAST 0 (node)
+          [16] CALL 1
+          [17] POP_TOP
+          [18] LOAD_NAME 4 (graph)
+          [19] LOAD_ATTR 5 (get)
+          [20] LOAD_FAST 0 (node)
+          [21] BUILD_LIST 0
+          [22] CALL 2
+          [23] GET_ITER
+          [24] LABEL for_loop_2
+          [25] FOR_ITER for_end_3
+          [26] STORE_FAST 1 (neighbor)
+          [27] LOAD_NAME 6 (visit)
+          [28] LOAD_FAST 1 (neighbor)
+          [29] CALL 1
+          [30] POP_TOP
+          [31] JUMP_BACKWARD for_loop_2
+          [32] LABEL for_end_3
+          [33] RETURN_CONST None
+        unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object dfs at 0x1031b9df0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_graph_dfs.py", line 1>)
+  1           LOAD_CONST               0 (<code object dfs at 0x100e5e120, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_graph_dfs.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (dfs)
 
@@ -55,7 +190,7 @@ structure:
               RAISE_VARARGS            1
       L1:     RETURN_CONST             7 (None)
 
-Disassembly of <code object dfs at 0x1031b9df0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_graph_dfs.py", line 1>:
+Disassembly of <code object dfs at 0x100e5e120, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_graph_dfs.py", line 1>:
   --           MAKE_CELL                0 (graph)
                MAKE_CELL                2 (order)
                MAKE_CELL                3 (seen)
@@ -75,7 +210,7 @@ Disassembly of <code object dfs at 0x1031b9df0, file "/Users/bizi/Desktop/GitHub
                LOAD_FAST                3 (seen)
                LOAD_FAST                4 (visit)
                BUILD_TUPLE              4
-               LOAD_CONST               1 (<code object visit at 0x103192cc0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_graph_dfs.py", line 5>)
+               LOAD_CONST               1 (<code object visit at 0x100e2b560, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_graph_dfs.py", line 5>)
                MAKE_FUNCTION
                SET_FUNCTION_ATTRIBUTE   8 (closure)
                STORE_DEREF              4 (visit)
@@ -89,7 +224,7 @@ Disassembly of <code object dfs at 0x1031b9df0, file "/Users/bizi/Desktop/GitHub
   14           LOAD_DEREF               2 (order)
                RETURN_VALUE
 
-Disassembly of <code object visit at 0x103192cc0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_graph_dfs.py", line 5>:
+Disassembly of <code object visit at 0x100e2b560, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_graph_dfs.py", line 5>:
   --           COPY_FREE_VARS           4
 
    5           RESUME                   0

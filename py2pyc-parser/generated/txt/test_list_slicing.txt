@@ -9,6 +9,82 @@ structure:
   - Assert: nums[2:] == [2, 3, 4, 5]
   - Assert: nums[::2] == [0, 2, 4]
   - Assert: nums[::-1] == [5, 4, 3, 2, 1, 0]
+ir:
+  - AssignIR: nums = [0, 1, 2, 3, 4, 5]
+  - AssertIR: nums[:3] == [0, 1, 2]
+  - AssertIR: nums[2:] == [2, 3, 4, 5]
+  - AssertIR: nums[::2] == [0, 2, 4]
+  - AssertIR: nums[::-1] == [5, 4, 3, 2, 1, 0]
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['nums']
+    cellvars: []
+    freevars: []
+    consts: ['(0, 1, 2, 3, 4, 5)', 'None', '3', '(0, 1, 2)', '2', '(2, 3, 4, 5)', '(0, 2, 4)', '-1', '(5, 4, 3, 2, 1, 0)']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['0', '1', '2', '3', '4', '5']
+    name_pool: ['nums']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (0)
+      [01] LOAD_CONST 1 (1)
+      [02] LOAD_CONST 2 (2)
+      [03] LOAD_CONST 3 (3)
+      [04] LOAD_CONST 4 (4)
+      [05] LOAD_CONST 5 (5)
+      [06] BUILD_LIST 6
+      [07] STORE_NAME 0 (nums)
+      [08] LOAD_NAME 0 (nums)
+      [09] LOAD_CONST 3 (3)
+      [10] BUILD_SLICE 1
+      [11] BINARY_SUBSCR
+      [12] LOAD_CONST 0 (0)
+      [13] LOAD_CONST 1 (1)
+      [14] LOAD_CONST 2 (2)
+      [15] BUILD_LIST 3
+      [16] COMPARE_OP ==
+      [17] ASSERT_TRUE
+      [18] LOAD_NAME 0 (nums)
+      [19] LOAD_CONST 2 (2)
+      [20] BUILD_SLICE 1
+      [21] BINARY_SUBSCR
+      [22] LOAD_CONST 2 (2)
+      [23] LOAD_CONST 3 (3)
+      [24] LOAD_CONST 4 (4)
+      [25] LOAD_CONST 5 (5)
+      [26] BUILD_LIST 4
+      [27] COMPARE_OP ==
+      [28] ASSERT_TRUE
+      [29] LOAD_NAME 0 (nums)
+      [30] LOAD_CONST 2 (2)
+      [31] BUILD_SLICE 1
+      [32] BINARY_SUBSCR
+      [33] LOAD_CONST 0 (0)
+      [34] LOAD_CONST 2 (2)
+      [35] LOAD_CONST 4 (4)
+      [36] BUILD_LIST 3
+      [37] COMPARE_OP ==
+      [38] ASSERT_TRUE
+      [39] LOAD_NAME 0 (nums)
+      [40] LOAD_CONST 1 (1)
+      [41] UNARY_NEGATIVE
+      [42] BUILD_SLICE 1
+      [43] BINARY_SUBSCR
+      [44] LOAD_CONST 5 (5)
+      [45] LOAD_CONST 4 (4)
+      [46] LOAD_CONST 3 (3)
+      [47] LOAD_CONST 2 (2)
+      [48] LOAD_CONST 1 (1)
+      [49] LOAD_CONST 0 (0)
+      [50] BUILD_LIST 6
+      [51] COMPARE_OP ==
+      [52] ASSERT_TRUE
+      [53] RETURN_CONST None
+    unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0

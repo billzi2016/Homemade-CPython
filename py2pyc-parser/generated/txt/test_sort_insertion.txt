@@ -16,11 +16,141 @@ structure:
     - Return: items
   - Assert: insertion_sort([4, 3, 2, 1]) == [1, 2, 3, 4]
   - Assert: insertion_sort([2, 2, 1]) == [1, 2, 2]
+ir:
+  - FunctionIR: insertion_sort(nums)
+    - AssignIR: items = nums[:]
+    - ForIR: i in range(1, len(items))
+      - AssignIR: key = items[i]
+      - AssignIR: j = i - 1
+      - WhileIR: j >= 0 and items[j] > key
+        - AssignIR: items[j + 1] = items[j]
+        - AugAssignIR: j -= 1
+      - AssignIR: items[j + 1] = key
+    - ReturnIR: items
+  - AssertIR: insertion_sort([4, 3, 2, 1]) == [1, 2, 3, 4]
+  - AssertIR: insertion_sort([2, 2, 1]) == [1, 2, 2]
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['insertion_sort']
+    cellvars: []
+    freevars: []
+    consts: ['<code insertion_sort>', '(4, 3, 2, 1)', '(1, 2, 3, 4)', '(2, 2, 1)', '(1, 2, 2)', 'None']
+    - scope: function insertion_sort
+      args: argcount=1, posonly=0, kwonly=0
+      varnames: ['nums', 'items', 'i', 'key', 'j']
+      names: ['range', 'len']
+      cellvars: []
+      freevars: []
+      consts: ['None', '1', '0']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope insertion_sort>', '4', '3', '2', '1']
+    name_pool: ['insertion_sort']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope insertion_sort>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (insertion_sort)
+      [03] LOAD_NAME 0 (insertion_sort)
+      [04] LOAD_CONST 1 (4)
+      [05] LOAD_CONST 2 (3)
+      [06] LOAD_CONST 3 (2)
+      [07] LOAD_CONST 4 (1)
+      [08] BUILD_LIST 4
+      [09] CALL 1
+      [10] LOAD_CONST 4 (1)
+      [11] LOAD_CONST 3 (2)
+      [12] LOAD_CONST 2 (3)
+      [13] LOAD_CONST 1 (4)
+      [14] BUILD_LIST 4
+      [15] COMPARE_OP ==
+      [16] ASSERT_TRUE
+      [17] LOAD_NAME 0 (insertion_sort)
+      [18] LOAD_CONST 3 (2)
+      [19] LOAD_CONST 3 (2)
+      [20] LOAD_CONST 4 (1)
+      [21] BUILD_LIST 3
+      [22] CALL 1
+      [23] LOAD_CONST 4 (1)
+      [24] LOAD_CONST 3 (2)
+      [25] LOAD_CONST 3 (2)
+      [26] BUILD_LIST 3
+      [27] COMPARE_OP ==
+      [28] ASSERT_TRUE
+      [29] RETURN_CONST None
+    unsupported: []
+    - scope: function insertion_sort
+      fully_supported: True
+      const_pool: ['1', '0']
+      name_pool: ['range', 'len']
+      local_pool: ['nums', 'items', 'i', 'key', 'j']
+      instructions:
+        [00] LOAD_FAST 0 (nums)
+        [01] BUILD_SLICE 0
+        [02] BINARY_SUBSCR
+        [03] STORE_FAST 1 (items)
+        [04] LOAD_NAME 0 (range)
+        [05] LOAD_CONST 0 (1)
+        [06] LOAD_NAME 1 (len)
+        [07] LOAD_FAST 1 (items)
+        [08] CALL 1
+        [09] CALL 2
+        [10] GET_ITER
+        [11] LABEL for_loop_0
+        [12] FOR_ITER for_end_1
+        [13] STORE_FAST 2 (i)
+        [14] LOAD_FAST 1 (items)
+        [15] LOAD_FAST 2 (i)
+        [16] BINARY_SUBSCR
+        [17] STORE_FAST 3 (key)
+        [18] LOAD_FAST 2 (i)
+        [19] LOAD_CONST 0 (1)
+        [20] BINARY_OP SUBTRACT
+        [21] STORE_FAST 4 (j)
+        [22] LABEL while_start_2
+        [23] LOAD_FAST 4 (j)
+        [24] LOAD_CONST 1 (0)
+        [25] COMPARE_OP >=
+        [26] LOAD_FAST 1 (items)
+        [27] LOAD_FAST 4 (j)
+        [28] BINARY_SUBSCR
+        [29] LOAD_FAST 3 (key)
+        [30] COMPARE_OP >
+        [31] BOOL_OP AND
+        [32] POP_JUMP_IF_FALSE while_end_3
+        [33] LOAD_FAST 1 (items)
+        [34] LOAD_FAST 4 (j)
+        [35] BINARY_SUBSCR
+        [36] LOAD_FAST 1 (items)
+        [37] LOAD_FAST 4 (j)
+        [38] LOAD_CONST 0 (1)
+        [39] BINARY_OP ADD
+        [40] STORE_SUBSCR
+        [41] LOAD_FAST 4 (j)
+        [42] LOAD_CONST 0 (1)
+        [43] BINARY_OP SUBTRACT
+        [44] STORE_FAST 4 (j)
+        [45] JUMP_BACKWARD while_start_2
+        [46] LABEL while_end_3
+        [47] LOAD_FAST 3 (key)
+        [48] LOAD_FAST 1 (items)
+        [49] LOAD_FAST 4 (j)
+        [50] LOAD_CONST 0 (1)
+        [51] BINARY_OP ADD
+        [52] STORE_SUBSCR
+        [53] JUMP_BACKWARD for_loop_0
+        [54] LABEL for_end_1
+        [55] LOAD_FAST 1 (items)
+        [56] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object insertion_sort at 0x1031f73c0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_sort_insertion.py", line 1>)
+  1           LOAD_CONST               0 (<code object insertion_sort at 0x100f14e40, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_sort_insertion.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (insertion_sort)
 
@@ -53,7 +183,7 @@ structure:
               RAISE_VARARGS            1
       L2:     RETURN_CONST             5 (None)
 
-Disassembly of <code object insertion_sort at 0x1031f73c0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_sort_insertion.py", line 1>:
+Disassembly of <code object insertion_sort at 0x100f14e40, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_sort_insertion.py", line 1>:
   1           RESUME                   0
 
   2           LOAD_FAST                0 (nums)

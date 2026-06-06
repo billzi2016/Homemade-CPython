@@ -14,11 +14,117 @@ structure:
     - Return: []
   - Assert: two_sum([2, 7, 11, 15], 9) == [0, 1]
   - Assert: two_sum([3, 2, 4], 6) == [1, 2]
+ir:
+  - FunctionIR: two_sum(nums, target)
+    - AssignIR: seen = {}
+    - ForIR: (index, value) in enumerate(nums)
+      - AssignIR: remain = target - value
+      - IfIR: remain in seen
+        - ReturnIR: [seen[remain], index]
+      - AssignIR: seen[value] = index
+    - ReturnIR: []
+  - AssertIR: two_sum([2, 7, 11, 15], 9) == [0, 1]
+  - AssertIR: two_sum([3, 2, 4], 6) == [1, 2]
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['two_sum']
+    cellvars: []
+    freevars: []
+    consts: ['<code two_sum>', '(2, 7, 11, 15)', '9', '0', '1', '(3, 2, 4)', '6', '2', 'None']
+    - scope: function two_sum
+      args: argcount=2, posonly=0, kwonly=0
+      varnames: ['nums', 'target', 'seen', 'index', 'value', 'remain']
+      names: ['enumerate']
+      cellvars: []
+      freevars: []
+      consts: ['None']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: True
+    const_pool: ['<scope two_sum>', '2', '7', '11', '15', '9', '0', '1', '3', '4', '6']
+    name_pool: ['two_sum']
+    local_pool: []
+    instructions:
+      [00] LOAD_CONST 0 (<scope two_sum>)
+      [01] MAKE_FUNCTION
+      [02] STORE_NAME 0 (two_sum)
+      [03] LOAD_NAME 0 (two_sum)
+      [04] LOAD_CONST 1 (2)
+      [05] LOAD_CONST 2 (7)
+      [06] LOAD_CONST 3 (11)
+      [07] LOAD_CONST 4 (15)
+      [08] BUILD_LIST 4
+      [09] LOAD_CONST 5 (9)
+      [10] CALL 2
+      [11] LOAD_CONST 6 (0)
+      [12] LOAD_CONST 7 (1)
+      [13] BUILD_LIST 2
+      [14] COMPARE_OP ==
+      [15] ASSERT_TRUE
+      [16] LOAD_NAME 0 (two_sum)
+      [17] LOAD_CONST 8 (3)
+      [18] LOAD_CONST 1 (2)
+      [19] LOAD_CONST 9 (4)
+      [20] BUILD_LIST 3
+      [21] LOAD_CONST 10 (6)
+      [22] CALL 2
+      [23] LOAD_CONST 7 (1)
+      [24] LOAD_CONST 1 (2)
+      [25] BUILD_LIST 2
+      [26] COMPARE_OP ==
+      [27] ASSERT_TRUE
+      [28] RETURN_CONST None
+    unsupported: []
+    - scope: function two_sum
+      fully_supported: True
+      const_pool: []
+      name_pool: ['enumerate']
+      local_pool: ['nums', 'target', 'seen', 'index', 'value', 'remain']
+      instructions:
+        [00] BUILD_MAP 0
+        [01] STORE_FAST 2 (seen)
+        [02] LOAD_NAME 0 (enumerate)
+        [03] LOAD_FAST 0 (nums)
+        [04] CALL 1
+        [05] GET_ITER
+        [06] LABEL for_loop_0
+        [07] FOR_ITER for_end_1
+        [08] UNPACK_SEQUENCE 2
+        [09] STORE_FAST 3 (index)
+        [10] STORE_FAST 4 (value)
+        [11] LOAD_FAST 1 (target)
+        [12] LOAD_FAST 4 (value)
+        [13] BINARY_OP SUBTRACT
+        [14] STORE_FAST 5 (remain)
+        [15] LOAD_FAST 5 (remain)
+        [16] LOAD_FAST 2 (seen)
+        [17] COMPARE_OP in
+        [18] POP_JUMP_IF_FALSE if_else_2
+        [19] LOAD_FAST 2 (seen)
+        [20] LOAD_FAST 5 (remain)
+        [21] BINARY_SUBSCR
+        [22] LOAD_FAST 3 (index)
+        [23] BUILD_LIST 2
+        [24] RETURN_VALUE
+        [25] JUMP_FORWARD if_end_3
+        [26] LABEL if_else_2
+        [27] LABEL if_end_3
+        [28] LOAD_FAST 3 (index)
+        [29] LOAD_FAST 2 (seen)
+        [30] LOAD_FAST 4 (value)
+        [31] STORE_SUBSCR
+        [32] JUMP_BACKWARD for_loop_0
+        [33] LABEL for_end_1
+        [34] BUILD_LIST 0
+        [35] RETURN_VALUE
+      unsupported: []
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
-  1           LOAD_CONST               0 (<code object two_sum at 0x1031d1de0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_two_sum.py", line 1>)
+  1           LOAD_CONST               0 (<code object two_sum at 0x100eb23d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_two_sum.py", line 1>)
               MAKE_FUNCTION
               STORE_NAME               0 (two_sum)
 
@@ -53,7 +159,7 @@ structure:
               RAISE_VARARGS            1
       L2:     RETURN_CONST             8 (None)
 
-Disassembly of <code object two_sum at 0x1031d1de0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_two_sum.py", line 1>:
+Disassembly of <code object two_sum at 0x100eb23d0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_two_sum.py", line 1>:
   1           RESUME                   0
 
   2           BUILD_MAP                0

@@ -14,13 +14,86 @@ structure:
   - Assert: counter.inc() == 1
   - Assert: counter.inc() == 2
   - Assert: Counter(10).inc() == 11
+ir:
+  - ClassIR: Counter
+    - FunctionIR: __init__(self, start)
+      - AssignIR: self.value = start
+    - FunctionIR: inc(self)
+      - AugAssignIR: self.value += 1
+      - ReturnIR: self.value
+  - AssignIR: counter = Counter()
+  - AssertIR: counter.inc() == 1
+  - AssertIR: counter.inc() == 2
+  - AssertIR: Counter(10).inc() == 11
+symbols:
+  - scope: module <module>
+    args: argcount=0, posonly=0, kwonly=0
+    varnames: []
+    names: ['Counter', 'counter', 'inc']
+    cellvars: []
+    freevars: []
+    consts: ['<code Counter>', "'Counter'", '1', '2', '10', '11', 'None']
+    - scope: function Counter
+      args: argcount=0, posonly=0, kwonly=0
+      varnames: []
+      names: ['__name__', '__module__', '__qualname__', '__firstlineno__', '__init__', 'inc', '__static_attributes__']
+      cellvars: []
+      freevars: []
+      consts: ["'Counter'", '1', '<code __init__>', '<code inc>', "('value',)", 'None', '(0,)']
+      - scope: function __init__
+        args: argcount=2, posonly=0, kwonly=0
+        varnames: ['self', 'start']
+        names: ['value']
+        cellvars: []
+        freevars: []
+        consts: ['None']
+      - scope: function inc
+        args: argcount=1, posonly=0, kwonly=0
+        varnames: ['self']
+        names: ['value']
+        cellvars: []
+        freevars: []
+        consts: ['None', '1']
+experimental_compile:
+  - scope: module <module>
+    fully_supported: False
+    const_pool: ['1', '2', '10', '11']
+    name_pool: ['Counter', 'counter', 'inc']
+    local_pool: []
+    instructions:
+      [00] LOAD_NAME 0 (Counter)
+      [01] CALL 0
+      [02] STORE_NAME 1 (counter)
+      [03] LOAD_NAME 1 (counter)
+      [04] LOAD_ATTR 2 (inc)
+      [05] CALL 0
+      [06] LOAD_CONST 0 (1)
+      [07] COMPARE_OP ==
+      [08] ASSERT_TRUE
+      [09] LOAD_NAME 1 (counter)
+      [10] LOAD_ATTR 2 (inc)
+      [11] CALL 0
+      [12] LOAD_CONST 1 (2)
+      [13] COMPARE_OP ==
+      [14] ASSERT_TRUE
+      [15] LOAD_NAME 0 (Counter)
+      [16] LOAD_CONST 2 (10)
+      [17] CALL 1
+      [18] LOAD_ATTR 2 (inc)
+      [19] CALL 0
+      [20] LOAD_CONST 3 (11)
+      [21] COMPARE_OP ==
+      [22] ASSERT_TRUE
+      [23] RETURN_CONST None
+    unsupported:
+      - line 1: unsupported statement: ClassDef
 
 ========== DISASSEMBLY ==========
   0           RESUME                   0
 
   1           LOAD_BUILD_CLASS
               PUSH_NULL
-              LOAD_CONST               0 (<code object Counter at 0x102f3ec40, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_simple_class.py", line 1>)
+              LOAD_CONST               0 (<code object Counter at 0x100e6f3c0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_simple_class.py", line 1>)
               MAKE_FUNCTION
               LOAD_CONST               1 ('Counter')
               CALL                     2
@@ -62,7 +135,7 @@ structure:
               RAISE_VARARGS            1
       L3:     RETURN_CONST             6 (None)
 
-Disassembly of <code object Counter at 0x102f3ec40, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_simple_class.py", line 1>:
+Disassembly of <code object Counter at 0x100e6f3c0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_simple_class.py", line 1>:
   1           RESUME                   0
               LOAD_NAME                0 (__name__)
               STORE_NAME               1 (__module__)
@@ -72,26 +145,26 @@ Disassembly of <code object Counter at 0x102f3ec40, file "/Users/bizi/Desktop/Gi
               STORE_NAME               3 (__firstlineno__)
 
   2           LOAD_CONST               6 ((0,))
-              LOAD_CONST               2 (<code object __init__ at 0x10320a090, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_simple_class.py", line 2>)
+              LOAD_CONST               2 (<code object __init__ at 0x100ecd8b0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_simple_class.py", line 2>)
               MAKE_FUNCTION
               SET_FUNCTION_ATTRIBUTE   1 (defaults)
               STORE_NAME               4 (__init__)
 
-  5           LOAD_CONST               3 (<code object inc at 0x1031b9df0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_simple_class.py", line 5>)
+  5           LOAD_CONST               3 (<code object inc at 0x100e5e560, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_simple_class.py", line 5>)
               MAKE_FUNCTION
               STORE_NAME               5 (inc)
               LOAD_CONST               4 (('value',))
               STORE_NAME               6 (__static_attributes__)
               RETURN_CONST             5 (None)
 
-Disassembly of <code object __init__ at 0x10320a090, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_simple_class.py", line 2>:
+Disassembly of <code object __init__ at 0x100ecd8b0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_simple_class.py", line 2>:
   2           RESUME                   0
 
   3           LOAD_FAST_LOAD_FAST     16 (start, self)
               STORE_ATTR               0 (value)
               RETURN_CONST             0 (None)
 
-Disassembly of <code object inc at 0x1031b9df0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_simple_class.py", line 5>:
+Disassembly of <code object inc at 0x100e5e560, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_simple_class.py", line 5>:
   5           RESUME                   0
 
   6           LOAD_FAST                0 (self)
