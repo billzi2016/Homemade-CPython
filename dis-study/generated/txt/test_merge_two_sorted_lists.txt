@@ -1,0 +1,177 @@
+  0           RESUME                   0
+
+  1           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               0 (<code object ListNode at 0x103a2b960, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_two_sorted_lists.py", line 1>)
+              MAKE_FUNCTION
+              LOAD_CONST               1 ('ListNode')
+              CALL                     2
+              STORE_NAME               0 (ListNode)
+
+  7           LOAD_CONST               2 (<code object merge_two_lists at 0x103a095f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_two_sorted_lists.py", line 7>)
+              MAKE_FUNCTION
+              STORE_NAME               1 (merge_two_lists)
+
+ 22           LOAD_CONST               3 (<code object to_list at 0x1038d3b90, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_two_sorted_lists.py", line 22>)
+              MAKE_FUNCTION
+              STORE_NAME               2 (to_list)
+
+ 30           LOAD_NAME                0 (ListNode)
+              PUSH_NULL
+              LOAD_CONST               4 (1)
+              LOAD_NAME                0 (ListNode)
+              PUSH_NULL
+              LOAD_CONST               5 (2)
+              LOAD_NAME                0 (ListNode)
+              PUSH_NULL
+              LOAD_CONST               6 (4)
+              CALL                     1
+              CALL                     2
+              CALL                     2
+              STORE_NAME               3 (left)
+
+ 31           LOAD_NAME                0 (ListNode)
+              PUSH_NULL
+              LOAD_CONST               4 (1)
+              LOAD_NAME                0 (ListNode)
+              PUSH_NULL
+              LOAD_CONST               7 (3)
+              LOAD_NAME                0 (ListNode)
+              PUSH_NULL
+              LOAD_CONST               6 (4)
+              CALL                     1
+              CALL                     2
+              CALL                     2
+              STORE_NAME               4 (right)
+
+ 32           LOAD_NAME                2 (to_list)
+              PUSH_NULL
+              LOAD_NAME                1 (merge_two_lists)
+              PUSH_NULL
+              LOAD_NAME                3 (left)
+              LOAD_NAME                4 (right)
+              CALL                     2
+              CALL                     1
+              BUILD_LIST               0
+              LOAD_CONST               8 ((1, 1, 2, 3, 4, 4))
+              LIST_EXTEND              1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L1:     RETURN_CONST             9 (None)
+
+Disassembly of <code object ListNode at 0x103a2b960, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_two_sorted_lists.py", line 1>:
+  1           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('ListNode')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (1)
+              STORE_NAME               3 (__firstlineno__)
+
+  2           LOAD_CONST               5 ((None,))
+              LOAD_CONST               3 (<code object __init__ at 0x10385f000, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_two_sorted_lists.py", line 2>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               4 (__init__)
+              LOAD_CONST               4 (('next', 'value'))
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object __init__ at 0x10385f000, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_two_sorted_lists.py", line 2>:
+  2           RESUME                   0
+
+  3           LOAD_FAST_LOAD_FAST     16 (value, self)
+              STORE_ATTR               0 (value)
+
+  4           LOAD_FAST_LOAD_FAST     32 (next_node, self)
+              STORE_ATTR               1 (next)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object merge_two_lists at 0x103a095f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_two_sorted_lists.py", line 7>:
+  7           RESUME                   0
+
+  8           LOAD_GLOBAL              1 (ListNode + NULL)
+              LOAD_CONST               1 (0)
+              CALL                     1
+              STORE_FAST               2 (dummy)
+
+  9           LOAD_FAST                2 (dummy)
+              STORE_FAST               3 (tail)
+
+ 10           LOAD_FAST                0 (a)
+              POP_JUMP_IF_NONE        86 (to L4)
+              LOAD_FAST                1 (b)
+              POP_JUMP_IF_NONE        83 (to L4)
+
+ 11   L1:     LOAD_FAST                0 (a)
+              LOAD_ATTR                2 (value)
+              LOAD_FAST                1 (b)
+              LOAD_ATTR                2 (value)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       19 (to L2)
+
+ 12           LOAD_FAST_LOAD_FAST      3 (a, tail)
+              STORE_ATTR               2 (next)
+
+ 13           LOAD_FAST                0 (a)
+              LOAD_ATTR                4 (next)
+              STORE_FAST               0 (a)
+              JUMP_FORWARD            18 (to L3)
+
+ 15   L2:     LOAD_FAST_LOAD_FAST     19 (b, tail)
+              STORE_ATTR               2 (next)
+
+ 16           LOAD_FAST                1 (b)
+              LOAD_ATTR                4 (next)
+              STORE_FAST               1 (b)
+
+ 17   L3:     LOAD_FAST                3 (tail)
+              LOAD_ATTR                4 (next)
+              STORE_FAST               3 (tail)
+
+ 10           LOAD_FAST                0 (a)
+              POP_JUMP_IF_NONE         5 (to L4)
+              LOAD_FAST                1 (b)
+              POP_JUMP_IF_NONE         2 (to L4)
+              JUMP_BACKWARD           83 (to L1)
+
+ 18   L4:     LOAD_FAST                0 (a)
+              POP_JUMP_IF_NONE         2 (to L5)
+              LOAD_FAST                0 (a)
+              JUMP_FORWARD             1 (to L6)
+      L5:     LOAD_FAST                1 (b)
+      L6:     LOAD_FAST                3 (tail)
+              STORE_ATTR               2 (next)
+
+ 19           LOAD_FAST                2 (dummy)
+              LOAD_ATTR                4 (next)
+              RETURN_VALUE
+
+Disassembly of <code object to_list at 0x1038d3b90, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_merge_two_sorted_lists.py", line 22>:
+ 22           RESUME                   0
+
+ 23           BUILD_LIST               0
+              STORE_FAST               1 (result)
+
+ 24           LOAD_FAST                0 (head)
+              POP_JUMP_IF_NONE        44 (to L2)
+
+ 25   L1:     LOAD_FAST                1 (result)
+              LOAD_ATTR                1 (append + NULL|self)
+              LOAD_FAST                0 (head)
+              LOAD_ATTR                2 (value)
+              CALL                     1
+              POP_TOP
+
+ 26           LOAD_FAST                0 (head)
+              LOAD_ATTR                4 (next)
+              STORE_FAST               0 (head)
+
+ 24           LOAD_FAST                0 (head)
+              POP_JUMP_IF_NONE         2 (to L2)
+              JUMP_BACKWARD           44 (to L1)
+
+ 27   L2:     LOAD_FAST                1 (result)
+              RETURN_VALUE

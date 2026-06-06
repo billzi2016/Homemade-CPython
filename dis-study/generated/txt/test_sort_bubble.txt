@@ -1,0 +1,123 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object bubble_sort at 0x103a07b90, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_sort_bubble.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (bubble_sort)
+
+ 11           LOAD_NAME                0 (bubble_sort)
+              PUSH_NULL
+              BUILD_LIST               0
+              CALL                     1
+              BUILD_LIST               0
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 12   L1:     LOAD_NAME                0 (bubble_sort)
+              PUSH_NULL
+              LOAD_CONST               1 (3)
+              BUILD_LIST               1
+              CALL                     1
+              LOAD_CONST               1 (3)
+              BUILD_LIST               1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 13   L2:     LOAD_NAME                0 (bubble_sort)
+              PUSH_NULL
+              BUILD_LIST               0
+              LOAD_CONST               2 ((3, 1, 2))
+              LIST_EXTEND              1
+              CALL                     1
+              BUILD_LIST               0
+              LOAD_CONST               3 ((1, 2, 3))
+              LIST_EXTEND              1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L3)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 14   L3:     LOAD_NAME                0 (bubble_sort)
+              PUSH_NULL
+              BUILD_LIST               0
+              LOAD_CONST               4 ((5, 1, 4, 2, 8))
+              LIST_EXTEND              1
+              CALL                     1
+              BUILD_LIST               0
+              LOAD_CONST               5 ((1, 2, 4, 5, 8))
+              LIST_EXTEND              1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L4)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L4:     RETURN_CONST             6 (None)
+
+Disassembly of <code object bubble_sort at 0x103a07b90, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_sort_bubble.py", line 1>:
+  1           RESUME                   0
+
+  2           LOAD_FAST                0 (nums)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               0 (None)
+              BINARY_SLICE
+              STORE_FAST               1 (items)
+
+  3           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                1 (items)
+              CALL                     1
+              STORE_FAST               2 (n)
+
+  4           LOAD_GLOBAL              3 (range + NULL)
+              LOAD_FAST                2 (n)
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER                61 (to L5)
+              STORE_FAST               3 (i)
+
+  5           LOAD_GLOBAL              3 (range + NULL)
+              LOAD_CONST               1 (0)
+              LOAD_FAST_LOAD_FAST     35 (n, i)
+              BINARY_OP               10 (-)
+              LOAD_CONST               2 (1)
+              BINARY_OP               10 (-)
+              CALL                     2
+              GET_ITER
+      L2:     FOR_ITER                37 (to L4)
+              STORE_FAST               4 (j)
+
+  6           LOAD_FAST_LOAD_FAST     20 (items, j)
+              BINARY_SUBSCR
+              LOAD_FAST_LOAD_FAST     20 (items, j)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              BINARY_SUBSCR
+              COMPARE_OP             148 (bool(>))
+              POP_JUMP_IF_TRUE         2 (to L3)
+              JUMP_BACKWARD           18 (to L2)
+
+  7   L3:     LOAD_FAST_LOAD_FAST     20 (items, j)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              BINARY_SUBSCR
+              LOAD_FAST_LOAD_FAST     20 (items, j)
+              BINARY_SUBSCR
+              SWAP                     2
+              LOAD_FAST_LOAD_FAST     20 (items, j)
+              STORE_SUBSCR
+              LOAD_FAST_LOAD_FAST     20 (items, j)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              STORE_SUBSCR
+              JUMP_BACKWARD           39 (to L2)
+
+  5   L4:     END_FOR
+              POP_TOP
+              JUMP_BACKWARD           63 (to L1)
+
+  4   L5:     END_FOR
+              POP_TOP
+
+  8           LOAD_FAST                1 (items)
+              RETURN_VALUE

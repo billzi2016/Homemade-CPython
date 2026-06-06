@@ -1,0 +1,134 @@
+  0           RESUME                   0
+
+  1           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               0 (<code object Node at 0x103a2b1e0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_invert_binary_tree.py", line 1>)
+              MAKE_FUNCTION
+              LOAD_CONST               1 ('Node')
+              CALL                     2
+              STORE_NAME               0 (Node)
+
+  8           LOAD_CONST               2 (<code object invert_tree at 0x103883d70, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_invert_binary_tree.py", line 8>)
+              MAKE_FUNCTION
+              STORE_NAME               1 (invert_tree)
+
+ 15           LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST               3 (4)
+              LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST               4 (2)
+              LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST               5 (1)
+              CALL                     1
+              LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST               6 (3)
+              CALL                     1
+              CALL                     3
+              LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST               7 (7)
+              LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST               8 (6)
+              CALL                     1
+              LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST               9 (9)
+              CALL                     1
+              CALL                     3
+              CALL                     3
+              STORE_NAME               2 (tree)
+
+ 16           LOAD_NAME                1 (invert_tree)
+              PUSH_NULL
+              LOAD_NAME                2 (tree)
+              CALL                     1
+              STORE_NAME               3 (inverted)
+
+ 17           LOAD_NAME                3 (inverted)
+              LOAD_ATTR                8 (left)
+              LOAD_ATTR               10 (value)
+              LOAD_CONST               7 (7)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 18   L1:     LOAD_NAME                3 (inverted)
+              LOAD_ATTR               12 (right)
+              LOAD_ATTR               10 (value)
+              LOAD_CONST               4 (2)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 19   L2:     LOAD_NAME                3 (inverted)
+              LOAD_ATTR                8 (left)
+              LOAD_ATTR                8 (left)
+              LOAD_ATTR               10 (value)
+              LOAD_CONST               9 (9)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L3)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L3:     RETURN_CONST            10 (None)
+
+Disassembly of <code object Node at 0x103a2b1e0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_invert_binary_tree.py", line 1>:
+  1           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Node')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (1)
+              STORE_NAME               3 (__firstlineno__)
+
+  2           LOAD_CONST               5 ((None, None))
+              LOAD_CONST               3 (<code object __init__ at 0x103a2b0f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_invert_binary_tree.py", line 2>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               4 (__init__)
+              LOAD_CONST               4 (('left', 'right', 'value'))
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object __init__ at 0x103a2b0f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_invert_binary_tree.py", line 2>:
+  2           RESUME                   0
+
+  3           LOAD_FAST_LOAD_FAST     16 (value, self)
+              STORE_ATTR               0 (value)
+
+  4           LOAD_FAST_LOAD_FAST     32 (left, self)
+              STORE_ATTR               1 (left)
+
+  5           LOAD_FAST_LOAD_FAST     48 (right, self)
+              STORE_ATTR               2 (right)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object invert_tree at 0x103883d70, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_invert_binary_tree.py", line 8>:
+  8           RESUME                   0
+
+  9           LOAD_FAST                0 (root)
+              POP_JUMP_IF_NOT_NONE     1 (to L1)
+
+ 10           RETURN_CONST             0 (None)
+
+ 11   L1:     LOAD_GLOBAL              1 (invert_tree + NULL)
+              LOAD_FAST                0 (root)
+              LOAD_ATTR                2 (right)
+              CALL                     1
+              LOAD_GLOBAL              1 (invert_tree + NULL)
+              LOAD_FAST                0 (root)
+              LOAD_ATTR                4 (left)
+              CALL                     1
+              SWAP                     2
+              LOAD_FAST                0 (root)
+              STORE_ATTR               2 (left)
+              LOAD_FAST                0 (root)
+              STORE_ATTR               1 (right)
+
+ 12           LOAD_FAST                0 (root)
+              RETURN_VALUE

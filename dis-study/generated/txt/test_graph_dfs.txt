@@ -1,0 +1,112 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object dfs at 0x1039ffdd0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_graph_dfs.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (dfs)
+
+ 18           LOAD_CONST               1 (2)
+              LOAD_CONST               2 (3)
+              BUILD_LIST               2
+
+ 19           LOAD_CONST               3 (4)
+              BUILD_LIST               1
+
+ 20           BUILD_LIST               0
+
+ 21           BUILD_LIST               0
+
+ 17           LOAD_CONST               4 ((1, 2, 3, 4))
+              BUILD_CONST_KEY_MAP      4
+              STORE_NAME               1 (graph)
+
+ 24           LOAD_NAME                0 (dfs)
+              PUSH_NULL
+              LOAD_NAME                1 (graph)
+              LOAD_CONST               5 (1)
+              CALL                     2
+              BUILD_LIST               0
+              LOAD_CONST               6 ((1, 2, 4, 3))
+              LIST_EXTEND              1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L1:     RETURN_CONST             7 (None)
+
+Disassembly of <code object dfs at 0x1039ffdd0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_graph_dfs.py", line 1>:
+  --           MAKE_CELL                0 (graph)
+               MAKE_CELL                2 (order)
+               MAKE_CELL                3 (seen)
+               MAKE_CELL                4 (visit)
+
+   1           RESUME                   0
+
+   2           LOAD_GLOBAL              1 (set + NULL)
+               CALL                     0
+               STORE_DEREF              3 (seen)
+
+   3           BUILD_LIST               0
+               STORE_DEREF              2 (order)
+
+   5           LOAD_FAST                0 (graph)
+               LOAD_FAST                2 (order)
+               LOAD_FAST                3 (seen)
+               LOAD_FAST                4 (visit)
+               BUILD_TUPLE              4
+               LOAD_CONST               1 (<code object visit at 0x103ab0480, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_graph_dfs.py", line 5>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_DEREF              4 (visit)
+
+  13           LOAD_DEREF               4 (visit)
+               PUSH_NULL
+               LOAD_FAST                1 (start)
+               CALL                     1
+               POP_TOP
+
+  14           LOAD_DEREF               2 (order)
+               RETURN_VALUE
+
+Disassembly of <code object visit at 0x103ab0480, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_graph_dfs.py", line 5>:
+  --           COPY_FREE_VARS           4
+
+   5           RESUME                   0
+
+   6           LOAD_FAST                0 (node)
+               LOAD_DEREF               4 (seen)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE        1 (to L1)
+
+   7           RETURN_CONST             0 (None)
+
+   8   L1:     LOAD_DEREF               4 (seen)
+               LOAD_ATTR                1 (add + NULL|self)
+               LOAD_FAST                0 (node)
+               CALL                     1
+               POP_TOP
+
+   9           LOAD_DEREF               3 (order)
+               LOAD_ATTR                3 (append + NULL|self)
+               LOAD_FAST                0 (node)
+               CALL                     1
+               POP_TOP
+
+  10           LOAD_DEREF               2 (graph)
+               LOAD_ATTR                5 (get + NULL|self)
+               LOAD_FAST                0 (node)
+               BUILD_LIST               0
+               CALL                     2
+               GET_ITER
+       L2:     FOR_ITER                11 (to L3)
+               STORE_FAST               1 (neighbor)
+
+  11           LOAD_DEREF               5 (visit)
+               PUSH_NULL
+               LOAD_FAST                1 (neighbor)
+               CALL                     1
+               POP_TOP
+               JUMP_BACKWARD           13 (to L2)
+
+  10   L3:     END_FOR
+               POP_TOP
+               RETURN_CONST             0 (None)

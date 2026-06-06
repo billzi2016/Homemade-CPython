@@ -1,0 +1,25 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 ('python.py')
+              STORE_NAME               0 (name)
+
+  3           LOAD_NAME                0 (name)
+              LOAD_ATTR                3 (removesuffix + NULL|self)
+              LOAD_CONST               1 ('.py')
+              CALL                     1
+              LOAD_CONST               2 ('python')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+  4   L1:     LOAD_CONST               3 ('unhappy')
+              LOAD_ATTR                5 (removeprefix + NULL|self)
+              LOAD_CONST               4 ('un')
+              CALL                     1
+              LOAD_CONST               5 ('happy')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L2:     RETURN_CONST             6 (None)

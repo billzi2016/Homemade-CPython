@@ -1,0 +1,174 @@
+  0           RESUME                   0
+
+  1           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               0 (<code object Node at 0x103a2b960, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_balanced_binary_tree.py", line 1>)
+              MAKE_FUNCTION
+              LOAD_CONST               1 ('Node')
+              CALL                     2
+              STORE_NAME               0 (Node)
+
+  8           LOAD_CONST               2 (<code object is_balanced at 0x103a29f20, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_balanced_binary_tree.py", line 8>)
+              MAKE_FUNCTION
+              STORE_NAME               1 (is_balanced)
+
+ 21           LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST               3 (3)
+              LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST               4 (9)
+              CALL                     1
+              LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST               5 (20)
+              LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST               6 (15)
+              CALL                     1
+              LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST               7 (7)
+              CALL                     1
+              CALL                     3
+              CALL                     3
+              STORE_NAME               2 (good)
+
+ 22           LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST               8 (1)
+              LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST               9 (2)
+              LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST               3 (3)
+              LOAD_NAME                0 (Node)
+              PUSH_NULL
+              LOAD_CONST              10 (4)
+              CALL                     1
+              CALL                     2
+              CALL                     2
+              CALL                     2
+              STORE_NAME               3 (bad)
+
+ 23           LOAD_NAME                1 (is_balanced)
+              PUSH_NULL
+              LOAD_NAME                2 (good)
+              CALL                     1
+              LOAD_CONST              11 (True)
+              IS_OP                    0
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 24   L1:     LOAD_NAME                1 (is_balanced)
+              PUSH_NULL
+              LOAD_NAME                3 (bad)
+              CALL                     1
+              LOAD_CONST              12 (False)
+              IS_OP                    0
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L2:     RETURN_CONST            13 (None)
+
+Disassembly of <code object Node at 0x103a2b960, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_balanced_binary_tree.py", line 1>:
+  1           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('Node')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (1)
+              STORE_NAME               3 (__firstlineno__)
+
+  2           LOAD_CONST               5 ((None, None))
+              LOAD_CONST               3 (<code object __init__ at 0x10385f000, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_balanced_binary_tree.py", line 2>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               4 (__init__)
+              LOAD_CONST               4 (('left', 'right', 'value'))
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object __init__ at 0x10385f000, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_balanced_binary_tree.py", line 2>:
+  2           RESUME                   0
+
+  3           LOAD_FAST_LOAD_FAST     16 (value, self)
+              STORE_ATTR               0 (value)
+
+  4           LOAD_FAST_LOAD_FAST     32 (left, self)
+              STORE_ATTR               1 (left)
+
+  5           LOAD_FAST_LOAD_FAST     48 (right, self)
+              STORE_ATTR               2 (right)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object is_balanced at 0x103a29f20, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_balanced_binary_tree.py", line 8>:
+  --           MAKE_CELL                1 (height)
+
+   8           RESUME                   0
+
+   9           LOAD_FAST                1 (height)
+               BUILD_TUPLE              1
+               LOAD_CONST               1 (<code object height at 0x103aa8ab0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_balanced_binary_tree.py", line 9>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_DEREF              1 (height)
+
+  18           LOAD_DEREF               1 (height)
+               PUSH_NULL
+               LOAD_FAST                0 (root)
+               CALL                     1
+               LOAD_CONST               2 (-1)
+               COMPARE_OP             103 (!=)
+               RETURN_VALUE
+
+Disassembly of <code object height at 0x103aa8ab0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_balanced_binary_tree.py", line 9>:
+  --           COPY_FREE_VARS           1
+
+   9           RESUME                   0
+
+  10           LOAD_FAST                0 (node)
+               POP_JUMP_IF_NOT_NONE     1 (to L1)
+
+  11           RETURN_CONST             1 (0)
+
+  12   L1:     LOAD_DEREF               3 (height)
+               PUSH_NULL
+               LOAD_FAST                0 (node)
+               LOAD_ATTR                0 (left)
+               CALL                     1
+               STORE_FAST               1 (left)
+
+  13           LOAD_DEREF               3 (height)
+               PUSH_NULL
+               LOAD_FAST                0 (node)
+               LOAD_ATTR                2 (right)
+               CALL                     1
+               STORE_FAST               2 (right)
+
+  14           LOAD_FAST                1 (left)
+               LOAD_CONST               2 (-1)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE        23 (to L2)
+               LOAD_FAST                2 (right)
+               LOAD_CONST               2 (-1)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE        17 (to L2)
+               LOAD_GLOBAL              5 (abs + NULL)
+               LOAD_FAST_LOAD_FAST     18 (left, right)
+               BINARY_OP               10 (-)
+               CALL                     1
+               LOAD_CONST               3 (1)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE        1 (to L3)
+
+  15   L2:     RETURN_CONST             2 (-1)
+
+  16   L3:     LOAD_CONST               3 (1)
+               LOAD_GLOBAL              7 (max + NULL)
+               LOAD_FAST_LOAD_FAST     18 (left, right)
+               CALL                     2
+               BINARY_OP                0 (+)
+               RETURN_VALUE

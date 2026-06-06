@@ -1,0 +1,60 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object is_palindrome at 0x1039ffaa0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_palindrome_number.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (is_palindrome)
+
+  8           LOAD_NAME                0 (is_palindrome)
+              PUSH_NULL
+              LOAD_CONST               1 (121)
+              CALL                     1
+              LOAD_CONST               2 (True)
+              IS_OP                    0
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+  9   L1:     LOAD_NAME                0 (is_palindrome)
+              PUSH_NULL
+              LOAD_CONST               3 (-121)
+              CALL                     1
+              LOAD_CONST               4 (False)
+              IS_OP                    0
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 10   L2:     LOAD_NAME                0 (is_palindrome)
+              PUSH_NULL
+              LOAD_CONST               5 (10)
+              CALL                     1
+              LOAD_CONST               4 (False)
+              IS_OP                    0
+              POP_JUMP_IF_TRUE         2 (to L3)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L3:     RETURN_CONST             6 (None)
+
+Disassembly of <code object is_palindrome at 0x1039ffaa0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_palindrome_number.py", line 1>:
+  1           RESUME                   0
+
+  2           LOAD_FAST                0 (x)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        1 (to L1)
+
+  3           RETURN_CONST             2 (False)
+
+  4   L1:     LOAD_GLOBAL              1 (str + NULL)
+              LOAD_FAST                0 (x)
+              CALL                     1
+              STORE_FAST               1 (text)
+
+  5           LOAD_FAST_LOAD_FAST     17 (text, text)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               3 (-1)
+              BUILD_SLICE              3
+              BINARY_SUBSCR
+              COMPARE_OP              72 (==)
+              RETURN_VALUE

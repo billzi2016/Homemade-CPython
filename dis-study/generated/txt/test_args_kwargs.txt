@@ -1,0 +1,42 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST              11 ((2,))
+              LOAD_CONST               1 (<code object collect at 0x1038f16f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_args_kwargs.py", line 1>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               0 (collect)
+
+  5           LOAD_NAME                0 (collect)
+              PUSH_NULL
+              LOAD_CONST               2 (1)
+              LOAD_CONST               3 (3)
+              LOAD_CONST               4 (4)
+              LOAD_CONST               5 (5)
+              LOAD_CONST               6 (6)
+              LOAD_CONST               7 (7)
+              LOAD_CONST               8 (('x', 'y'))
+              CALL_KW                  6
+              STORE_NAME               1 (result)
+
+  6           LOAD_NAME                1 (result)
+              LOAD_CONST               2 (1)
+              LOAD_CONST               3 (3)
+              LOAD_CONST               9 ((4, 5))
+              LOAD_CONST               6 (6)
+              LOAD_CONST               7 (7)
+              LOAD_CONST               8 (('x', 'y'))
+              BUILD_CONST_KEY_MAP      2
+              BUILD_TUPLE              4
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L1:     RETURN_CONST            10 (None)
+
+Disassembly of <code object collect at 0x1038f16f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_args_kwargs.py", line 1>:
+  1           RESUME                   0
+
+  2           LOAD_FAST_LOAD_FAST      1 (a, b)
+              LOAD_FAST_LOAD_FAST     35 (args, kwargs)
+              BUILD_TUPLE              4
+              RETURN_VALUE

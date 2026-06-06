@@ -1,0 +1,40 @@
+  0           RESUME                   0
+
+  1           LOAD_NAME                0 (iter)
+              PUSH_NULL
+              BUILD_LIST               0
+              LOAD_CONST               0 ((10, 20, 30))
+              LIST_EXTEND              1
+              CALL                     1
+              STORE_NAME               1 (items)
+
+  3           LOAD_NAME                2 (next)
+              PUSH_NULL
+              LOAD_NAME                1 (items)
+              CALL                     1
+              LOAD_CONST               1 (10)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+  4   L1:     LOAD_NAME                2 (next)
+              PUSH_NULL
+              LOAD_NAME                1 (items)
+              CALL                     1
+              LOAD_CONST               2 (20)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+  5   L2:     LOAD_NAME                2 (next)
+              PUSH_NULL
+              LOAD_NAME                1 (items)
+              CALL                     1
+              LOAD_CONST               3 (30)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L3)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L3:     RETURN_CONST             4 (None)

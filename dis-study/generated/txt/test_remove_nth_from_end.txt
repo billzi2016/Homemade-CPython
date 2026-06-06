@@ -1,0 +1,168 @@
+  0           RESUME                   0
+
+  1           LOAD_BUILD_CLASS
+              PUSH_NULL
+              LOAD_CONST               0 (<code object ListNode at 0x103a2b960, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_remove_nth_from_end.py", line 1>)
+              MAKE_FUNCTION
+              LOAD_CONST               1 ('ListNode')
+              CALL                     2
+              STORE_NAME               0 (ListNode)
+
+  7           LOAD_CONST               2 (<code object remove_nth_from_end at 0x103a18570, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_remove_nth_from_end.py", line 7>)
+              MAKE_FUNCTION
+              STORE_NAME               1 (remove_nth_from_end)
+
+ 20           LOAD_CONST               3 (<code object to_list at 0x1038d3cc0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_remove_nth_from_end.py", line 20>)
+              MAKE_FUNCTION
+              STORE_NAME               2 (to_list)
+
+ 28           LOAD_NAME                0 (ListNode)
+              PUSH_NULL
+              LOAD_CONST               4 (1)
+              LOAD_NAME                0 (ListNode)
+              PUSH_NULL
+              LOAD_CONST               5 (2)
+              LOAD_NAME                0 (ListNode)
+              PUSH_NULL
+              LOAD_CONST               6 (3)
+              LOAD_NAME                0 (ListNode)
+              PUSH_NULL
+              LOAD_CONST               7 (4)
+              LOAD_NAME                0 (ListNode)
+              PUSH_NULL
+              LOAD_CONST               8 (5)
+              CALL                     1
+              CALL                     2
+              CALL                     2
+              CALL                     2
+              CALL                     2
+              STORE_NAME               3 (head)
+
+ 29           LOAD_NAME                2 (to_list)
+              PUSH_NULL
+              LOAD_NAME                1 (remove_nth_from_end)
+              PUSH_NULL
+              LOAD_NAME                3 (head)
+              LOAD_CONST               5 (2)
+              CALL                     2
+              CALL                     1
+              BUILD_LIST               0
+              LOAD_CONST               9 ((1, 2, 3, 5))
+              LIST_EXTEND              1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L1:     RETURN_CONST            10 (None)
+
+Disassembly of <code object ListNode at 0x103a2b960, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_remove_nth_from_end.py", line 1>:
+  1           RESUME                   0
+              LOAD_NAME                0 (__name__)
+              STORE_NAME               1 (__module__)
+              LOAD_CONST               0 ('ListNode')
+              STORE_NAME               2 (__qualname__)
+              LOAD_CONST               1 (1)
+              STORE_NAME               3 (__firstlineno__)
+
+  2           LOAD_CONST               5 ((None,))
+              LOAD_CONST               3 (<code object __init__ at 0x103a29f20, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_remove_nth_from_end.py", line 2>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               4 (__init__)
+              LOAD_CONST               4 (('next', 'value'))
+              STORE_NAME               5 (__static_attributes__)
+              RETURN_CONST             2 (None)
+
+Disassembly of <code object __init__ at 0x103a29f20, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_remove_nth_from_end.py", line 2>:
+  2           RESUME                   0
+
+  3           LOAD_FAST_LOAD_FAST     16 (value, self)
+              STORE_ATTR               0 (value)
+
+  4           LOAD_FAST_LOAD_FAST     32 (next_node, self)
+              STORE_ATTR               1 (next)
+              RETURN_CONST             0 (None)
+
+Disassembly of <code object remove_nth_from_end at 0x103a18570, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_remove_nth_from_end.py", line 7>:
+  7           RESUME                   0
+
+  8           LOAD_GLOBAL              1 (ListNode + NULL)
+              LOAD_CONST               1 (0)
+              LOAD_FAST                0 (head)
+              CALL                     2
+              STORE_FAST               2 (dummy)
+
+  9           LOAD_FAST                2 (dummy)
+              STORE_FAST               3 (fast)
+
+ 10           LOAD_FAST                2 (dummy)
+              STORE_FAST               4 (slow)
+
+ 11           LOAD_GLOBAL              3 (range + NULL)
+              LOAD_FAST                1 (n)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER                15 (to L2)
+              STORE_FAST               5 (_)
+
+ 12           LOAD_FAST                3 (fast)
+              LOAD_ATTR                4 (next)
+              STORE_FAST               3 (fast)
+              JUMP_BACKWARD           17 (to L1)
+
+ 11   L2:     END_FOR
+              POP_TOP
+
+ 13           LOAD_FAST                3 (fast)
+              POP_JUMP_IF_NONE        29 (to L4)
+
+ 14   L3:     LOAD_FAST                3 (fast)
+              LOAD_ATTR                4 (next)
+              STORE_FAST               3 (fast)
+
+ 15           LOAD_FAST                4 (slow)
+              LOAD_ATTR                4 (next)
+              STORE_FAST               4 (slow)
+
+ 13           LOAD_FAST                3 (fast)
+              POP_JUMP_IF_NONE         2 (to L4)
+              JUMP_BACKWARD           29 (to L3)
+
+ 16   L4:     LOAD_FAST                4 (slow)
+              LOAD_ATTR                4 (next)
+              LOAD_ATTR                4 (next)
+              LOAD_FAST                4 (slow)
+              STORE_ATTR               2 (next)
+
+ 17           LOAD_FAST                2 (dummy)
+              LOAD_ATTR                4 (next)
+              RETURN_VALUE
+
+Disassembly of <code object to_list at 0x1038d3cc0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_remove_nth_from_end.py", line 20>:
+ 20           RESUME                   0
+
+ 21           BUILD_LIST               0
+              STORE_FAST               1 (result)
+
+ 22           LOAD_FAST                0 (head)
+              POP_JUMP_IF_NONE        44 (to L2)
+
+ 23   L1:     LOAD_FAST                1 (result)
+              LOAD_ATTR                1 (append + NULL|self)
+              LOAD_FAST                0 (head)
+              LOAD_ATTR                2 (value)
+              CALL                     1
+              POP_TOP
+
+ 24           LOAD_FAST                0 (head)
+              LOAD_ATTR                4 (next)
+              STORE_FAST               0 (head)
+
+ 22           LOAD_FAST                0 (head)
+              POP_JUMP_IF_NONE         2 (to L2)
+              JUMP_BACKWARD           44 (to L1)
+
+ 25   L2:     LOAD_FAST                1 (result)
+              RETURN_VALUE

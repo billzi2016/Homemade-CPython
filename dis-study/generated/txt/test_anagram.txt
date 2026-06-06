@@ -1,0 +1,40 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object is_anagram at 0x103a12d30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_anagram.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (is_anagram)
+
+  5           LOAD_NAME                0 (is_anagram)
+              PUSH_NULL
+              LOAD_CONST               1 ('anagram')
+              LOAD_CONST               2 ('nagaram')
+              CALL                     2
+              LOAD_CONST               3 (True)
+              IS_OP                    0
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+  6   L1:     LOAD_NAME                0 (is_anagram)
+              PUSH_NULL
+              LOAD_CONST               4 ('rat')
+              LOAD_CONST               5 ('car')
+              CALL                     2
+              LOAD_CONST               6 (False)
+              IS_OP                    0
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L2:     RETURN_CONST             7 (None)
+
+Disassembly of <code object is_anagram at 0x103a12d30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_anagram.py", line 1>:
+  1           RESUME                   0
+
+  2           LOAD_GLOBAL              1 (sorted + NULL)
+              LOAD_FAST                0 (a)
+              CALL                     1
+              LOAD_GLOBAL              1 (sorted + NULL)
+              LOAD_FAST                1 (b)
+              CALL                     1
+              COMPARE_OP              72 (==)
+              RETURN_VALUE

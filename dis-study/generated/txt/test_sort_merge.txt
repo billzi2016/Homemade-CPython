@@ -1,0 +1,159 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object merge_sort at 0x1327292f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_sort_merge.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (merge_sort)
+
+ 22           LOAD_NAME                0 (merge_sort)
+              PUSH_NULL
+              BUILD_LIST               0
+              LOAD_CONST               1 ((5, 2, 3, 1))
+              LIST_EXTEND              1
+              CALL                     1
+              BUILD_LIST               0
+              LOAD_CONST               2 ((1, 2, 3, 5))
+              LIST_EXTEND              1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 23   L1:     LOAD_NAME                0 (merge_sort)
+              PUSH_NULL
+              BUILD_LIST               0
+              LOAD_CONST               3 ((1, 1, 1))
+              LIST_EXTEND              1
+              CALL                     1
+              BUILD_LIST               0
+              LOAD_CONST               3 ((1, 1, 1))
+              LIST_EXTEND              1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L2:     RETURN_CONST             4 (None)
+
+Disassembly of <code object merge_sort at 0x1327292f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_sort_merge.py", line 1>:
+  1           RESUME                   0
+
+  2           LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (nums)
+              CALL                     1
+              LOAD_CONST               1 (1)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE        5 (to L1)
+
+  3           LOAD_FAST                0 (nums)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               0 (None)
+              BINARY_SLICE
+              RETURN_VALUE
+
+  4   L1:     LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                0 (nums)
+              CALL                     1
+              LOAD_CONST               2 (2)
+              BINARY_OP                2 (//)
+              STORE_FAST               1 (mid)
+
+  5           LOAD_GLOBAL              3 (merge_sort + NULL)
+              LOAD_FAST                0 (nums)
+              LOAD_CONST               0 (None)
+              LOAD_FAST                1 (mid)
+              BINARY_SLICE
+              CALL                     1
+              STORE_FAST               2 (left)
+
+  6           LOAD_GLOBAL              3 (merge_sort + NULL)
+              LOAD_FAST_LOAD_FAST      1 (nums, mid)
+              LOAD_CONST               0 (None)
+              BINARY_SLICE
+              CALL                     1
+              STORE_FAST               3 (right)
+
+  7           BUILD_LIST               0
+              STORE_FAST               4 (merged)
+
+  8           LOAD_CONST               3 (0)
+              STORE_FAST               5 (i)
+
+  9           LOAD_CONST               3 (0)
+              STORE_FAST               6 (j)
+
+ 10           LOAD_FAST                5 (i)
+              LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                2 (left)
+              CALL                     1
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE      106 (to L5)
+              LOAD_FAST                6 (j)
+              LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                3 (right)
+              CALL                     1
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       91 (to L5)
+
+ 11   L2:     LOAD_FAST_LOAD_FAST     37 (left, i)
+              BINARY_SUBSCR
+              LOAD_FAST_LOAD_FAST     54 (right, j)
+              BINARY_SUBSCR
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       25 (to L3)
+
+ 12           LOAD_FAST                4 (merged)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_FAST_LOAD_FAST     37 (left, i)
+              BINARY_SUBSCR
+              CALL                     1
+              POP_TOP
+
+ 13           LOAD_FAST                5 (i)
+              LOAD_CONST               1 (1)
+              BINARY_OP               13 (+=)
+              STORE_FAST               5 (i)
+              JUMP_FORWARD            24 (to L4)
+
+ 15   L3:     LOAD_FAST                4 (merged)
+              LOAD_ATTR                5 (append + NULL|self)
+              LOAD_FAST_LOAD_FAST     54 (right, j)
+              BINARY_SUBSCR
+              CALL                     1
+              POP_TOP
+
+ 16           LOAD_FAST                6 (j)
+              LOAD_CONST               1 (1)
+              BINARY_OP               13 (+=)
+              STORE_FAST               6 (j)
+
+ 10   L4:     LOAD_FAST                5 (i)
+              LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                2 (left)
+              CALL                     1
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       17 (to L5)
+              LOAD_FAST                6 (j)
+              LOAD_GLOBAL              1 (len + NULL)
+              LOAD_FAST                3 (right)
+              CALL                     1
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        2 (to L5)
+              JUMP_BACKWARD           91 (to L2)
+
+ 17   L5:     LOAD_FAST                4 (merged)
+              LOAD_ATTR                7 (extend + NULL|self)
+              LOAD_FAST_LOAD_FAST     37 (left, i)
+              LOAD_CONST               0 (None)
+              BINARY_SLICE
+              CALL                     1
+              POP_TOP
+
+ 18           LOAD_FAST                4 (merged)
+              LOAD_ATTR                7 (extend + NULL|self)
+              LOAD_FAST_LOAD_FAST     54 (right, j)
+              LOAD_CONST               0 (None)
+              BINARY_SLICE
+              CALL                     1
+              POP_TOP
+
+ 19           LOAD_FAST                4 (merged)
+              RETURN_VALUE

@@ -1,0 +1,193 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object can_finish at 0x103a095f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_course_schedule.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (can_finish)
+
+ 27           LOAD_NAME                0 (can_finish)
+              PUSH_NULL
+              LOAD_CONST               1 (2)
+              LOAD_CONST               2 (1)
+              LOAD_CONST               3 (0)
+              BUILD_LIST               2
+              BUILD_LIST               1
+              CALL                     2
+              LOAD_CONST               4 (True)
+              IS_OP                    0
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 28   L1:     LOAD_NAME                0 (can_finish)
+              PUSH_NULL
+              LOAD_CONST               1 (2)
+              LOAD_CONST               2 (1)
+              LOAD_CONST               3 (0)
+              BUILD_LIST               2
+              LOAD_CONST               3 (0)
+              LOAD_CONST               2 (1)
+              BUILD_LIST               2
+              BUILD_LIST               2
+              CALL                     2
+              LOAD_CONST               5 (False)
+              IS_OP                    0
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L2:     RETURN_CONST             6 (None)
+
+Disassembly of <code object can_finish at 0x103a095f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_course_schedule.py", line 1>:
+  --            MAKE_CELL                5 (dfs)
+                MAKE_CELL                6 (graph)
+                MAKE_CELL                7 (visited)
+                MAKE_CELL                8 (visiting)
+
+   1            RESUME                   0
+
+   2            LOAD_GLOBAL              1 (range + NULL)
+                LOAD_FAST                0 (num_courses)
+                CALL                     1
+                GET_ITER
+                LOAD_FAST_AND_CLEAR      2 (i)
+                SWAP                     2
+        L1:     BUILD_MAP                0
+                SWAP                     2
+                GET_ITER
+        L2:     FOR_ITER                 5 (to L3)
+                STORE_FAST_LOAD_FAST    34 (i, i)
+                BUILD_LIST               0
+                MAP_ADD                  2
+                JUMP_BACKWARD            7 (to L2)
+        L3:     END_FOR
+                POP_TOP
+        L4:     SWAP                     2
+                STORE_FAST               2 (i)
+                STORE_DEREF              6 (graph)
+
+   3            LOAD_FAST                1 (prerequisites)
+                GET_ITER
+        L5:     FOR_ITER                25 (to L6)
+                UNPACK_SEQUENCE          2
+                STORE_FAST_STORE_FAST   52 (course, prereq)
+
+   4            LOAD_DEREF               6 (graph)
+                LOAD_FAST                3 (course)
+                BINARY_SUBSCR
+                LOAD_ATTR                3 (append + NULL|self)
+                LOAD_FAST                4 (prereq)
+                CALL                     1
+                POP_TOP
+                JUMP_BACKWARD           27 (to L5)
+
+   3    L6:     END_FOR
+                POP_TOP
+
+   5            LOAD_GLOBAL              5 (set + NULL)
+                CALL                     0
+                STORE_DEREF              8 (visiting)
+
+   6            LOAD_GLOBAL              5 (set + NULL)
+                CALL                     0
+                STORE_DEREF              7 (visited)
+
+   8            LOAD_FAST                5 (dfs)
+                LOAD_FAST                6 (graph)
+                LOAD_FAST                7 (visited)
+                LOAD_FAST                8 (visiting)
+                BUILD_TUPLE              4
+                LOAD_CONST               1 (<code object dfs at 0x103a07b90, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_course_schedule.py", line 8>)
+                MAKE_FUNCTION
+                SET_FUNCTION_ATTRIBUTE   8 (closure)
+                STORE_DEREF              5 (dfs)
+
+  21            LOAD_GLOBAL              1 (range + NULL)
+                LOAD_FAST                0 (num_courses)
+                CALL                     1
+                GET_ITER
+        L7:     FOR_ITER                18 (to L9)
+                STORE_FAST               3 (course)
+
+  22            LOAD_DEREF               5 (dfs)
+                PUSH_NULL
+                LOAD_FAST                3 (course)
+                CALL                     1
+                TO_BOOL
+                POP_JUMP_IF_FALSE        2 (to L8)
+                JUMP_BACKWARD           18 (to L7)
+
+  23    L8:     POP_TOP
+                RETURN_CONST             2 (False)
+
+  21    L9:     END_FOR
+                POP_TOP
+
+  24            RETURN_CONST             3 (True)
+
+  --   L10:     SWAP                     2
+                POP_TOP
+
+   2            SWAP                     2
+                STORE_FAST               2 (i)
+                RERAISE                  0
+ExceptionTable:
+  L1 to L4 -> L10 [2]
+
+Disassembly of <code object dfs at 0x103a07b90, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_course_schedule.py", line 8>:
+  --           COPY_FREE_VARS           4
+
+   8           RESUME                   0
+
+   9           LOAD_FAST                0 (course)
+               LOAD_DEREF               5 (visiting)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE        1 (to L1)
+
+  10           RETURN_CONST             1 (False)
+
+  11   L1:     LOAD_FAST                0 (course)
+               LOAD_DEREF               4 (visited)
+               CONTAINS_OP              0
+               POP_JUMP_IF_FALSE        1 (to L2)
+
+  12           RETURN_CONST             2 (True)
+
+  13   L2:     LOAD_DEREF               5 (visiting)
+               LOAD_ATTR                1 (add + NULL|self)
+               LOAD_FAST                0 (course)
+               CALL                     1
+               POP_TOP
+
+  14           LOAD_DEREF               3 (graph)
+               LOAD_FAST                0 (course)
+               BINARY_SUBSCR
+               GET_ITER
+       L3:     FOR_ITER                18 (to L5)
+               STORE_FAST               1 (prereq)
+
+  15           LOAD_DEREF               2 (dfs)
+               PUSH_NULL
+               LOAD_FAST                1 (prereq)
+               CALL                     1
+               TO_BOOL
+               POP_JUMP_IF_FALSE        2 (to L4)
+               JUMP_BACKWARD           18 (to L3)
+
+  16   L4:     POP_TOP
+               RETURN_CONST             1 (False)
+
+  14   L5:     END_FOR
+               POP_TOP
+
+  17           LOAD_DEREF               5 (visiting)
+               LOAD_ATTR                3 (remove + NULL|self)
+               LOAD_FAST                0 (course)
+               CALL                     1
+               POP_TOP
+
+  18           LOAD_DEREF               4 (visited)
+               LOAD_ATTR                1 (add + NULL|self)
+               LOAD_FAST                0 (course)
+               CALL                     1
+               POP_TOP
+
+  19           RETURN_CONST             2 (True)

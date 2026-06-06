@@ -1,0 +1,71 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object collect_values at 0x103a26d90, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_for_while_break_continue.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (collect_values)
+
+ 14           LOAD_NAME                0 (collect_values)
+              PUSH_NULL
+              LOAD_CONST               1 (10)
+              CALL                     1
+              BUILD_LIST               0
+              LOAD_CONST               2 ((1, 3, 5))
+              LIST_EXTEND              1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L1:     RETURN_CONST             3 (None)
+
+Disassembly of <code object collect_values at 0x103a26d90, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_for_while_break_continue.py", line 1>:
+  1           RESUME                   0
+
+  2           BUILD_LIST               0
+              STORE_FAST               1 (result)
+
+  3           LOAD_CONST               1 (0)
+              STORE_FAST               2 (number)
+
+  4   L1:     LOAD_FAST_LOAD_FAST     32 (number, limit)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       58 (to L5)
+
+  5   L2:     LOAD_FAST                2 (number)
+              LOAD_CONST               2 (1)
+              BINARY_OP               13 (+=)
+              STORE_FAST               2 (number)
+
+  6           LOAD_FAST                2 (number)
+              LOAD_CONST               3 (2)
+              BINARY_OP                6 (%)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        2 (to L3)
+
+  7           JUMP_BACKWARD           21 (to L1)
+
+  8   L3:     LOAD_FAST                1 (result)
+              LOAD_ATTR                1 (append + NULL|self)
+              LOAD_FAST                2 (number)
+              CALL                     1
+              POP_TOP
+
+  9           LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                1 (result)
+              CALL                     1
+              LOAD_CONST               4 (3)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L4)
+
+ 10           NOP
+
+ 11           LOAD_FAST                1 (result)
+              RETURN_VALUE
+
+  4   L4:     LOAD_FAST_LOAD_FAST     32 (number, limit)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE        2 (to L5)
+              JUMP_BACKWARD           58 (to L2)
+
+ 11   L5:     LOAD_FAST                1 (result)
+              RETURN_VALUE

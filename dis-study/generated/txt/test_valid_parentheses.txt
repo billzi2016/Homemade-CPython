@@ -1,0 +1,106 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object is_valid at 0x103a07b90, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_valid_parentheses.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (is_valid)
+
+ 14           LOAD_NAME                0 (is_valid)
+              PUSH_NULL
+              LOAD_CONST               1 ('()')
+              CALL                     1
+              LOAD_CONST               2 (True)
+              IS_OP                    0
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 15   L1:     LOAD_NAME                0 (is_valid)
+              PUSH_NULL
+              LOAD_CONST               3 ('()[]{}')
+              CALL                     1
+              LOAD_CONST               2 (True)
+              IS_OP                    0
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 16   L2:     LOAD_NAME                0 (is_valid)
+              PUSH_NULL
+              LOAD_CONST               4 ('(]')
+              CALL                     1
+              LOAD_CONST               5 (False)
+              IS_OP                    0
+              POP_JUMP_IF_TRUE         2 (to L3)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 17   L3:     LOAD_NAME                0 (is_valid)
+              PUSH_NULL
+              LOAD_CONST               6 ('([)]')
+              CALL                     1
+              LOAD_CONST               5 (False)
+              IS_OP                    0
+              POP_JUMP_IF_TRUE         2 (to L4)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L4:     RETURN_CONST             7 (None)
+
+Disassembly of <code object is_valid at 0x103a07b90, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_valid_parentheses.py", line 1>:
+  1           RESUME                   0
+
+  2           LOAD_CONST               1 ('(')
+              LOAD_CONST               2 ('[')
+              LOAD_CONST               3 ('{')
+              LOAD_CONST               4 ((')', ']', '}'))
+              BUILD_CONST_KEY_MAP      3
+              STORE_FAST               1 (pairs)
+
+  3           BUILD_LIST               0
+              STORE_FAST               2 (stack)
+
+  4           LOAD_FAST                0 (text)
+              GET_ITER
+      L1:     FOR_ITER                64 (to L5)
+              STORE_FAST               3 (ch)
+
+  5           LOAD_FAST                3 (ch)
+              LOAD_CONST               5 ('([{')
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       19 (to L2)
+
+  6           LOAD_FAST                2 (stack)
+              LOAD_ATTR                1 (append + NULL|self)
+              LOAD_FAST                3 (ch)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           28 (to L1)
+
+  8   L2:     LOAD_FAST                2 (stack)
+              TO_BOOL
+              POP_JUMP_IF_FALSE       11 (to L3)
+              LOAD_FAST                2 (stack)
+              LOAD_CONST               6 (-1)
+              BINARY_SUBSCR
+              LOAD_FAST_LOAD_FAST     19 (pairs, ch)
+              BINARY_SUBSCR
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE        2 (to L4)
+
+  9   L3:     POP_TOP
+              RETURN_CONST             7 (False)
+
+ 10   L4:     LOAD_FAST                2 (stack)
+              LOAD_ATTR                3 (pop + NULL|self)
+              CALL                     0
+              POP_TOP
+              JUMP_BACKWARD           66 (to L1)
+
+  4   L5:     END_FOR
+              POP_TOP
+
+ 11           LOAD_GLOBAL              5 (len + NULL)
+              LOAD_FAST                2 (stack)
+              CALL                     1
+              LOAD_CONST               8 (0)
+              COMPARE_OP              72 (==)
+              RETURN_VALUE

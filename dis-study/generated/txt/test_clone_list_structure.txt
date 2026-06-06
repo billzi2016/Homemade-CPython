@@ -1,0 +1,70 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object clone_list at 0x1038f1ed0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_clone_list_structure.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (clone_list)
+
+  5           LOAD_CONST               1 (1)
+              BUILD_LIST               1
+              LOAD_CONST               2 (2)
+              BUILD_LIST               1
+              LOAD_CONST               3 (3)
+              BUILD_LIST               1
+              BUILD_LIST               3
+              STORE_NAME               1 (original)
+
+  6           LOAD_NAME                0 (clone_list)
+              PUSH_NULL
+              LOAD_NAME                1 (original)
+              CALL                     1
+              STORE_NAME               2 (copied)
+
+  7           LOAD_NAME                2 (copied)
+              LOAD_CONST               1 (1)
+              BUILD_LIST               1
+              LOAD_CONST               2 (2)
+              BUILD_LIST               1
+              LOAD_CONST               3 (3)
+              BUILD_LIST               1
+              BUILD_LIST               3
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+  8   L1:     LOAD_NAME                2 (copied)
+              LOAD_NAME                1 (original)
+              IS_OP                    1
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 10   L2:     LOAD_NAME                2 (copied)
+              LOAD_ATTR                7 (append + NULL|self)
+              LOAD_CONST               4 (4)
+              BUILD_LIST               1
+              CALL                     1
+              POP_TOP
+
+ 11           LOAD_NAME                1 (original)
+              LOAD_CONST               1 (1)
+              BUILD_LIST               1
+              LOAD_CONST               2 (2)
+              BUILD_LIST               1
+              LOAD_CONST               3 (3)
+              BUILD_LIST               1
+              BUILD_LIST               3
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L3)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L3:     RETURN_CONST             5 (None)
+
+Disassembly of <code object clone_list at 0x1038f1ed0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_clone_list_structure.py", line 1>:
+  1           RESUME                   0
+
+  2           LOAD_FAST                0 (values)
+              LOAD_CONST               0 (None)
+              LOAD_CONST               0 (None)
+              BINARY_SLICE
+              RETURN_VALUE

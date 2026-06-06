@@ -1,0 +1,191 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object num_islands at 0x1038c60b0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_num_islands.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (num_islands)
+
+ 26           BUILD_LIST               0
+              LOAD_CONST               1 (('1', '1', '0', '0', '0'))
+              LIST_EXTEND              1
+
+ 27           BUILD_LIST               0
+              LOAD_CONST               1 (('1', '1', '0', '0', '0'))
+              LIST_EXTEND              1
+
+ 28           BUILD_LIST               0
+              LOAD_CONST               2 (('0', '0', '1', '0', '0'))
+              LIST_EXTEND              1
+
+ 29           BUILD_LIST               0
+              LOAD_CONST               3 (('0', '0', '0', '1', '1'))
+              LIST_EXTEND              1
+
+ 25           BUILD_LIST               4
+              STORE_NAME               1 (sample)
+
+ 32           LOAD_NAME                0 (num_islands)
+              PUSH_NULL
+              LOAD_NAME                1 (sample)
+              CALL                     1
+              LOAD_CONST               4 (3)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L1:     RETURN_CONST             5 (None)
+
+Disassembly of <code object num_islands at 0x1038c60b0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_num_islands.py", line 1>:
+  --           MAKE_CELL                0 (grid)
+               MAKE_CELL                4 (cols)
+               MAKE_CELL                5 (dfs)
+               MAKE_CELL                6 (rows)
+
+   1           RESUME                   0
+
+   2           LOAD_GLOBAL              1 (len + NULL)
+               LOAD_DEREF               0 (grid)
+               CALL                     1
+               STORE_DEREF              6 (rows)
+
+   3           LOAD_GLOBAL              1 (len + NULL)
+               LOAD_DEREF               0 (grid)
+               LOAD_CONST               1 (0)
+               BINARY_SUBSCR
+               CALL                     1
+               STORE_DEREF              4 (cols)
+
+   5           LOAD_FAST                4 (cols)
+               LOAD_FAST                5 (dfs)
+               LOAD_FAST                0 (grid)
+               LOAD_FAST                6 (rows)
+               BUILD_TUPLE              4
+               LOAD_CONST               2 (<code object dfs at 0x103a07b90, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_num_islands.py", line 5>)
+               MAKE_FUNCTION
+               SET_FUNCTION_ATTRIBUTE   8 (closure)
+               STORE_DEREF              5 (dfs)
+
+  16           LOAD_CONST               1 (0)
+               STORE_FAST               1 (count)
+
+  17           LOAD_GLOBAL              3 (range + NULL)
+               LOAD_DEREF               6 (rows)
+               CALL                     1
+               GET_ITER
+       L1:     FOR_ITER                48 (to L5)
+               STORE_FAST               2 (r)
+
+  18           LOAD_GLOBAL              3 (range + NULL)
+               LOAD_DEREF               4 (cols)
+               CALL                     1
+               GET_ITER
+       L2:     FOR_ITER                30 (to L4)
+               STORE_FAST               3 (c)
+
+  19           LOAD_DEREF               0 (grid)
+               LOAD_FAST                2 (r)
+               BINARY_SUBSCR
+               LOAD_FAST                3 (c)
+               BINARY_SUBSCR
+               LOAD_CONST               3 ('1')
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         2 (to L3)
+               JUMP_BACKWARD           17 (to L2)
+
+  20   L3:     LOAD_FAST                1 (count)
+               LOAD_CONST               4 (1)
+               BINARY_OP               13 (+=)
+               STORE_FAST               1 (count)
+
+  21           LOAD_DEREF               5 (dfs)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST     35 (r, c)
+               CALL                     2
+               POP_TOP
+               JUMP_BACKWARD           32 (to L2)
+
+  18   L4:     END_FOR
+               POP_TOP
+               JUMP_BACKWARD           50 (to L1)
+
+  17   L5:     END_FOR
+               POP_TOP
+
+  22           LOAD_FAST                1 (count)
+               RETURN_VALUE
+
+Disassembly of <code object dfs at 0x103a07b90, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_num_islands.py", line 5>:
+  --           COPY_FREE_VARS           4
+
+   5           RESUME                   0
+
+   6           LOAD_FAST                0 (r)
+               LOAD_CONST               1 (0)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_TRUE        18 (to L1)
+               LOAD_FAST                0 (r)
+               LOAD_DEREF               5 (rows)
+               COMPARE_OP             188 (bool(>=))
+               POP_JUMP_IF_TRUE        12 (to L1)
+               LOAD_FAST                1 (c)
+               LOAD_CONST               1 (0)
+               COMPARE_OP              18 (bool(<))
+               POP_JUMP_IF_TRUE         6 (to L1)
+               LOAD_FAST                1 (c)
+               LOAD_DEREF               2 (cols)
+               COMPARE_OP             188 (bool(>=))
+               POP_JUMP_IF_FALSE        1 (to L2)
+
+   7   L1:     RETURN_CONST             0 (None)
+
+   8   L2:     LOAD_DEREF               4 (grid)
+               LOAD_FAST                0 (r)
+               BINARY_SUBSCR
+               LOAD_FAST                1 (c)
+               BINARY_SUBSCR
+               LOAD_CONST               2 ('1')
+               COMPARE_OP             119 (bool(!=))
+               POP_JUMP_IF_FALSE        1 (to L3)
+
+   9           RETURN_CONST             0 (None)
+
+  10   L3:     LOAD_CONST               3 ('0')
+               LOAD_DEREF               4 (grid)
+               LOAD_FAST                0 (r)
+               BINARY_SUBSCR
+               LOAD_FAST                1 (c)
+               STORE_SUBSCR
+
+  11           LOAD_DEREF               3 (dfs)
+               PUSH_NULL
+               LOAD_FAST                0 (r)
+               LOAD_CONST               4 (1)
+               BINARY_OP                0 (+)
+               LOAD_FAST                1 (c)
+               CALL                     2
+               POP_TOP
+
+  12           LOAD_DEREF               3 (dfs)
+               PUSH_NULL
+               LOAD_FAST                0 (r)
+               LOAD_CONST               4 (1)
+               BINARY_OP               10 (-)
+               LOAD_FAST                1 (c)
+               CALL                     2
+               POP_TOP
+
+  13           LOAD_DEREF               3 (dfs)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      1 (r, c)
+               LOAD_CONST               4 (1)
+               BINARY_OP                0 (+)
+               CALL                     2
+               POP_TOP
+
+  14           LOAD_DEREF               3 (dfs)
+               PUSH_NULL
+               LOAD_FAST_LOAD_FAST      1 (r, c)
+               LOAD_CONST               4 (1)
+               BINARY_OP               10 (-)
+               CALL                     2
+               POP_TOP
+               RETURN_CONST             0 (None)

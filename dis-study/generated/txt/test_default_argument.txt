@@ -1,0 +1,62 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               6 ((None,))
+              LOAD_CONST               1 (<code object append_value at 0x103a13530, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_default_argument.py", line 1>)
+              MAKE_FUNCTION
+              SET_FUNCTION_ATTRIBUTE   1 (defaults)
+              STORE_NAME               0 (append_value)
+
+  8           LOAD_NAME                0 (append_value)
+              PUSH_NULL
+              LOAD_CONST               2 (1)
+              CALL                     1
+              LOAD_CONST               2 (1)
+              BUILD_LIST               1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+  9   L1:     LOAD_NAME                0 (append_value)
+              PUSH_NULL
+              LOAD_CONST               3 (2)
+              CALL                     1
+              LOAD_CONST               3 (2)
+              BUILD_LIST               1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 10   L2:     LOAD_NAME                0 (append_value)
+              PUSH_NULL
+              LOAD_CONST               4 (3)
+              LOAD_CONST               5 (10)
+              BUILD_LIST               1
+              CALL                     2
+              LOAD_CONST               5 (10)
+              LOAD_CONST               4 (3)
+              BUILD_LIST               2
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L3)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L3:     RETURN_CONST             0 (None)
+
+Disassembly of <code object append_value at 0x103a13530, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_default_argument.py", line 1>:
+  1           RESUME                   0
+
+  2           LOAD_FAST                1 (items)
+              POP_JUMP_IF_NOT_NONE     2 (to L1)
+
+  3           BUILD_LIST               0
+              STORE_FAST               1 (items)
+
+  4   L1:     LOAD_FAST                1 (items)
+              LOAD_ATTR                1 (append + NULL|self)
+              LOAD_FAST                0 (value)
+              CALL                     1
+              POP_TOP
+
+  5           LOAD_FAST                1 (items)
+              RETURN_VALUE

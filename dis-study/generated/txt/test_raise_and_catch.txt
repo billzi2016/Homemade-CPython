@@ -1,0 +1,72 @@
+   0           RESUME                   0
+
+   1           LOAD_CONST               0 (<code object parse_positive at 0x103a29f20, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_raise_and_catch.py", line 1>)
+               MAKE_FUNCTION
+               STORE_NAME               0 (parse_positive)
+
+   7           NOP
+
+   8   L1:     LOAD_NAME                0 (parse_positive)
+               PUSH_NULL
+               LOAD_CONST               1 (-1)
+               CALL                     1
+               POP_TOP
+
+   9           LOAD_CONST               2 (False)
+               STORE_NAME               1 (raised)
+
+  13   L2:     LOAD_NAME                0 (parse_positive)
+               PUSH_NULL
+               LOAD_CONST               4 (5)
+               CALL                     1
+               LOAD_CONST               4 (5)
+               COMPARE_OP              88 (bool(==))
+               POP_JUMP_IF_TRUE         2 (to L3)
+               LOAD_ASSERTION_ERROR
+               RAISE_VARARGS            1
+
+  14   L3:     LOAD_NAME                1 (raised)
+               LOAD_CONST               3 (True)
+               IS_OP                    0
+               POP_JUMP_IF_TRUE         2 (to L4)
+               LOAD_ASSERTION_ERROR
+               RAISE_VARARGS            1
+       L4:     RETURN_CONST             5 (None)
+
+  --   L5:     PUSH_EXC_INFO
+
+  10           LOAD_NAME                2 (ValueError)
+               CHECK_EXC_MATCH
+               POP_JUMP_IF_FALSE        5 (to L7)
+               POP_TOP
+
+  11           LOAD_CONST               3 (True)
+               STORE_NAME               1 (raised)
+       L6:     POP_EXCEPT
+               JUMP_BACKWARD_NO_INTERRUPT 32 (to L2)
+
+  10   L7:     RERAISE                  0
+
+  --   L8:     COPY                     3
+               POP_EXCEPT
+               RERAISE                  1
+ExceptionTable:
+  L1 to L2 -> L5 [0]
+  L5 to L6 -> L8 [1] lasti
+  L7 to L8 -> L8 [1] lasti
+
+Disassembly of <code object parse_positive at 0x103a29f20, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_raise_and_catch.py", line 1>:
+  1           RESUME                   0
+
+  2           LOAD_FAST                0 (value)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              18 (bool(<))
+              POP_JUMP_IF_FALSE       11 (to L1)
+
+  3           LOAD_GLOBAL              1 (ValueError + NULL)
+              LOAD_CONST               2 ('negative')
+              CALL                     1
+              RAISE_VARARGS            1
+
+  4   L1:     LOAD_FAST                0 (value)
+              RETURN_VALUE

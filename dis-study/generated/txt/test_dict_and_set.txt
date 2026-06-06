@@ -1,0 +1,67 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (1)
+              LOAD_CONST               1 (2)
+              LOAD_CONST               2 (('a', 'b'))
+              BUILD_CONST_KEY_MAP      2
+              STORE_NAME               0 (data)
+
+  2           LOAD_CONST               3 (3)
+              LOAD_NAME                0 (data)
+              LOAD_CONST               4 ('c')
+              STORE_SUBSCR
+
+  3           LOAD_NAME                0 (data)
+              LOAD_CONST               5 ('a')
+              COPY                     2
+              COPY                     2
+              BINARY_SUBSCR
+              LOAD_CONST               6 (4)
+              BINARY_OP               13 (+=)
+              SWAP                     3
+              SWAP                     2
+              STORE_SUBSCR
+
+  5           LOAD_NAME                1 (set)
+              PUSH_NULL
+              LOAD_NAME                0 (data)
+              LOAD_ATTR                5 (keys + NULL|self)
+              CALL                     0
+              CALL                     1
+              STORE_NAME               2 (keys)
+
+  6           LOAD_NAME                1 (set)
+              PUSH_NULL
+              LOAD_NAME                0 (data)
+              LOAD_ATTR                7 (values + NULL|self)
+              CALL                     0
+              CALL                     1
+              STORE_NAME               3 (values)
+
+  8           LOAD_NAME                0 (data)
+              LOAD_CONST               5 ('a')
+              BINARY_SUBSCR
+              LOAD_CONST               7 (5)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+  9   L1:     LOAD_NAME                2 (keys)
+              BUILD_SET                0
+              LOAD_CONST               8 (frozenset({'a', 'c', 'b'}))
+              SET_UPDATE               1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 10   L2:     LOAD_NAME                3 (values)
+              BUILD_SET                0
+              LOAD_CONST               9 (frozenset({2, 3, 5}))
+              SET_UPDATE               1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L3)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L3:     RETURN_CONST            10 (None)

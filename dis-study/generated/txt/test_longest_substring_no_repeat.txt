@@ -1,0 +1,91 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object length_of_longest_substring at 0x103a26d90, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_longest_substring_no_repeat.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (length_of_longest_substring)
+
+ 13           LOAD_NAME                0 (length_of_longest_substring)
+              PUSH_NULL
+              LOAD_CONST               1 ('abcabcbb')
+              CALL                     1
+              LOAD_CONST               2 (3)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 14   L1:     LOAD_NAME                0 (length_of_longest_substring)
+              PUSH_NULL
+              LOAD_CONST               3 ('bbbbb')
+              CALL                     1
+              LOAD_CONST               4 (1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 15   L2:     LOAD_NAME                0 (length_of_longest_substring)
+              PUSH_NULL
+              LOAD_CONST               5 ('pwwkew')
+              CALL                     1
+              LOAD_CONST               2 (3)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L3)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L3:     RETURN_CONST             6 (None)
+
+Disassembly of <code object length_of_longest_substring at 0x103a26d90, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_longest_substring_no_repeat.py", line 1>:
+  1           RESUME                   0
+
+  2           BUILD_MAP                0
+              STORE_FAST               1 (last_index)
+
+  3           LOAD_CONST               1 (0)
+              STORE_FAST               2 (left)
+
+  4           LOAD_CONST               1 (0)
+              STORE_FAST               3 (best)
+
+  5           LOAD_GLOBAL              1 (enumerate + NULL)
+              LOAD_FAST                0 (text)
+              CALL                     1
+              GET_ITER
+      L1:     FOR_ITER                46 (to L3)
+              UNPACK_SEQUENCE          2
+              STORE_FAST_STORE_FAST   69 (right, ch)
+
+  6           LOAD_FAST_LOAD_FAST     81 (ch, last_index)
+              CONTAINS_OP              0
+              POP_JUMP_IF_FALSE       15 (to L2)
+              LOAD_FAST_LOAD_FAST     21 (last_index, ch)
+              BINARY_SUBSCR
+              LOAD_FAST                2 (left)
+              COMPARE_OP             188 (bool(>=))
+              POP_JUMP_IF_FALSE        7 (to L2)
+
+  7           LOAD_FAST_LOAD_FAST     21 (last_index, ch)
+              BINARY_SUBSCR
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              STORE_FAST               2 (left)
+
+  8   L2:     LOAD_FAST_LOAD_FAST     65 (right, last_index)
+              LOAD_FAST                5 (ch)
+              STORE_SUBSCR
+
+  9           LOAD_GLOBAL              3 (max + NULL)
+              LOAD_FAST_LOAD_FAST     52 (best, right)
+              LOAD_FAST                2 (left)
+              BINARY_OP               10 (-)
+              LOAD_CONST               2 (1)
+              BINARY_OP                0 (+)
+              CALL                     2
+              STORE_FAST               3 (best)
+              JUMP_BACKWARD           48 (to L1)
+
+  5   L3:     END_FOR
+              POP_TOP
+
+ 10           LOAD_FAST                3 (best)
+              RETURN_VALUE

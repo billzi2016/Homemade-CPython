@@ -1,0 +1,104 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object count_primes at 0x103ab0480, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_prime_count.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (count_primes)
+
+ 16           LOAD_NAME                0 (count_primes)
+              PUSH_NULL
+              LOAD_CONST               1 (1)
+              CALL                     1
+              LOAD_CONST               2 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 17   L1:     LOAD_NAME                0 (count_primes)
+              PUSH_NULL
+              LOAD_CONST               3 (10)
+              CALL                     1
+              LOAD_CONST               4 (4)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 18   L2:     LOAD_NAME                0 (count_primes)
+              PUSH_NULL
+              LOAD_CONST               5 (20)
+              CALL                     1
+              LOAD_CONST               6 (8)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L3)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L3:     RETURN_CONST             7 (None)
+
+Disassembly of <code object count_primes at 0x103ab0480, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_prime_count.py", line 1>:
+  1           RESUME                   0
+
+  2           LOAD_CONST               1 (0)
+              STORE_FAST               1 (count)
+
+  3           LOAD_GLOBAL              1 (range + NULL)
+              LOAD_CONST               2 (2)
+              LOAD_FAST                0 (n)
+              LOAD_CONST               3 (1)
+              BINARY_OP                0 (+)
+              CALL                     2
+              GET_ITER
+      L1:     FOR_ITER                55 (to L6)
+              STORE_FAST               2 (value)
+
+  4           LOAD_CONST               4 (True)
+              STORE_FAST               3 (is_prime)
+
+  5           LOAD_CONST               2 (2)
+              STORE_FAST               4 (divisor)
+
+  6           LOAD_FAST_LOAD_FAST     68 (divisor, divisor)
+              BINARY_OP                5 (*)
+              LOAD_FAST                2 (value)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE       26 (to L4)
+
+  7   L2:     LOAD_FAST_LOAD_FAST     36 (value, divisor)
+              BINARY_OP                6 (%)
+              LOAD_CONST               1 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        3 (to L3)
+
+  8           LOAD_CONST               5 (False)
+              STORE_FAST               3 (is_prime)
+
+  9           JUMP_FORWARD            15 (to L4)
+
+ 10   L3:     LOAD_FAST                4 (divisor)
+              LOAD_CONST               3 (1)
+              BINARY_OP               13 (+=)
+              STORE_FAST               4 (divisor)
+
+  6           LOAD_FAST_LOAD_FAST     68 (divisor, divisor)
+              BINARY_OP                5 (*)
+              LOAD_FAST                2 (value)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE        2 (to L4)
+              JUMP_BACKWARD           26 (to L2)
+
+ 11   L4:     LOAD_FAST                3 (is_prime)
+              TO_BOOL
+              POP_JUMP_IF_TRUE         2 (to L5)
+              JUMP_BACKWARD           50 (to L1)
+
+ 12   L5:     LOAD_FAST                1 (count)
+              LOAD_CONST               3 (1)
+              BINARY_OP               13 (+=)
+              STORE_FAST               1 (count)
+              JUMP_BACKWARD           57 (to L1)
+
+  3   L6:     END_FOR
+              POP_TOP
+
+ 13           LOAD_FAST                1 (count)
+              RETURN_VALUE

@@ -1,0 +1,115 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object num_decodings at 0x1038c60b0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_decode_ways.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (num_decodings)
+
+ 16           LOAD_NAME                0 (num_decodings)
+              PUSH_NULL
+              LOAD_CONST               1 ('12')
+              CALL                     1
+              LOAD_CONST               2 (2)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 17   L1:     LOAD_NAME                0 (num_decodings)
+              PUSH_NULL
+              LOAD_CONST               3 ('226')
+              CALL                     1
+              LOAD_CONST               4 (3)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+ 18   L2:     LOAD_NAME                0 (num_decodings)
+              PUSH_NULL
+              LOAD_CONST               5 ('06')
+              CALL                     1
+              LOAD_CONST               6 (0)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L3)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L3:     RETURN_CONST             7 (None)
+
+Disassembly of <code object num_decodings at 0x1038c60b0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_decode_ways.py", line 1>:
+  1           RESUME                   0
+
+  2           LOAD_FAST                0 (text)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        9 (to L1)
+              LOAD_FAST                0 (text)
+              LOAD_CONST               1 (0)
+              BINARY_SUBSCR
+              LOAD_CONST               2 ('0')
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_FALSE        1 (to L2)
+
+  3   L1:     RETURN_CONST             1 (0)
+
+  4   L2:     LOAD_CONST               3 (1)
+              STORE_FAST               1 (prev2)
+
+  5           LOAD_CONST               3 (1)
+              STORE_FAST               2 (prev1)
+
+  6           LOAD_GLOBAL              1 (range + NULL)
+              LOAD_CONST               3 (1)
+              LOAD_GLOBAL              3 (len + NULL)
+              LOAD_FAST                0 (text)
+              CALL                     1
+              CALL                     2
+              GET_ITER
+      L3:     FOR_ITER                56 (to L8)
+              STORE_FAST               3 (i)
+
+  7           LOAD_CONST               1 (0)
+              STORE_FAST               4 (current)
+
+  8           LOAD_FAST_LOAD_FAST      3 (text, i)
+              BINARY_SUBSCR
+              LOAD_CONST               2 ('0')
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE        4 (to L4)
+
+  9           LOAD_FAST_LOAD_FAST     66 (current, prev1)
+              BINARY_OP               13 (+=)
+              STORE_FAST               4 (current)
+
+ 10   L4:     LOAD_CONST               4 (10)
+              LOAD_GLOBAL              5 (int + NULL)
+              LOAD_FAST_LOAD_FAST      3 (text, i)
+              LOAD_CONST               3 (1)
+              BINARY_OP               10 (-)
+              LOAD_FAST                3 (i)
+              LOAD_CONST               3 (1)
+              BINARY_OP                0 (+)
+              BINARY_SLICE
+              CALL                     1
+              SWAP                     2
+              COPY                     2
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE        6 (to L5)
+              LOAD_CONST               5 (26)
+              COMPARE_OP              58 (bool(<=))
+              POP_JUMP_IF_FALSE        7 (to L7)
+              JUMP_FORWARD             2 (to L6)
+      L5:     POP_TOP
+              JUMP_FORWARD             4 (to L7)
+
+ 11   L6:     LOAD_FAST_LOAD_FAST     65 (current, prev2)
+              BINARY_OP               13 (+=)
+              STORE_FAST               4 (current)
+
+ 12   L7:     LOAD_FAST_LOAD_FAST     36 (prev1, current)
+              STORE_FAST_STORE_FAST   33 (prev1, prev2)
+              JUMP_BACKWARD           58 (to L3)
+
+  6   L8:     END_FOR
+              POP_TOP
+
+ 13           LOAD_FAST                2 (prev1)
+              RETURN_VALUE

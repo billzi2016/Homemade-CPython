@@ -1,0 +1,61 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object gcd at 0x103a13c30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_gcd.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (gcd)
+
+  7           LOAD_NAME                0 (gcd)
+              PUSH_NULL
+              LOAD_CONST               1 (48)
+              LOAD_CONST               2 (18)
+              CALL                     2
+              LOAD_CONST               3 (6)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+  8   L1:     LOAD_NAME                0 (gcd)
+              PUSH_NULL
+              LOAD_CONST               4 (21)
+              LOAD_CONST               5 (14)
+              CALL                     2
+              LOAD_CONST               6 (7)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L2)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+
+  9   L2:     LOAD_NAME                0 (gcd)
+              PUSH_NULL
+              LOAD_CONST               7 (17)
+              LOAD_CONST               8 (13)
+              CALL                     2
+              LOAD_CONST               9 (1)
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L3)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L3:     RETURN_CONST            10 (None)
+
+Disassembly of <code object gcd at 0x103a13c30, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_gcd.py", line 1>:
+  1           RESUME                   0
+
+  2           LOAD_FAST                1 (b)
+              LOAD_CONST               1 (0)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE       13 (to L2)
+
+  3   L1:     LOAD_FAST_LOAD_FAST     16 (b, a)
+              LOAD_FAST                1 (b)
+              BINARY_OP                6 (%)
+              STORE_FAST_STORE_FAST   16 (b, a)
+
+  2           LOAD_FAST                1 (b)
+              LOAD_CONST               1 (0)
+              COMPARE_OP             119 (bool(!=))
+              POP_JUMP_IF_FALSE        2 (to L2)
+              JUMP_BACKWARD           13 (to L1)
+
+  4   L2:     LOAD_FAST                0 (a)
+              RETURN_VALUE

@@ -1,0 +1,58 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object countdown at 0x1039ffcc0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_generator_basic.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (countdown)
+
+  7           LOAD_NAME                0 (countdown)
+              PUSH_NULL
+              LOAD_CONST               1 (3)
+              CALL                     1
+              STORE_NAME               1 (gen)
+
+  8           LOAD_NAME                2 (list)
+              PUSH_NULL
+              LOAD_NAME                1 (gen)
+              CALL                     1
+              BUILD_LIST               0
+              LOAD_CONST               2 ((3, 2, 1))
+              LIST_EXTEND              1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L1:     RETURN_CONST             3 (None)
+
+Disassembly of <code object countdown at 0x1039ffcc0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_generator_basic.py", line 1>:
+   1           RETURN_GENERATOR
+               POP_TOP
+       L1:     RESUME                   0
+
+   2           LOAD_FAST                0 (n)
+               LOAD_CONST               1 (0)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE       18 (to L5)
+
+   3   L2:     LOAD_FAST                0 (n)
+               YIELD_VALUE              0
+               RESUME                   5
+               POP_TOP
+
+   4           LOAD_FAST                0 (n)
+               LOAD_CONST               2 (1)
+               BINARY_OP               23 (-=)
+               STORE_FAST               0 (n)
+
+   2           LOAD_FAST                0 (n)
+               LOAD_CONST               1 (0)
+               COMPARE_OP             148 (bool(>))
+               POP_JUMP_IF_FALSE        2 (to L4)
+       L3:     JUMP_BACKWARD           17 (to L2)
+       L4:     RETURN_CONST             0 (None)
+       L5:     RETURN_CONST             0 (None)
+
+  --   L6:     CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+               RERAISE                  1
+ExceptionTable:
+  L1 to L3 -> L6 [0] lasti
+  L4 to L6 -> L6 [0] lasti

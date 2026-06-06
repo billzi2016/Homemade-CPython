@@ -1,0 +1,105 @@
+  0           RESUME                   0
+
+  1           LOAD_CONST               0 (<code object bfs at 0x103a095f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_graph_bfs.py", line 1>)
+              MAKE_FUNCTION
+              STORE_NAME               0 (bfs)
+
+ 16           LOAD_CONST               1 ('B')
+              LOAD_CONST               2 ('C')
+              BUILD_LIST               2
+
+ 17           LOAD_CONST               3 ('D')
+              BUILD_LIST               1
+
+ 18           LOAD_CONST               4 ('E')
+              BUILD_LIST               1
+
+ 19           BUILD_LIST               0
+
+ 20           BUILD_LIST               0
+
+ 15           LOAD_CONST               5 (('A', 'B', 'C', 'D', 'E'))
+              BUILD_CONST_KEY_MAP      5
+              STORE_NAME               1 (graph)
+
+ 23           LOAD_NAME                0 (bfs)
+              PUSH_NULL
+              LOAD_NAME                1 (graph)
+              LOAD_CONST               6 ('A')
+              CALL                     2
+              BUILD_LIST               0
+              LOAD_CONST               5 (('A', 'B', 'C', 'D', 'E'))
+              LIST_EXTEND              1
+              COMPARE_OP              88 (bool(==))
+              POP_JUMP_IF_TRUE         2 (to L1)
+              LOAD_ASSERTION_ERROR
+              RAISE_VARARGS            1
+      L1:     RETURN_CONST             7 (None)
+
+Disassembly of <code object bfs at 0x103a095f0, file "/Users/bizi/Desktop/GitHub/Homemade-CPython/tests/test_graph_bfs.py", line 1>:
+  1           RESUME                   0
+
+  2           LOAD_FAST                1 (start)
+              BUILD_SET                1
+              STORE_FAST               2 (seen)
+
+  3           LOAD_FAST                1 (start)
+              BUILD_LIST               1
+              STORE_FAST               3 (queue)
+
+  4           BUILD_LIST               0
+              STORE_FAST               4 (order)
+
+  5           LOAD_FAST                3 (queue)
+              TO_BOOL
+              POP_JUMP_IF_FALSE      109 (to L5)
+
+  6   L1:     LOAD_FAST                3 (queue)
+              LOAD_ATTR                1 (pop + NULL|self)
+              LOAD_CONST               1 (0)
+              CALL                     1
+              STORE_FAST               5 (node)
+
+  7           LOAD_FAST                4 (order)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST                5 (node)
+              CALL                     1
+              POP_TOP
+
+  8           LOAD_FAST                0 (graph)
+              LOAD_ATTR                5 (get + NULL|self)
+              LOAD_FAST                5 (node)
+              BUILD_LIST               0
+              CALL                     2
+              GET_ITER
+      L2:     FOR_ITER                44 (to L4)
+              STORE_FAST               6 (neighbor)
+
+  9           LOAD_FAST_LOAD_FAST     98 (neighbor, seen)
+              CONTAINS_OP              1
+              POP_JUMP_IF_TRUE         2 (to L3)
+              JUMP_BACKWARD           10 (to L2)
+
+ 10   L3:     LOAD_FAST                2 (seen)
+              LOAD_ATTR                7 (add + NULL|self)
+              LOAD_FAST                6 (neighbor)
+              CALL                     1
+              POP_TOP
+
+ 11           LOAD_FAST                3 (queue)
+              LOAD_ATTR                3 (append + NULL|self)
+              LOAD_FAST                6 (neighbor)
+              CALL                     1
+              POP_TOP
+              JUMP_BACKWARD           46 (to L2)
+
+  8   L4:     END_FOR
+              POP_TOP
+
+  5           LOAD_FAST                3 (queue)
+              TO_BOOL
+              POP_JUMP_IF_FALSE        2 (to L5)
+              JUMP_BACKWARD          109 (to L1)
+
+ 12   L5:     LOAD_FAST                4 (order)
+              RETURN_VALUE
