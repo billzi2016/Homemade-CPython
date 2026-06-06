@@ -29,6 +29,8 @@ class Frame:
     instruction_index: int = 0
     stack: ValueStack = field(default_factory=ValueStack)
     return_value: object | None = None
+    yielded_value: object | None = None
+    did_yield: bool = False
 
     def __post_init__(self) -> None:
         # 这里直接借标准库 dis 把 code object 转成结构化指令列表。

@@ -17,12 +17,16 @@
 from __future__ import annotations
 
 import builtins as builtins_module
+import inspect
 import operator
 from pathlib import Path
 from types import CodeType
 
 from .frame import Frame
 from .function import UserFunction
+from .function import UserGenerator
+from .function import GeneratorYield
+from .function import _NO_SEND
 
 
 class Phase2UnsupportedOpcodeError(NotImplementedError):
@@ -42,7 +46,12 @@ class HandwrittenPycVM:
             "+": operator.add,
             "-": operator.sub,
             "*": operator.mul,
+            "*=": operator.imul,
             "%": operator.mod,
+            "//": operator.floordiv,
+            "/": operator.truediv,
+            "+=": operator.iadd,
+            "-=": operator.isub,
         }
 
     def build_globals(self, pyc_path: Path) -> dict:
@@ -66,20 +75,99 @@ class HandwrittenPycVM:
         )
         return self.run_frame(frame)
 
+    def is_generator_code(self, code: CodeType) -> bool:
+        # 先按 CPython 的 code flag 判断是否是生成器 code object。
+        return bool(code.co_flags & inspect.CO_GENERATOR)
+
+    def build_generator_start_index(self, frame: Frame) -> int:
+        # 生成器 code object 开头常见形态是：
+        # RETURN_GENERATOR
+        # POP_TOP
+        # RESUME 0
+        #
+        # 这里创建生成器对象时，不直接从 offset 0 开始执行，
+        # 而是跳到真正第一次恢复的位置。
+        for index, instruction in enumerate(frame.instructions):
+            if instruction.opname == "RESUME" and instruction.arg == 0:
+                return index
+        return 0
+
     def call_user_function(self, function: UserFunction, args: tuple[object, ...]) -> object:
-        # 用户函数调用时，需要创建新的 locals。
-        # 这里先按位置参数最小模型处理。
-        local_names = function.code.co_varnames[:function.code.co_argcount]
-        locals_dict = dict(zip(local_names, args, strict=False))
+        # 纯位置参数调用统一走更完整的绑定逻辑。
+        return self.call_user_function_with_keywords(function, args, {})
+
+    def call_user_function_with_keywords(
+        self,
+        function: UserFunction,
+        args: tuple[object, ...],
+        kwargs: dict[str, object],
+    ) -> object:
+        # 这里开始支持：
+        # 1. 普通位置参数
+        # 2. 默认参数
+        # 3. *args
+        # 4. **kwargs
+        argcount = function.code.co_argcount
+        local_names = function.code.co_varnames
+        positional_names = list(local_names[:argcount])
+        defaults = tuple(function.defaults)
+        required_count = argcount - len(defaults)
+        locals_dict: dict[str, object] = {}
+
+        positional_args = list(args)
+        for index, name in enumerate(positional_names):
+            if index < len(positional_args):
+                locals_dict[name] = positional_args[index]
+            elif name in kwargs:
+                locals_dict[name] = kwargs.pop(name)
+            elif index >= required_count:
+                default_index = index - required_count
+                locals_dict[name] = defaults[default_index]
+            else:
+                raise TypeError(f"Missing required positional argument: {name}")
+
+        extra_positional = positional_args[argcount:]
+        varname_index = argcount
+
+        if function.code.co_flags & inspect.CO_VARARGS:
+            locals_dict[local_names[varname_index]] = tuple(extra_positional)
+            varname_index += 1
+        elif extra_positional:
+            raise TypeError("Too many positional arguments")
+
+        if function.code.co_flags & inspect.CO_VARKEYWORDS:
+            locals_dict[local_names[varname_index]] = dict(kwargs)
+        elif kwargs:
+            unknown = next(iter(kwargs))
+            raise TypeError(f"Unexpected keyword argument: {unknown}")
+
         frame = Frame(
             code=function.code,
             globals_dict=function.globals_dict,
             locals_dict=locals_dict,
             builtins_dict=self.builtins_dict,
         )
+
+        # 如果这是生成器函数，调用本身不立即跑完函数体，
+        # 而是返回一个生成器对象，等 next() 时再继续执行。
+        if self.is_generator_code(function.code):
+            frame.instruction_index = self.build_generator_start_index(frame)
+            return UserGenerator(vm=self, frame=frame)
+
         return self.run_frame(frame)
 
-    def run_frame(self, frame: Frame) -> object:
+    def run_generator_frame(self, frame: Frame, send_value: object) -> object:
+        # 生成器恢复时，如果是 next()，恢复值就是 None。
+        # 这会给 RESUME 后的 POP_TOP 提供一个可弹出的值。
+        if send_value is not _NO_SEND:
+            frame.stack.push(send_value)
+
+        result = self.run_frame(frame, allow_yield=True)
+        if isinstance(result, GeneratorYield):
+            return result
+        return result
+
+    def run_frame(self, frame: Frame, allow_yield: bool = False) -> object:
         # 这是 phase2 的主循环。
         # 每一轮只做一件事：取一条指令，执行它，然后决定下一条去哪。
         while frame.instruction_index < len(frame.instructions):
@@ -102,6 +190,18 @@ class HandwrittenPycVM:
                 frame.jump_to_offset(jump_target)
             else:
                 frame.instruction_index = next_index
+
+            # 生成器遇到 YIELD_VALUE 时，要把值先交还给调用方，
+            # 不能继续一口气跑完整个 frame。
+            if frame.did_yield:
+                value = frame.yielded_value
+                frame.did_yield = False
+                frame.yielded_value = None
+                if allow_yield:
+                    return GeneratorYield(value)
+                raise Phase2UnsupportedOpcodeError(
+                    "YIELD_VALUE appeared in a non-generator execution path"
+                )
 
             # RETURN_VALUE / RETURN_CONST 会把 return_value 写进去。
             if frame.return_value is not None or (
@@ -129,6 +229,7 @@ class HandwrittenPycVM:
         # 这里只先实现当前基础样例会用到的比较运算。
         operations = {
             "==": operator.eq,
+            "!=": operator.ne,
             "<=": operator.le,
             "<": operator.lt,
             ">": operator.gt,
@@ -140,17 +241,65 @@ class HandwrittenPycVM:
             )
         return operations[symbol](left, right)
 
+    def build_class(self, function: UserFunction, name: str, bases: tuple[object, ...]) -> object:
+        # 这里实现最小 class 构造流程：
+        # 1. 跑 class body，对应一个独立的 locals 命名空间
+        # 2. 用 type(name, bases, namespace) 构造类对象
+        class_namespace: dict[str, object] = {}
+        frame = Frame(
+            code=function.code,
+            globals_dict=function.globals_dict,
+            locals_dict=class_namespace,
+            builtins_dict=self.builtins_dict,
+        )
+        self.run_frame(frame)
+        return type(name, bases, class_namespace)
+
     def call_callable(self, callable_obj: object, args: list[object]) -> object:
         # 用户函数走我们自己的调用流程；
         # Python 内建函数和普通可调用对象，先直接调用。
+        if callable_obj is _BUILD_CLASS_SENTINEL:
+            body_function = args[0]
+            class_name = args[1]
+            bases = tuple(args[2:])
+            return self.build_class(body_function, class_name, bases)
         if isinstance(callable_obj, UserFunction):
             return self.call_user_function(callable_obj, tuple(args))
         return callable_obj(*args)
+
+    def call_callable_with_keywords(
+        self,
+        callable_obj: object,
+        args: list[object],
+        kwargs: dict[str, object],
+    ) -> object:
+        if isinstance(callable_obj, UserFunction):
+            return self.call_user_function_with_keywords(
+                callable_obj,
+                tuple(args),
+                dict(kwargs),
+            )
+        return callable_obj(*args, **kwargs)
 
     # ===== 基础 opcode =====
 
     def op_RESUME(self, frame: Frame, instruction) -> None:
         # 3.13 里的 RESUME 可以先视为无操作。
+        return None
+
+    def op_NOP(self, frame: Frame, instruction) -> None:
+        # NOP 就是什么都不做。
+        return None
+
+    def op_LOAD_BUILD_CLASS(self, frame: Frame, instruction) -> None:
+        # phase2 先不直接把 CPython 内建 __build_class__ 放进栈，
+        # 而是压入我们自己的 class builder 哨兵。
+        frame.stack.push(_BUILD_CLASS_SENTINEL)
+        return None
+
+    def op_RETURN_GENERATOR(self, frame: Frame, instruction) -> None:
+        # 生成器对象创建阶段已经在 call_user_function 里处理掉了，
+        # 所以真正恢复执行时，这条指令应当被跳过。
         return None
 
     def op_LOAD_CONST(self, frame: Frame, instruction) -> None:
@@ -169,6 +318,32 @@ class HandwrittenPycVM:
         frame.stack.pop()
         return None
 
+    def op_POP_JUMP_IF_NOT_NONE(self, frame: Frame, instruction):
+        value = frame.stack.pop()
+        if value is not None:
+            return instruction.argval
+        return None
+
+    def op_POP_JUMP_IF_NONE(self, frame: Frame, instruction):
+        value = frame.stack.pop()
+        if value is None:
+            return instruction.argval
+        return None
+
+    def op_COPY(self, frame: Frame, instruction) -> None:
+        # COPY n：复制“距离栈顶第 n 个”的值到栈顶。
+        # 这里的 n 是从 1 开始数。
+        frame.stack.push(frame.stack.snapshot()[-instruction.arg])
+        return None
+
+    def op_SWAP(self, frame: Frame, instruction) -> None:
+        # SWAP n：把栈顶元素和“距离栈顶第 n 个”的元素交换。
+        items = frame.stack._items
+        top_index = len(items) - 1
+        other_index = len(items) - instruction.arg
+        items[top_index], items[other_index] = items[other_index], items[top_index]
+        return None
+
     def op_PUSH_NULL(self, frame: Frame, instruction) -> None:
         # 3.13 调用协议里常见。
         # 当前阶段直接用一个专门哨兵占位，CALL 时再忽略它。
@@ -178,6 +353,14 @@ class HandwrittenPycVM:
     def op_STORE_NAME(self, frame: Frame, instruction) -> None:
         value = frame.stack.pop()
         self.store_name(frame, instruction.argval, value)
+        return None
+
+    def op_STORE_ATTR(self, frame: Frame, instruction) -> None:
+        # 当前 phase2 按常见栈顺序处理：
+        # [..., value, object]
+        obj = frame.stack.pop()
+        value = frame.stack.pop()
+        setattr(obj, instruction.argval, value)
         return None
 
     def op_LOAD_NAME(self, frame: Frame, instruction) -> None:
@@ -190,6 +373,20 @@ class HandwrittenPycVM:
 
     def op_LOAD_FAST(self, frame: Frame, instruction) -> None:
         frame.stack.push(frame.locals_dict[instruction.argval])
+        return None
+
+    def op_STORE_FAST_LOAD_FAST(self, frame: Frame, instruction) -> None:
+        # 这是 3.13 的组合指令。
+        # 当前样例里形态是：
+        # STORE_FAST_LOAD_FAST (x, x)
+        #
+        # 语义就是：
+        # 1. 先把栈顶值存到第一个局部变量
+        # 2. 再把第二个局部变量重新压回栈顶
+        store_name, load_name = instruction.argval
+        value = frame.stack.pop()
+        frame.locals_dict[store_name] = value
+        frame.stack.push(frame.locals_dict[load_name])
         return None
 
     def op_LOAD_FAST_LOAD_FAST(self, frame: Frame, instruction) -> None:
@@ -224,6 +421,23 @@ class HandwrittenPycVM:
             frame.stack.push(_NULL_SENTINEL)
         return None
 
+    def op_LOAD_ATTR(self, frame: Frame, instruction) -> None:
+        # Python 3.13 里，LOAD_ATTR 也可能带 “+ NULL|self” 语义。
+        # 这常见于对象方法调用，例如：
+        # state.append(...)
+        #
+        # 当前 phase2 先按“Python getattr 已经返回绑定方法”这个现实来处理：
+        # 1. 先弹出对象
+        # 2. 取出属性
+        # 3. 如果 argrepr 里带 self，就额外压一个 NULL 哨兵占位，
+        #    这样后续 CALL 仍然能走统一协议，但不会把 self 重复传进去
+        obj = frame.stack.pop()
+        attr = getattr(obj, instruction.argval)
+        frame.stack.push(attr)
+        if "self" in instruction.argrepr:
+            frame.stack.push(_NULL_SENTINEL)
+        return None
+
     def op_MAKE_FUNCTION(self, frame: Frame, instruction) -> None:
         # 当前 phase2 先只支持最简单的函数定义：
         # 栈顶直接是 code object，没有默认参数、闭包等附加结构。
@@ -236,6 +450,18 @@ class HandwrittenPycVM:
         )
         frame.stack.push(function)
         return None
+
+    def op_SET_FUNCTION_ATTRIBUTE(self, frame: Frame, instruction) -> None:
+        # 当前 phase2 先只支持默认参数这一类。
+        function = frame.stack.pop()
+        value = frame.stack.pop()
+        if instruction.arg == 1:
+            function.defaults = tuple(value)
+            frame.stack.push(function)
+            return None
+        raise Phase2UnsupportedOpcodeError(
+            f"Unsupported SET_FUNCTION_ATTRIBUTE kind in phase2: {instruction.arg}"
+        )
 
     def op_CALL(self, frame: Frame, instruction) -> None:
         # 调用时，phase2 当前按 Python 3.13 基础样例里的这套顺序处理：
@@ -274,10 +500,48 @@ class HandwrittenPycVM:
         frame.stack.push(result)
         return None
 
+    def op_CALL_KW(self, frame: Frame, instruction) -> None:
+        kw_names = frame.stack.pop()
+        total_arg_count = instruction.arg
+        keyword_count = len(kw_names)
+        positional_count = total_arg_count - keyword_count
+
+        all_args = frame.stack.pop_n(total_arg_count)
+        positional_args = all_args[:positional_count]
+        keyword_values = all_args[positional_count:]
+        kwargs = dict(zip(kw_names, keyword_values, strict=False))
+
+        receiver_or_null = frame.stack.pop()
+        callable_obj = frame.stack.pop()
+
+        if receiver_or_null is not _NULL_SENTINEL:
+            positional_args = [receiver_or_null, *positional_args]
+
+        result = self.call_callable_with_keywords(
+            callable_obj,
+            positional_args,
+            kwargs,
+        )
+        frame.stack.push(result)
+        return None
+
     def op_COMPARE_OP(self, frame: Frame, instruction) -> None:
         right = frame.stack.pop()
         left = frame.stack.pop()
         frame.stack.push(self.compare(instruction.argval, left, right))
+        return None
+
+    def op_UNARY_NEGATIVE(self, frame: Frame, instruction) -> None:
+        frame.stack.push(-frame.stack.pop())
+        return None
+
+    def op_IS_OP(self, frame: Frame, instruction) -> None:
+        right = frame.stack.pop()
+        left = frame.stack.pop()
+        result = left is right
+        if instruction.arg == 1:
+            result = not result
+        frame.stack.push(result)
         return None
 
     def op_POP_JUMP_IF_TRUE(self, frame: Frame, instruction):
@@ -324,6 +588,40 @@ class HandwrittenPycVM:
         frame.stack.push(frame.stack.pop_n(count))
         return None
 
+    def op_BUILD_TUPLE(self, frame: Frame, instruction) -> None:
+        count = instruction.arg or 0
+        frame.stack.push(tuple(frame.stack.pop_n(count)))
+        return None
+
+    def op_BUILD_MAP(self, frame: Frame, instruction) -> None:
+        # BUILD_MAP n：从栈顶取出 n 组 key/value，构造 dict。
+        count = instruction.arg or 0
+        items = frame.stack.pop_n(count * 2)
+        result = {}
+        for index in range(0, len(items), 2):
+            key = items[index]
+            value = items[index + 1]
+            result[key] = value
+        frame.stack.push(result)
+        return None
+
+    def op_BUILD_SET(self, frame: Frame, instruction) -> None:
+        count = instruction.arg or 0
+        frame.stack.push(set(frame.stack.pop_n(count)))
+        return None
+
+    def op_BUILD_CONST_KEY_MAP(self, frame: Frame, instruction) -> None:
+        # 当前字节码形态通常是：
+        # value1
+        # value2
+        # ...
+        # ('k1', 'k2', ...)
+        # BUILD_CONST_KEY_MAP n
+        keys = frame.stack.pop()
+        values = frame.stack.pop_n(instruction.arg or 0)
+        frame.stack.push(dict(zip(keys, values, strict=False)))
+        return None
+
     def op_LIST_EXTEND(self, frame: Frame, instruction) -> None:
         # 当前样例里主要用于：
         # BUILD_LIST 0
@@ -332,6 +630,88 @@ class HandwrittenPycVM:
         iterable = frame.stack.pop()
         target = frame.stack.peek()
         target.extend(iterable)
+        return None
+
+    def op_SET_UPDATE(self, frame: Frame, instruction) -> None:
+        iterable = frame.stack.pop()
+        target = frame.stack.peek()
+        target.update(iterable)
+        return None
+
+    def op_UNPACK_SEQUENCE(self, frame: Frame, instruction) -> None:
+        values = list(frame.stack.pop())
+        if len(values) != instruction.arg:
+            raise ValueError(
+                f"UNPACK_SEQUENCE expected {instruction.arg} values, got {len(values)}"
+            )
+        # 逆序压回去，这样后续 STORE_* 顺序才对。
+        for value in reversed(values):
+            frame.stack.push(value)
+        return None
+
+    def op_UNPACK_EX(self, frame: Frame, instruction) -> None:
+        values = list(frame.stack.pop())
+        before_count = instruction.arg & 0xFF
+        after_count = instruction.arg >> 8
+
+        if len(values) < before_count + after_count:
+            raise ValueError("UNPACK_EX received too few values")
+
+        before_values = values[:before_count]
+        if after_count == 0:
+            after_values = []
+            star_values = values[before_count:]
+        else:
+            after_values = values[-after_count:]
+            star_values = values[before_count:-after_count]
+
+        # 为了匹配后续一串 STORE_* 的弹栈顺序，这里要逆着压栈。
+        for value in reversed(after_values):
+            frame.stack.push(value)
+        frame.stack.push(star_values)
+        for value in reversed(before_values):
+            frame.stack.push(value)
+        return None
+
+    def op_BINARY_SUBSCR(self, frame: Frame, instruction) -> None:
+        key = frame.stack.pop()
+        container = frame.stack.pop()
+        frame.stack.push(container[key])
+        return None
+
+    def op_BINARY_SLICE(self, frame: Frame, instruction) -> None:
+        stop = frame.stack.pop()
+        start = frame.stack.pop()
+        container = frame.stack.pop()
+        frame.stack.push(container[start:stop])
+        return None
+
+    def op_BUILD_SLICE(self, frame: Frame, instruction) -> None:
+        count = instruction.arg or 0
+        values = frame.stack.pop_n(count)
+        frame.stack.push(slice(*values))
+        return None
+
+    def op_STORE_SUBSCR(self, frame: Frame, instruction) -> None:
+        # 当前 phase2 按 CPython 常见栈顺序处理：
+        # [..., value, container, key]
+        key = frame.stack.pop()
+        container = frame.stack.pop()
+        value = frame.stack.pop()
+        container[key] = value
+        return None
+
+    def op_TO_BOOL(self, frame: Frame, instruction) -> None:
+        frame.stack.push(bool(frame.stack.pop()))
+        return None
+
+    def op_CONTAINS_OP(self, frame: Frame, instruction) -> None:
+        right = frame.stack.pop()
+        left = frame.stack.pop()
+        result = left in right
+        if instruction.arg == 1:
+            result = left not in right
+        frame.stack.push(result)
         return None
 
     def op_GET_ITER(self, frame: Frame, instruction) -> None:
@@ -356,11 +736,25 @@ class HandwrittenPycVM:
     def op_JUMP_BACKWARD(self, frame: Frame, instruction):
         return instruction.argval
 
+    def op_JUMP_FORWARD(self, frame: Frame, instruction):
+        return instruction.argval
+
     def op_END_FOR(self, frame: Frame, instruction) -> None:
         # 当前 phase2 先把 END_FOR 当成空操作。
         # 迭代器的最终清理留给后面的 POP_TOP。
         return None
 
+    def op_YIELD_VALUE(self, frame: Frame, instruction) -> None:
+        # 遇到 yield 时：
+        # 1. 把栈顶值记录下来
+        # 2. 交还给生成器调用方
+        frame.yielded_value = frame.stack.pop()
+        frame.did_yield = True
+        return None
+
 
 # 用一个专门对象作为 PUSH_NULL 的占位哨兵。
 _NULL_SENTINEL = object()
+
+# 用一个专门对象表示“由我们自己实现的最小 class builder”。
+_BUILD_CLASS_SENTINEL = object()
