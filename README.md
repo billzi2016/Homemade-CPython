@@ -1,139 +1,139 @@
 # Homemade-CPython
 
-这个仓库的目标不是一开始就完整重写 CPython，而是先建立一套稳定、可回归、可扩展的样例集，然后用 `TDD` / `SDD` 的方式逐步实现：
+The goal of this repository is not to fully rewrite CPython from day one. Instead, it first establishes a stable, regression-friendly, and extensible sample suite, then gradually implements the system with a `TDD` / `SDD` workflow:
 
-1. Python 源码输入
-2. Python 源码编译成 `.pyc`
-3. `.pyc` 编译产物观察
-4. 简化虚拟机执行
-5. 行为回归验证
+1. Python source input
+2. Compile Python source into `.pyc`
+3. Inspect compiled `.pyc` artifacts
+4. Execute them with a simplified virtual machine
+5. Verify behavior through regression checks
 
-## 实现原则
+## Implementation Principles
 
-整个项目完全使用 Python 实现，不使用 C 语言。
+The entire project is implemented in Python, without using C.
 
-这样设计有几个直接好处：
+This choice has several direct advantages:
 
-- 代码更简洁，整体结构更清晰
-- 更适合教学、阅读和逐步实验
-- 迭代成本更低，修改起来更快
-- 对 AI agent 也更友好，协作时更节省 token
+- the code is simpler and the overall structure is clearer
+- it is better suited for teaching, reading, and step-by-step experimentation
+- iteration is cheaper and changes are faster to make
+- it is also more AI-agent-friendly and costs fewer tokens during collaboration
 
-这个项目的重点是理解 `.pyc`、字节码、解析器和虚拟机本身，而不是把大量精力消耗在 C 语言工程细节上。
+The focus of this project is to understand `.pyc`, bytecode, parsers, and virtual machines themselves, rather than spending large amounts of effort on C engineering details.
 
-## 为什么先做大量样例
+## Why Start with Many Samples
 
-自己写一个 CPython 风格解释器，最容易失败的地方不是“不会写代码”，而是：
+When building a CPython-style interpreter yourself, the easiest way to fail is not "not knowing how to code," but rather:
 
-- 没有足够多的行为样例
-- 改动以后不知道哪里回归了
-- 只能跑非常简单的 demo
-- 没法系统观察 `.py` 到 `.pyc` 的变化
+- not having enough behavioral samples
+- not knowing what regressed after a change
+- only being able to run extremely simple demos
+- being unable to systematically observe the transition from `.py` to `.pyc`
 
-所以这个仓库第一阶段优先做两件事：
+So in the first phase, this repository prioritizes two things:
 
-- 收集大量可编译、可执行、可断言的 Python 样例
-- 为每个样例生成 `.pyc`，作为后续解析和执行的输入
+- collecting a large number of Python samples that can be compiled, executed, and asserted
+- generating `.pyc` files for each sample as input for later parsing and execution work
 
-## 当前目录规划
+## Current Directory Plan
 
 - `tests/`
-  存放一批小而清晰的 Python 样例
+  Stores a collection of small and clear Python samples
 - `py2pyc-parser/`
-  负责 `py -> pyc`
+  Responsible for `py -> pyc`
 - `pyc-vm/`
-  负责 `pyc -> run`
+  Responsible for `pyc -> run`
 - `dis-study/`
-  用于研究 `dis` 输出、生成 `.pyc` 和保存反汇编文本
+  Used to inspect `dis` output, generate `.pyc`, and save disassembly text
 
-## 当前模块分工
+## Current Module Responsibilities
 
-这三个目录的职责要分得非常清楚：
+The responsibilities of these three directories are intentionally kept very clear:
 
 - `dis-study/`
-  基于标准库把 `.py -> .pyc -> .txt` 这条观察链路先跑通，并保留产物
+  Uses the standard library to get the `.py -> .pyc -> .txt` observation pipeline working first, while preserving the generated artifacts
 - `py2pyc-parser/`
-  负责研究并实现“Python 源码怎样编译成 `.pyc`”
+  Studies and implements how Python source code is compiled into `.pyc`
 - `pyc-vm/`
-  负责读取 `.pyc`，并在手写 VM 上执行
+  Reads `.pyc` and executes it on a handwritten VM
 
-也就是说，这个项目现在的主线不是“把 `.pyc` 解析回源码”，而是：
+In other words, the current mainline of the project is not "parsing `.pyc` back into source code," but:
 
 1. `tests/*.py`
-2. `py2pyc-parser` 负责 `py -> pyc`
-3. `dis-study` 用于观察 `.pyc` 和 `dis` 文本
-4. `pyc-vm` 负责 `pyc -> run`
+2. `py2pyc-parser` handles `py -> pyc`
+3. `dis-study` is used to inspect `.pyc` and `dis` text
+4. `pyc-vm` handles `pyc -> run`
 
-## 当前进度
+## Current Progress
 
-当前已经完成的部分：
+Already completed:
 
 - `tests/`
-  已经有大量可回归的 Python 样例
+  A large set of regression-friendly Python samples is already in place
 - `dis-study/`
-  已经能稳定生成并保留 `.pyc` 和对应的 `dis` 文本
+  Can already generate and preserve `.pyc` files and matching `dis` text reliably
 - `pyc-vm/`
-  已经有 `phase1` 和 `phase2` 设计，并且 `phase2` 已跑通当前整批 `.pyc`
+  Already has `phase1` and `phase2` designs, and `phase2` runs successfully across the current batch of `.pyc` files
 
-当前还要继续推进的部分：
+Still to be advanced:
 
 - `py2pyc-parser/`
-  后续继续把“从 Python 源码到 `.pyc`”这层做得更手写、更清楚、更适合教学
+  Continue making the "Python source to `.pyc`" layer more handwritten, clearer, and more suitable for teaching
 
-## 样例设计原则
+## Sample Design Principles
 
-`tests/` 里的文件尽量遵守以下规则：
+Files under `tests/` follow these rules as much as possible:
 
-- 每个文件只表达一个明确主题
-- 使用普通 Python 语法，不依赖第三方库
-- 用 `assert` 直接表达预期结果
-- 既包含基础题，也包含偏 LeetCode 风格题目
-- 优先覆盖解释器容易出问题的语义点
+- each file should express one clear topic
+- use normal Python syntax without third-party dependencies
+- use `assert` directly to express expected results
+- include both basic exercises and more LeetCode-style problems
+- prioritize semantic points that interpreters commonly get wrong
 
-例如：
+Examples include:
 
-- 函数调用
-- 递归
-- 循环
-- 条件分支
-- 列表、字典、集合
-- 字符串处理
-- 切片
-- 排序
-- 二分查找
-- 栈与队列
-- 动态规划
+- function calls
+- recursion
+- loops
+- conditional branches
+- lists, dictionaries, and sets
+- string processing
+- slicing
+- sorting
+- binary search
+- stacks and queues
+- dynamic programming
 
-## 推荐开发方式
+## Recommended Development Flow
 
-可以按照下面的顺序推进：
+You can move forward in the following order:
 
-1. 先写或补充一个 Python 样例
-2. 先用现有工具链编译出对应 `.pyc`
-3. 观察 `dis` 输出
-4. 在 `py2pyc-parser/` 中逐步研究并实现 `py -> pyc` 编译链路
-5. 在 `pyc-vm/` 中逐步支持更多 opcode
-6. 回到样例重新跑，确认行为一致
+1. Write or add one Python sample first
+2. Compile the corresponding `.pyc` using the existing toolchain
+3. Inspect the `dis` output
+4. Gradually study and implement the `py -> pyc` compilation path inside `py2pyc-parser/`
+5. Gradually support more opcodes inside `pyc-vm/`
+6. Re-run the sample and confirm the behavior stays consistent
 
-## 第一阶段目标
+## Phase 1 Goals
 
-第一阶段不追求完整解释器，而追求：
+The first phase does not aim for a complete interpreter. It aims for:
 
-- 有很多稳定样例
-- 有很多 `.pyc` 文件
-- 明确区分编译层和运行层
-- 能逐步支持基础控制流和数据结构
-- 每增加一个能力，就能马上找到对应回归用例
+- many stable samples
+- many `.pyc` files
+- a clear separation between the compilation layer and the execution layer
+- incremental support for basic control flow and data structures
+- immediate regression cases whenever a new capability is added
 
-## 后续建议
+## Future Suggestions
 
-当你把这批基础样例跑通之后，可以继续增加：
+After this batch of foundational samples runs successfully, the next things to add can include:
 
-- 闭包
-- 生成器
-- 类与对象
-- 异常处理
-- 导入系统
-- 上下文管理器
+- closures
+- generators
+- classes and objects
+- exception handling
+- the import system
+- context managers
 
-先把“样例库 + `.pyc` 样本库”建起来，后面的解释器实现会稳很多。
+Build the "sample library + `.pyc` sample library" first, and the later interpreter implementation will become much more stable.
